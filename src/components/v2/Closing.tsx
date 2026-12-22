@@ -15,7 +15,7 @@ export function LogoWall() {
   const half = Math.ceil(allClientNames.length / 2)
   const rows = [allClientNames.slice(0, half), allClientNames.slice(half)]
   return (
-    <section className="relative overflow-hidden bg-white py-20 lg:py-28" aria-label="Clients and partners">
+    <section className="relative overflow-hidden bg-white py-16 lg:py-20" aria-label="Clients and partners">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <p className="mono-label flex items-center gap-3 text-blue"><span className="h-px w-10 bg-blue" /> 10 — Clients &amp; partners</p>
         <SplitReveal as="h2" className="display-lg mt-5 max-w-[18ch]">Organizations we have supported.</SplitReveal>

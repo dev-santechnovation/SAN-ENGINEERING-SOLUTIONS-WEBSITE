@@ -44,12 +44,10 @@ export function Header() {
 
   // transparent → glass, and scroll-direction-aware hide/show
   useEffect(() => {
-    let last = window.scrollY
     const onScroll = () => {
       const y = window.scrollY
       setScrolled(y > 24)
-      if (!open && !menu) setHidden(y > 420 && y > last + 4 ? true : y < last - 4 ? false : hidden)
-      last = y
+      setHidden(false)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
