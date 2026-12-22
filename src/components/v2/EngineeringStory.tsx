@@ -91,7 +91,7 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
       id: 'eng-pin',
       trigger: root.current,
       start: 'top top',
-      end: `+=${n * 55}%`,
+      end: `+=${n * 30}%`,
       pin: true,
       anticipatePin: 1,
       onUpdate: (s) => {

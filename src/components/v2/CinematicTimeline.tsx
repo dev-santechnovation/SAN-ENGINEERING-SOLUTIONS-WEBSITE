@@ -76,7 +76,7 @@ export function CinematicTimeline({ number = '09' }: { number?: string }) {
     if (!full || !root.current) return
     const bar = root.current.querySelector('[data-prog]')
     ScrollTrigger.create({
-      id: 'tl-pin', trigger: root.current, start: 'top top', end: `+=${n * 50}%`, pin: true, anticipatePin: 1,
+      id: 'tl-pin', trigger: root.current, start: 'top top', end: `+=${n * 28}%`, pin: true, anticipatePin: 1,
       onUpdate: (s) => {
         setK(Math.min(n - 1, Math.floor(s.progress * n * 0.9999)))
         if (bar) gsap.set(bar, { scaleX: s.progress })
