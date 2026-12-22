@@ -1,17 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { PageHero } from '../components/ui/PageHero'
+import { ProcessFlow } from '../components/v2/ProcessFlow'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
-import { ProcessTimeline } from '../components/ui/ProcessTimeline'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { primaryCta } from '../content/site'
-import { Button, TextLink } from '../components/Button'
+import { Button } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
 import { AssemblyScene3D } from '../components/three/AssemblyScene3D'
 import { BeforeAfterSlider } from '../components/fx/BeforeAfterSlider'
-import { engineering } from '../content/engineering'
 
 const OFFERINGS = [
   { title: 'Concept Development & Advanced Engineering', desc: 'Model theme development, criteria definition, feasibility studies, architecture layouts, and packaging design.' },
@@ -137,15 +136,7 @@ export default function ProductDevelopment() {
         </div>
       </section>
 
-      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
-        <div className="wrap">
-          <SectionHeading eyebrow="04 / Lifecycle" title={engineering.process.heading} />
-          <div className="mt-10">
-            <ProcessTimeline interactive={false} steps={engineering.process.steps} />
-          </div>
-          <p className="mt-8"><TextLink to="/design-support">Continue to Design &amp; Support</TextLink></p>
-        </div>
-      </section>
+      <ProcessFlow number="04" />
 
       <CTABand
         eyebrow="Product Engineering"

@@ -8,7 +8,7 @@ import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { company } from '../content/site'
 import { contactPage as c } from '../content/forms'
-import { ContactForm } from '../components/forms'
+import { ProjectWizard } from '../components/v2/ProjectWizard'
 import { usePageMeta } from '../components/usePageMeta'
 
 const directions = (address: string) =>
@@ -97,11 +97,11 @@ export default function Contact() {
           <RevealBlock direction="right" delay={0.08} className="rounded-[6px] border border-rule bg-slate-bg p-6 sm:p-10 lg:col-span-7">
             <SectionHeading
               eyebrow="Enquiry Form"
-              title="Send us your requirement"
-              text="Include your role count, domain, location, or attach CAD/specification documents (up to 10 MB)."
+              title="Start your project enquiry"
+              text="Six short steps. Attach CAD or specification documents (up to 10 MB) if you have them."
             />
             <div className="mt-7">
-              <ContactForm />
+              <ProjectWizard />
             </div>
           </RevealBlock>
         </div>

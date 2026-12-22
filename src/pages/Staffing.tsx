@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { PageHero } from '../components/ui/PageHero'
+import { StaffingCompare } from '../components/v2/Compare'
 import { WorkforceStory } from '../components/v2/WorkforceStory'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import {
-  staffingModels,
   technicalDomains,
   recruitmentInfrastructure,
   slaAndTerms,
@@ -42,27 +42,10 @@ export default function Staffing() {
         <div className="wrap">
           <SectionHeading
             eyebrow="01 / Engagement Models"
-            title="Five structured engagement models"
+            title="Six structured engagement models"
             text="Flexible workforce structures built for long-term hiring, peak engineering demand, offshore centres, and high-volume RPO."
           />
-          <MotionList className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {staffingModels.map((m, i) => (
-              <MotionItem
-                key={m.id}
-                className={`flex flex-col rounded-[6px] border border-rule bg-slate-bg p-6 transition-colors hover:border-blue/50 hover:bg-white ${
-                  i === 4 ? 'md:col-span-2 lg:col-span-2' : ''
-                }`}
-              >
-                <span className="font-mono text-xs font-semibold text-blue">0{i + 1}</span>
-                <h3 className="mt-2 text-xl font-bold text-ink">{m.name}</h3>
-                <p className="mt-1 text-xs font-semibold text-blue">{m.subtitle}</p>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-steel">{m.description}</p>
-                <p className="mt-5 border-t border-rule pt-3 text-xs font-medium text-steel">
-                  Best for: <span className="text-ink">{m.bestFor}</span>
-                </p>
-              </MotionItem>
-            ))}
-          </MotionList>
+          <div className="mt-10"><StaffingCompare /></div>
         </div>
       </section>
 

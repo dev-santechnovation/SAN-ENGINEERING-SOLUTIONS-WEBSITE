@@ -1,13 +1,13 @@
 import { chromium } from 'playwright'
 import fs from 'node:fs'
-const [route, tag, W = 1440, H = 900] = process.argv.slice(2)
+const [routeArg, tag, W = 1440, H = 900] = process.argv.slice(2); const route = routeArg.replace(/^C:\/Program Files\/Git/, '')
 const out = 'qa/shots/after'; fs.mkdirSync(out, { recursive: true })
 const b = await chromium.launch({ channel: 'chrome' })
 const p = await b.newPage({ viewport: { width: +W, height: +H } })
 const errs = []
 p.on('console', (m) => m.type() === 'error' && errs.push(m.text().slice(0, 200)))
 p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message.slice(0, 200)))
-await p.goto('http://localhost:5173' + route, { waitUntil: 'load' })
+await p.goto('http://localhost:5173/' + route.replace(/^\//,''), { waitUntil: 'load' })
 await p.waitForTimeout(3200)
 await p.screenshot({ path: `${out}/${tag}-top.png` })
 const full = process.env.FULL

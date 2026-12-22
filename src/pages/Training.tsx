@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { PageHero } from '../components/ui/PageHero'
+import { TrainingRoadmap } from '../components/v2/Compare'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { training as t } from '../content/training'
@@ -111,6 +112,8 @@ export default function Training() {
         </div>
       </section>
 
+      <TrainingRoadmap number="02" />
+
       <section className="border-b border-rule bg-pale py-12 lg:py-16">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2">
           <RevealBlock direction="left" className="img-zoom overflow-hidden rounded-[6px] border border-blue/25 bg-white">
@@ -122,7 +125,7 @@ export default function Training() {
           </RevealBlock>
           <RevealBlock direction="right" delay={0.08}>
             <SectionHeading
-              eyebrow="02 / Corporate Training"
+              eyebrow="03 / Corporate Training"
               title={t.custom.heading}
               text={t.custom.text}
             />
