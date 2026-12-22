@@ -199,6 +199,7 @@ export default function EngineeringModel() {
     controls.maxDistance = 22
     controls.maxPolarAngle = Math.PI * 0.52
     controls.enableZoom = false // page scroll must stay native; zoom via buttons / pinch
+    renderer.domElement.style.touchAction = 'pan-y' // vertical swipes keep scrolling the page
     controls.target.set(0, 0, 0)
 
     scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x0a1a33, 1.15))
