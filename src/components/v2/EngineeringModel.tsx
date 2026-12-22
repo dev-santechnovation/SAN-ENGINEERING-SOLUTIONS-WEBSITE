@@ -382,11 +382,11 @@ export default function EngineeringModel() {
             aria-pressed={active === p.id}
             aria-label={`Highlight ${p.name}`}
           >
-            <span className={`relative grid h-4 w-4 place-items-center rounded-full border ${active === p.id ? 'border-amber bg-amber' : 'border-cyan bg-navy'}`}>
+            <span className={`relative grid h-5 w-5 place-items-center rounded-full border ${active === p.id ? 'border-amber bg-amber' : 'border-cyan bg-navy'}`}>
               <i className="absolute inset-0 animate-ping rounded-full bg-cyan/40" />
-              <i className="h-1.5 w-1.5 rounded-full bg-white" />
+              <i className="text-[8px] font-bold not-italic leading-none text-white">{PARTS.indexOf(p) + 1}</i>
             </span>
-            <span className={`mono-label hidden whitespace-nowrap border-l pl-2 text-[10px] sm:block ${active === p.id ? 'border-amber text-amber' : 'border-cyan/50 text-cyan/90'}`}>{p.name}</span>
+            <span className={`mono-label whitespace-nowrap border-l bg-midnight/85 px-2 py-0.5 text-[10px] transition-opacity ${active === p.id ? 'border-amber text-amber opacity-100' : 'border-cyan/50 text-cyan/90 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>{p.name}</span>
           </button>
         ))}
         <div className="pointer-events-none absolute left-4 top-4 z-10 mono-label text-[10px] text-cyan/80">Illustrative model · not a SAN product</div>

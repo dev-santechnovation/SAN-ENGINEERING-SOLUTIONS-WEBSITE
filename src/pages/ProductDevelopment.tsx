@@ -31,6 +31,7 @@ export default function ProductDevelopment() {
   return (
     <>
       <PageHero
+        variant="wire"
         crumb="Product Development"
         trail={{ label: 'Services', to: '/engineering-services' }}
         eyebrow="Concept to launch"

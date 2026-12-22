@@ -8,26 +8,23 @@ interface Props {
   className?: string
 }
 
-const base =
-  'btn inline-flex min-h-[50px] items-center justify-center rounded-[5px] px-6 text-[15px] font-bold tracking-[-0.005em] transition-all duration-200 active:scale-[0.99]'
+const base = 'btn cta'
 const variants = {
-  primary: 'bg-blue text-white hover:bg-navy',
+  primary: 'bg-blue text-white shadow-[0_10px_30px_-12px_rgba(0,87,184,.7)] hover:bg-electric',
   white: 'bg-white text-navy hover:bg-pale',
-  outline: 'border border-navy/30 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white',
-  glass: 'border border-white/50 bg-transparent text-white hover:border-white hover:bg-white hover:text-navy',
+  outline: 'cta--light',
+  glass: 'cta--ghost',
   teal: 'bg-teal text-white hover:bg-navy',
-  glow: 'bg-blue text-white hover:bg-navy',
-  orange: 'bg-amber text-white hover:bg-orange',
-  amber: 'bg-amber text-white hover:bg-orange',
+  glow: 'bg-blue text-white hover:bg-electric',
+  orange: 'cta--primary',
+  amber: 'cta--primary',
 }
 
 export function Button({ to, children, variant = 'primary', className = '' }: Props) {
   return (
     <Link to={to} className={`${base} ${variants[variant]} ${className}`}>
       {children}
-      <span aria-hidden="true" className="btn-arrow ml-2.5">
-        →
-      </span>
+      <span aria-hidden="true" className="cta-arrow ml-1">→</span>
     </Link>
   )
 }

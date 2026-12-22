@@ -39,6 +39,7 @@ export default function Training() {
   return (
     <>
       <PageHero
+        variant="wire"
         crumb="Training & Development"
         eyebrow="Training & Development"
         title={<>Industry-ready engineering training</>}

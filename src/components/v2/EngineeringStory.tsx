@@ -30,7 +30,7 @@ function Glyph({ i, color }: { i: number; color: string }) {
   return <svg viewBox="0 0 160 120" className="h-full w-full" aria-hidden="true">{g[i]}</svg>
 }
 
-export function EngineeringStory() {
+export function EngineeringStory({ number = '04' }: { number?: string }) {
   const { profile } = useMotionProfile()
   const pinned = profile === 'full'
   const root = useRef<HTMLElement>(null)
@@ -51,15 +51,28 @@ export function EngineeringStory() {
       const prev = now
       now = i
       setCur(i)
-      const out = (els: HTMLElement[], y: number) => prev >= 0 && gsap.to(els[prev], { yPercent: -y * dir, opacity: y === 110 ? 1 : 0, duration: 0.55, ease: 'power3.inOut' })
-      out(titles, 110); out(nums, 110)
-      gsap.fromTo(titles[i], { yPercent: 110 * dir, opacity: 1 }, { yPercent: 0, duration: 0.8, ease: 'expo.out', delay: prev >= 0 ? 0.12 : 0 })
-      gsap.fromTo(nums[i], { yPercent: 110 * dir }, { yPercent: 0, duration: 0.8, ease: 'expo.out', delay: prev >= 0 ? 0.12 : 0 })
-      if (prev >= 0) {
-        gsap.to(lists[prev], { opacity: 0, y: -16, duration: 0.3, pointerEvents: 'none' })
-        gsap.to(tags[prev], { opacity: 0, duration: 0.25 })
-        imgs[prev].style.zIndex = '1'
-      }
+      // Robust against scroll jumps: every non-active, non-previous layer is reset instantly; only the previous one animates out.
+      const park = (els: HTMLElement[], vars: gsap.TweenVars, out: gsap.TweenVars) =>
+        els.forEach((el, k) => {
+          if (k === i) return
+          gsap.killTweensOf(el)
+          if (k === prev) gsap.to(el, out)
+          else gsap.set(el, vars)
+        })
+      park(titles, { y: 190 * dir }, { y: -190 * dir, duration: 0.55, ease: 'power3.inOut' })
+      park(nums, { yPercent: 110 * dir }, { yPercent: -110 * dir, duration: 0.55, ease: 'power3.inOut' })
+      park(lists, { opacity: 0, pointerEvents: 'none' }, { opacity: 0, y: -16, duration: 0.3, pointerEvents: 'none' })
+      park(tags, { opacity: 0 }, { opacity: 0, duration: 0.25 })
+      imgs.forEach((el, k) => {
+        if (k === i) return
+        gsap.killTweensOf(el)
+        if (k !== prev) gsap.set(el, { clipPath: 'inset(100% 0 0 0)', zIndex: 1 })
+        else el.style.zIndex = '1'
+      })
+      const d = prev >= 0 ? 0.12 : 0
+      gsap.killTweensOf([titles[i], nums[i], lists[i], tags[i], imgs[i]])
+      gsap.fromTo(titles[i], { y: 190 * dir, opacity: 1 }, { y: 0, duration: 0.8, ease: 'expo.out', delay: d })
+      gsap.fromTo(nums[i], { yPercent: 110 * dir }, { yPercent: 0, duration: 0.8, ease: 'expo.out', delay: d })
       imgs[i].style.zIndex = '2'
       gsap.fromTo(imgs[i], { clipPath: dir > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.0, ease: 'expo.inOut' })
       gsap.fromTo(imgs[i].querySelector('img'), { scale: 1.3 }, { scale: 1, duration: 1.4, ease: 'expo.out' })
@@ -70,7 +83,7 @@ export function EngineeringStory() {
     }
 
     // initial state
-    gsap.set(titles, { opacity: 1, yPercent: 110 }); gsap.set(nums, { yPercent: 110 }); gsap.set(lists, { opacity: 0, pointerEvents: 'none' }); gsap.set(tags, { opacity: 0 })
+    gsap.set(titles, { opacity: 1, y: 190 }); gsap.set(nums, { yPercent: 110 }); gsap.set(lists, { opacity: 0, pointerEvents: 'none' }); gsap.set(tags, { opacity: 0 })
     gsap.set(imgs, { clipPath: 'inset(100% 0 0 0)' })
     show(0)
 
@@ -106,7 +119,7 @@ export function EngineeringStory() {
       <section id="services" aria-label="Engineering capabilities" className="on-navy relative isolate overflow-hidden bg-midnight py-16 text-white lg:py-24">
         <TechnicalGrid className="opacity-70" />
         <div className="wrap relative">
-          <p className="mono-label text-cyan">04 — Engineering capabilities</p>
+          <p className="mono-label text-cyan">{number} — Engineering capabilities</p>
           <h2 className="display-md mt-4 max-w-[18ch] !text-white">{engineering.title}</h2>
           <div className="mt-12 space-y-14">
             {services.map((s, i) => (
@@ -141,7 +154,7 @@ export function EngineeringStory() {
         {/* LEFT: number, title, items, CTA */}
         <div className="col-span-5 flex flex-col justify-center">
           <div data-head className="mb-8">
-            <p className="mono-label text-cyan">04 — Engineering capabilities</p>
+            <p className="mono-label text-cyan">{number} — Engineering capabilities</p>
           </div>
           <div className="relative h-[8.5rem] overflow-hidden">
             {services.map((_, i) => (
@@ -178,7 +191,7 @@ export function EngineeringStory() {
               </div>
             ))}
             <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-col gap-1">
-              {services.map((_, i) => <span key={i} data-g className="mono-label bg-midnight/80 px-2 py-1 text-[10px]" style={{ color: VISUALS[i].accent, position: i === 0 ? 'relative' : 'absolute' }}>{VISUALS[i].tag}</span>)}
+              {services.map((_, i) => <span key={i} data-g className="mono-label whitespace-nowrap bg-midnight/80 px-2 py-1 text-[10px]" style={{ color: VISUALS[i].accent, position: i === 0 ? 'relative' : 'absolute' }}>{VISUALS[i].tag}</span>)}
             </div>
           </div>
         </div>

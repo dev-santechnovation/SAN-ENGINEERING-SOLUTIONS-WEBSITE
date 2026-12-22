@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { PageHero } from '../components/ui/PageHero'
+import { EngineeringStory } from '../components/v2/EngineeringStory'
+import { ProcessFlow } from '../components/v2/ProcessFlow'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
-import { ProcessTimeline } from '../components/ui/ProcessTimeline'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { SoftwareStack } from '../components/ui/SoftwareStack'
@@ -76,31 +77,7 @@ export default function Engineering() {
         </MotionList>
       </section>
 
-      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
-        <div className="wrap">
-          <SectionHeading
-            eyebrow="01 / Capabilities"
-            title={e.servicesHeading}
-            text="Six core engineering capability lines supporting OEMs and Tier-1 suppliers from early layout through production release."
-          />
-          <MotionList className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {e.services.map((s, i) => (
-              <MotionItem key={s.title} className="rounded-[6px] border border-rule bg-white p-6 shadow-[0_12px_28px_-20px_rgba(7,25,51,0.22)]">
-                <span className="font-mono text-xs font-semibold text-blue">0{i + 1}</span>
-                <h3 className="mt-2 text-lg font-bold text-ink">{s.title}</h3>
-                <ul className="mt-4 space-y-2 text-sm text-steel">
-                  {s.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </MotionItem>
-            ))}
-          </MotionList>
-        </div>
-      </section>
+      <EngineeringStory number="01" />
 
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
@@ -153,14 +130,7 @@ export default function Engineering() {
         </div>
       </section>
 
-      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
-        <div className="wrap">
-          <SectionHeading eyebrow="04 / Development Timeline" title={e.process.heading} />
-          <div className="mt-12">
-            <ProcessTimeline interactive={false} steps={e.process.steps} />
-          </div>
-        </div>
-      </section>
+      <ProcessFlow number="04" />
 
       <section className="on-navy relative isolate overflow-hidden bg-navy py-20 text-white lg:py-24">
         <div aria-hidden="true" className="blueprint-overlay absolute inset-0 -z-10 opacity-30" />

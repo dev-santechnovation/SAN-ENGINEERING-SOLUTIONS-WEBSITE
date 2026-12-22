@@ -33,6 +33,7 @@ export default function HeavyMachinery() {
   return (
     <>
       <PageHero
+        variant="curtain"
         crumb="Heavy Machinery"
         trail={{ label: 'Industries', to: '/industries' }}
         eyebrow="Heavy Machinery Engineering"

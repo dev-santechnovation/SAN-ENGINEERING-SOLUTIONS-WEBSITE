@@ -52,9 +52,9 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
               const on = k === i
               return (
                 <button key={x.slug} role="tab" id={`ind-tab-${x.slug}`} aria-selected={on} aria-controls="ind-panel" tabIndex={on ? 0 : -1} type="button" onClick={() => go(k)}
-                  className={`group relative shrink-0 whitespace-nowrap border px-4 py-2.5 text-left transition-colors lg:flex lg:w-full lg:items-baseline lg:gap-4 lg:whitespace-normal lg:border-0 lg:border-b lg:border-white/10 lg:px-0 lg:py-[11px] ${on ? 'border-cyan bg-cyan/10 text-white' : 'border-white/15 text-white/55 hover:text-white'}`}>
+                  className={`group relative shrink-0 whitespace-nowrap border px-4 py-2.5 text-left transition-colors lg:flex lg:w-full lg:items-baseline lg:gap-4 lg:whitespace-normal lg:border-0 lg:border-b lg:border-white/10 lg:px-0 lg:py-[9px] ${on ? 'border-cyan bg-cyan/10 text-white' : 'border-white/15 text-white/55 hover:text-white'}`}>
                   <span className="mono-label hidden text-[10px] lg:inline" style={{ color: on ? GROUP[x.group].accent : undefined }}>{String(k + 1).padStart(2, '0')}</span>
-                  <span className={`font-display text-sm font-bold sm:text-base lg:text-[1.65rem] lg:leading-tight lg:transition-transform lg:duration-300 ${on ? 'lg:translate-x-3' : 'lg:group-hover:translate-x-2'}`}>{x.name}</span>
+                  <span className={`font-display text-sm font-bold sm:text-base lg:text-[1.3rem] lg:leading-tight lg:transition-transform lg:duration-300 ${on ? 'lg:translate-x-3' : 'lg:group-hover:translate-x-2'}`}>{x.name}</span>
                   {on && <motion.span layoutId="ind-bar" aria-hidden="true" className="absolute bottom-0 left-0 hidden h-px w-full lg:block" style={{ background: g.accent }} />}
                 </button>
               )

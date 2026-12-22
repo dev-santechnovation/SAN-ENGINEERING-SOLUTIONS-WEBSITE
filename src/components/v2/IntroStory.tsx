@@ -23,7 +23,7 @@ export function IntroStory() {
       <div className="relative mx-auto grid max-w-[1320px] grid-cols-12 gap-x-8 gap-y-14 px-5 sm:px-8">
         <div className="col-span-12 lg:col-span-7 lg:pl-10">
           <p className="mono-label flex items-center gap-3 text-blue"><span className="h-px w-10 bg-blue" /> Who we are</p>
-          <SplitReveal as="h2" className="display-lg mt-6">
+          <SplitReveal as="h2" className="display-md mt-6 !text-[clamp(2rem,4.2vw,4.1rem)]">
             We engineer the product, build the team behind it and train the engineers who come next.
           </SplitReveal>
           <p data-fade className="mt-8 max-w-xl text-lg leading-relaxed text-steel">

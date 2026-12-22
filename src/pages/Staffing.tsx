@@ -1,16 +1,15 @@
 import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { PageHero } from '../components/ui/PageHero'
+import { WorkforceStory } from '../components/v2/WorkforceStory'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
-import { ProcessTimeline } from '../components/ui/ProcessTimeline'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import {
   staffingModels,
   technicalDomains,
   recruitmentInfrastructure,
-  recruitmentPhases,
   slaAndTerms,
   deliveryCapabilities,
   deliveryNote,
@@ -183,18 +182,7 @@ export default function Staffing() {
         </div>
       </section>
 
-      <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
-        <div className="wrap">
-          <SectionHeading
-            eyebrow="04 / Recruitment Process"
-            title="Four stages from JD intake to onboarding"
-            text="Select any stage below to inspect deliverables, screening gates, and onboarding controls."
-          />
-          <div className="mt-10">
-            <ProcessTimeline interactive columns={4} steps={recruitmentPhases} />
-          </div>
-        </div>
-      </section>
+      <WorkforceStory number="04" />
 
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">

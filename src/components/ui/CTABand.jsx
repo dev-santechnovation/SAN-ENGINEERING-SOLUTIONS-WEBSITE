@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { Button } from '../Button'
+import { SplitReveal } from '../../motion/components/SplitReveal'
+import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
+import { MagneticCTA } from '../../motion/components/MagneticCTA'
 
-/** Crisp solid cobalt/navy engineering CTA strip. */
+/** Closing conversion band: dark, gridded, oversized headline, magnetic primary action. */
 export function CTABand({
   eyebrow = 'Start a conversation',
   title,
@@ -12,51 +13,25 @@ export function CTABand({
   secondaryTo = '',
   secondaryHref = '',
 }) {
-  const reduce = useReducedMotion()
-
   return (
-    <section className="on-navy relative isolate overflow-hidden bg-navy py-12 text-white lg:py-16">
-      <div aria-hidden="true" className="blueprint-overlay absolute inset-0 -z-10 opacity-28" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-1 bg-amber" />
-
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="wrap flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center"
-      >
-        <div className="max-w-2xl">
-          {eyebrow && (
-            <p className="inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.14em] text-cyan">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-amber" />
-              {eyebrow}
-            </p>
-          )}
-          <h2 className="mt-3 !text-white">{title}</h2>
-          {text && <p className="mt-3 text-[16.5px] leading-relaxed text-white/82">{text}</p>}
+    <section className="on-navy noise relative isolate overflow-hidden bg-[linear-gradient(135deg,#071426,#0b2242_65%,#0057b8)] py-20 text-white lg:py-28">
+      <TechnicalGrid />
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber via-amber/40 to-transparent" />
+      <div className="wrap relative grid items-end gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          {eyebrow && <p className="mono-label flex items-center gap-3 text-cyan"><span aria-hidden="true" className="h-px w-10 bg-cyan" />{eyebrow}</p>}
+          <SplitReveal as="h2" className="display-md mt-5 max-w-[22ch] !text-[clamp(2rem,4.4vw,4.2rem)] !text-white">{title}</SplitReveal>
+          {text && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/78">{text}</p>}
         </div>
-
-        <div className="flex flex-wrap items-center gap-4">
-          <Button to={primaryTo} variant="amber">
-            {primaryLabel}
-          </Button>
+        <div className="flex flex-wrap items-center gap-4 lg:col-span-4 lg:justify-end">
+          <MagneticCTA to={primaryTo}>{primaryLabel}</MagneticCTA>
           {secondaryHref ? (
-            <a
-              href={secondaryHref}
-              className="btn inline-flex min-h-[50px] items-center rounded-[5px] border border-white/50 px-6 text-[15px] font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-navy"
-            >
-              {secondaryLabel}
-            </a>
+            <a href={secondaryHref} className="cta cta--ghost">{secondaryLabel}</a>
           ) : (
-            secondaryTo && (
-              <Button to={secondaryTo} variant="glass">
-                {secondaryLabel}
-              </Button>
-            )
+            secondaryTo && <MagneticCTA to={secondaryTo} variant="ghost">{secondaryLabel}</MagneticCTA>
           )}
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }

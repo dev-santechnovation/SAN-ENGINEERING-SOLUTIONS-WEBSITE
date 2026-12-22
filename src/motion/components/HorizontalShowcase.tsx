@@ -7,7 +7,7 @@ import { useMotionProfile } from '../MotionProvider'
  * Horizontal storytelling. Full profile: the section pins and vertical scroll drives the track sideways (GSAP).
  * Other profiles: a native, touch-friendly scroll-snap row (no pinning, no scroll hijack).
  */
-export function HorizontalShowcase({ children, label, className = '' }: { children: ReactNode; label: string; className?: string }) {
+export function HorizontalShowcase({ children, label, className = '', overlay }: { children: ReactNode; label: string; className?: string; overlay?: ReactNode }) {
   const root = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const { profile } = useMotionProfile()
@@ -21,7 +21,8 @@ export function HorizontalShowcase({ children, label, className = '' }: { childr
     })
   })
   return (
-    <div ref={root} role="group" aria-label={label} className={`${full ? 'overflow-hidden' : ''} ${className}`}>
+    <div ref={root} role="group" aria-label={label} className={`relative ${full ? 'overflow-hidden' : ''} ${className}`}>
+      {overlay}
       <div ref={track} className={full ? 'flex w-max' : 'flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:px-8'}>{children}</div>
     </div>
   )

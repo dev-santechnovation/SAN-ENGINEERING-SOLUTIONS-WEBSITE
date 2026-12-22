@@ -35,6 +35,7 @@ export default function Contact() {
   return (
     <>
       <PageHero
+        variant="center"
         crumb="Contact Us"
         eyebrow="Get in touch"
         title="Let's discuss your requirement"

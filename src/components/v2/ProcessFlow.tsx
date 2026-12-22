@@ -6,7 +6,7 @@ import { SplitReveal } from '../../motion/components/SplitReveal'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
 /** 06 — Verified 7-step product flow, a scroll-drawn SVG spine with active nodes and expandable stage detail. */
-export function ProcessFlow() {
+export function ProcessFlow({ number = '06' }: { number?: string }) {
   const root = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(0)
   const steps = engineering.process.steps
@@ -36,7 +36,7 @@ export function ProcessFlow() {
       <TechnicalGrid />
       <div className="relative mx-auto grid max-w-[1320px] grid-cols-12 gap-x-10 gap-y-12 px-5 sm:px-8">
         <div className="col-span-12 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-          <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> 06 — Process</p>
+          <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> {number} — Process</p>
           <SplitReveal as="h2" className="display-lg mt-5 !text-white">{engineering.process.heading}</SplitReveal>
           <p className="mt-6 max-w-md text-white/75">Seven stages, each with a clear hand-off. Select a stage to see what happens in it.</p>
           <ul className="mt-8 hidden grid-cols-2 gap-x-6 gap-y-2 lg:grid">

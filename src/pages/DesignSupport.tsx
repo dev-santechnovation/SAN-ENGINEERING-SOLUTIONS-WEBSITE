@@ -51,6 +51,7 @@ export default function DesignSupport() {
   return (
     <>
       <PageHero
+        variant="wire" accent="#00d4ff"
         crumb="Design &amp; Support"
         trail={{ label: 'Services', to: '/engineering-services' }}
         eyebrow="Engineering Services"

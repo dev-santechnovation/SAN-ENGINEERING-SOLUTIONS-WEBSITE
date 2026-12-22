@@ -48,6 +48,7 @@ export default function DataConversion() {
   return (
     <>
       <PageHero
+        variant="wire" accent="#00d4ff"
         crumb="Data Conversion"
         trail={{ label: 'Services', to: '/engineering-services' }}
         eyebrow="Engineering Services"

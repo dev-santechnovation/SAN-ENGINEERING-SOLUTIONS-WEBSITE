@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Search, X } from 'lucide-react'
 import { PageHero } from '../components/ui/PageHero'
+import { IndustryExplorer } from '../components/v2/IndustryExplorer'
 import { CTABand } from '../components/ui/CTABand'
 import { allIndustries } from '../content/sanData'
 import { primaryCta } from '../content/site'
@@ -54,6 +55,7 @@ export default function Industries() {
   return (
     <>
       <PageHero
+        variant="center"
         crumb="Industries"
         eyebrow="Industry Explorer"
         title={<>Thirteen industries we serve</>}
@@ -83,7 +85,9 @@ export default function Industries() {
         </div>
       </PageHero>
 
-      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
+      <IndustryExplorer number="01" heading="Pick a sector. See what we do in it." />
+
+      <section id="directory" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="relative w-full max-w-md">

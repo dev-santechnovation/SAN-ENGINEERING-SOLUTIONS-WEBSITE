@@ -6,17 +6,18 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 import { AnimatedCounter } from '../ui/AnimatedCounter'
 
 /** 08 — Workforce delivery as a horizontal story: four recruitment phases, then the ODC case study. */
-export function WorkforceStory() {
+export function WorkforceStory({ number = '08' }: { number?: string }) {
   const panel = 'relative flex w-[88vw] shrink-0 snap-center flex-col justify-center sm:w-[70vw] lg:h-screen lg:w-[62vw] lg:px-14 lg:py-24'
   return (
     <section id="workforce" className="on-navy relative isolate overflow-hidden bg-navy text-white" aria-label="Workforce delivery">
       <TechnicalGrid />
       <div className="relative">
-        <div className="mx-auto max-w-[1320px] px-5 pt-20 sm:px-8 lg:absolute lg:inset-x-0 lg:top-24 lg:z-10 lg:pt-0">
-          <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> 08 — Workforce solutions</p>
+        <HorizontalShowcase label="Recruitment phases and delivery case study" className="pt-10 lg:pt-0" overlay={
+        <div className="mx-auto px-5 pt-20 sm:px-8 lg:absolute lg:left-0 lg:top-24 lg:z-10 lg:pt-0 lg:pl-[8vw]">
+          <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> {number} — Workforce solutions</p>
           <h2 className="display-md mt-3 max-w-[22ch] !text-white">A structured four-phase recruitment workflow.</h2>
         </div>
-        <HorizontalShowcase label="Recruitment phases and delivery case study" className="pt-10 lg:pt-0">
+}>
           <div className="hidden w-[10vw] shrink-0 lg:block" />
           {recruitmentPhases.map((p, i) => (
             <article key={p.phase} className={`${panel} border-l border-white/10 p-6 lg:pt-44`}>

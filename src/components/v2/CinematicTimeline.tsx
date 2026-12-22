@@ -64,7 +64,7 @@ function Stage({ y }: { y: (typeof years)[number] }) {
  * 09 — Documentary-style company journey. Desktop: pinned stage whose whole composition (backdrop, numeral, logos)
  * transitions per year, driven by scroll, direct selection or arrow keys. Other profiles: static vertical timeline.
  */
-export function CinematicTimeline() {
+export function CinematicTimeline({ number = '09' }: { number?: string }) {
   const { profile } = useMotionProfile()
   const pinned = profile === 'full'
   const root = useRef<HTMLElement>(null)
@@ -99,7 +99,7 @@ export function CinematicTimeline() {
       <section className="on-navy relative isolate overflow-hidden bg-midnight py-20 text-white" aria-label="Company journey">
         <TechnicalGrid />
         <div className="wrap relative">
-          <p className="mono-label text-cyan">09 — Our journey</p>
+          <p className="mono-label text-cyan">{number} — Our journey</p>
           <h2 className="display-md mt-4 max-w-[16ch] !text-white">Built steadily since 2017.</h2>
           <ol className="relative mt-12 space-y-14 border-l border-cyan/40 pl-6 sm:pl-10">
             {years.map((y) => (
@@ -124,7 +124,7 @@ export function CinematicTimeline() {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#050e1c_15%,rgba(5,14,28,.55))]" />
       <TechnicalGrid />
       <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-center px-8 pb-24 pt-24">
-        <p className="mono-label mb-6 flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> 09 — Our journey · built steadily since 2017</p>
+        <p className="mono-label mb-6 flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> {number} — Our journey · built steadily since 2017</p>
         <AnimatePresence mode="wait">
           <motion.div key={years[k].year} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }} aria-live="polite">
             <Stage y={years[k]} />

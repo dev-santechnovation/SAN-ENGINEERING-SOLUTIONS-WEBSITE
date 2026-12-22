@@ -1,15 +1,23 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { useGsap } from '../../motion/useGsap'
+import { useMotionProfile } from '../../motion/MotionProvider'
+import { SplitReveal } from '../../motion/components/SplitReveal'
+import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
 /**
- * Authoritative corporate page hero with subtle image parallax and crisp blue bottom rule.
+ * Cinematic inner-page hero. Three compositions:
+ *  - "curtain": full-bleed image opens through a clip-path curtain (default)
+ *  - "wire":    image framed on the right with a drawn blueprint overlay and scan line
+ *  - "center":  centred oversized typography over the grid
+ * Title is a masked SplitText reveal; the image exits in depth on scroll (full motion only).
  */
 /**
  * @param {{
  *   crumb?: string,
  *   trail?: { label: string, to: string } | null,
  *   eyebrow?: string,
+ *   index?: string,
  *   title: import('react').ReactNode,
  *   text?: import('react').ReactNode,
  *   image?: string,
@@ -19,88 +27,70 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
  *   aside?: import('react').ReactNode,
  *   tall?: boolean,
  *   position?: string,
+ *   variant?: 'curtain' | 'wire' | 'center',
+ *   accent?: string,
  * }} props
  */
-export function PageHero({ crumb = '', trail = null, eyebrow = '', title, text = null, image = '', videoSrc = '', alt = '', children = null, aside = null, tall = false, position = 'center' }) {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '12%'])
-  const rise = (d) => ({
-    initial: reduce ? false : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.52, delay: d, ease: [0.22, 1, 0.36, 1] },
-  })
+export function PageHero({ crumb = '', trail = null, eyebrow = '', index = '', title, text = null, image = '', videoSrc = '', alt = '', children = null, aside = null, tall = false, position = 'center', variant = 'curtain', accent = '#ff961b' }) {
+  const root = useRef(null)
+  const { profile } = useMotionProfile()
+  const playVideo = videoSrc && profile === 'full'
 
+  useGsap(root, ({ gsap, full, reduced }) => {
+    if (reduced || !root.current) return
+    const q = (s) => gsap.utils.toArray(`[data-p="${s}"]`, root.current)
+    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
+    tl.from(q('media'), { clipPath: variant === 'wire' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', duration: 1.1, ease: 'expo.inOut' }, 0)
+      .from(q('img'), { scale: 1.3, duration: 1.6 }, 0)
+      .from(q('crumb'), { opacity: 0, y: 12, duration: 0.6 }, 0.3)
+      .from(q('label'), { opacity: 0, x: -18, duration: 0.7 }, 0.4)
+      .from(q('text'), { opacity: 0, y: 22, duration: 0.8 }, 0.75)
+      .from(q('actions'), { opacity: 0, y: 22, duration: 0.8 }, 0.9)
+      .from(q('aside'), { opacity: 0, y: 40, duration: 1 }, 0.6)
+    if (full) {
+      const st = { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 }
+      gsap.to(q('img'), { yPercent: 14, scale: 1.1, ease: 'none', scrollTrigger: st })
+      gsap.to(q('content'), { yPercent: -14, opacity: 0.1, ease: 'none', scrollTrigger: { ...st, end: '80% top' } })
+    }
+  }, [variant])
+
+  const minH = tall ? 'min-h-[600px] lg:min-h-[660px]' : 'min-h-[480px] lg:min-h-[540px]'
   return (
-    <section ref={ref} className={`on-navy relative isolate overflow-hidden bg-navy text-white ${tall ? 'min-h-[480px] lg:min-h-[540px]' : 'min-h-[320px] lg:min-h-[370px]'}`}>
-      {videoSrc && !reduce ? (
-        <video
-          src={videoSrc}
-          poster={image ? `/images/${image}` : undefined}
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-          className="absolute inset-0 -z-30 h-full w-full object-cover opacity-48"
-        />
-      ) : (
-        image && (
-          <motion.img
-            src={`/images/${image}`}
-            alt={alt}
-            style={{ y, objectPosition: position }}
-            className="absolute inset-0 -z-30 h-[114%] w-full object-cover opacity-44"
-            loading="eager"
-            fetchPriority="high"
-          />
-        )
-      )}
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-r from-navy via-navy/88 to-navy/55" />
-      <div aria-hidden="true" className="blueprint-overlay absolute inset-0 -z-10 opacity-30" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1 bg-blue" />
+    <section ref={root} className={`on-navy noise relative isolate overflow-hidden bg-midnight text-white ${minH}`}>
+      {/* media */}
+      <div data-p="media" className={`absolute inset-0 -z-30 ${variant === 'wire' ? 'lg:left-[46%]' : ''}`}>
+        <div data-p="img" className="absolute -inset-[4%]">
+          {image && <img src={`/images/${image}`} alt={alt} loading="eager" fetchPriority="high" style={{ objectPosition: position }} className="h-full w-full object-cover" />}
+          {playVideo && <video src={videoSrc} poster={image ? `/images/${image}` : undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
+        </div>
+      </div>
+      <div aria-hidden="true" className={`absolute inset-0 -z-20 ${variant === 'wire' ? 'bg-[linear-gradient(90deg,#050e1c_46%,rgba(5,14,28,.15)_70%,rgba(5,14,28,.55))]' : variant === 'center' ? 'bg-midnight/80' : 'bg-[linear-gradient(95deg,#050e1c_10%,rgba(5,14,28,.82)_45%,rgba(5,14,28,.4))]'}`} />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-20 h-1/3 bg-gradient-to-t from-midnight to-transparent" />
+      <div className="absolute inset-0 -z-10"><TechnicalGrid /></div>
+      {index && <span aria-hidden="true" className="sec-num pointer-events-none absolute -bottom-4 right-4 -z-10 text-white hidden lg:block">{index}</span>}
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan/60 to-transparent" />
+      <span aria-hidden="true" className="absolute bottom-0 left-0 h-1 w-24" style={{ background: accent }} />
 
-      <div className={`wrap grid items-center gap-8 ${aside ? 'lg:grid-cols-12 lg:gap-10' : ''} ${tall ? 'py-16 lg:py-20' : 'py-12 lg:py-16'} min-h-[inherit]`}>
-        <div className={aside ? 'lg:col-span-6' : 'max-w-3xl'}>
+      <div data-p="content" className={`wrap relative grid ${minH} items-center gap-10 pb-16 pt-36 ${aside ? 'lg:grid-cols-12' : ''}`}>
+        <div className={`${aside ? 'lg:col-span-6' : variant === 'center' ? 'mx-auto max-w-4xl text-center' : 'max-w-3xl'}`}>
           {crumb && (
-            <motion.nav {...rise(0)} aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-[13px] font-semibold text-white/75">
+            <nav data-p="crumb" aria-label="Breadcrumb" className={`mono-label mb-5 flex flex-wrap items-center gap-2 text-[11px] text-white/70 ${variant === 'center' ? 'justify-center' : ''}`}>
               <Link to="/" className="hover:text-white">Home</Link>
-              {trail && (
-                <>
-                  <span aria-hidden="true">/</span>
-                  <Link to={trail.to} className="hover:text-white">{trail.label}</Link>
-                </>
-              )}
+              {trail && (<><span aria-hidden="true">/</span><Link to={trail.to} className="hover:text-white">{trail.label}</Link></>)}
               <span aria-hidden="true">/</span>
-              <span className="text-amber">{crumb}</span>
-            </motion.nav>
+              <span style={{ color: accent }}>{crumb}</span>
+            </nav>
           )}
           {eyebrow && (
-            <motion.p {...rise(0.05)} className="inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.14em] text-cyan">
-              <span aria-hidden="true" className="h-[2px] w-7 bg-amber" />
-              {eyebrow}
-            </motion.p>
+            <p data-p="label" className={`mono-label mb-5 flex items-center gap-3 text-cyan ${variant === 'center' ? 'justify-center' : ''}`}>
+              <span aria-hidden="true" className="h-px w-10 bg-cyan" />{index ? `${index} — ` : ''}{eyebrow}
+            </p>
           )}
-          <motion.h1 {...rise(0.1)} className="mt-3 !text-white">
-            {title}
-          </motion.h1>
-          {text && (
-            <motion.p {...rise(0.16)} className="mt-4 max-w-2xl text-[17.5px] leading-relaxed text-white/85">
-              {text}
-            </motion.p>
-          )}
-          {children && (
-            <motion.div {...rise(0.22)} className="mt-7 flex flex-wrap items-center gap-4">
-              {children}
-            </motion.div>
-          )}
+          <SplitReveal as="h1" when="load" delay={0.4} className="page-title !text-white">{title}</SplitReveal>
+          {text && <p data-p="text" className={`mt-6 max-w-2xl text-[17.5px] leading-relaxed text-white/80 ${variant === 'center' ? 'mx-auto' : ''}`}>{text}</p>}
+          {children && <div data-p="actions" className={`mt-8 flex flex-wrap items-center gap-4 ${variant === 'center' ? 'justify-center' : ''}`}>{children}</div>}
         </div>
-        {aside && (
-          <motion.div {...rise(0.18)} className="lg:col-span-6">
-            {aside}
-          </motion.div>
-        )}
+        {aside && <div data-p="aside" className="lg:col-span-6">{aside}</div>}
       </div>
     </section>
   )

@@ -6,11 +6,10 @@ import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { ClientLogo } from '../components/ui/ClientLogo'
-import { CompanyTimeline } from '../components/ui/CompanyTimeline'
+import { CinematicTimeline } from '../components/v2/CinematicTimeline'
 import { about as a } from '../content/about'
 import {
   sanGroupTimeline,
-  milestonesByYear,
   clientDeployments,
   allClientNames,
   recruitmentInfrastructure,
@@ -102,18 +101,11 @@ export default function About() {
         </div>
       </section>
 
+      <CinematicTimeline number="03" />
+
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap grid gap-12 lg:grid-cols-12">
-          <RevealBlock direction="left" className="lg:col-span-6">
-            <SectionHeading
-              eyebrow="03 / Milestones"
-              title="Building partnerships since 2017"
-            />
-            <div className="mt-8">
-              <CompanyTimeline milestones={milestonesByYear} />
-            </div>
-          </RevealBlock>
-          <RevealBlock direction="right" delay={0.08} className="lg:col-span-6">
+          <RevealBlock direction="right" delay={0.08} className="lg:col-span-8 lg:col-start-3">
             <SectionHeading eyebrow="Company Strength" title={a.growth.heading} />
             <div className="mt-8 rounded-[6px] border border-rule bg-white p-5 shadow-[0_12px_28px_-20px_rgba(7,25,51,0.22)]">
               <LineChart data={growth} caption={a.growth.caption} />
