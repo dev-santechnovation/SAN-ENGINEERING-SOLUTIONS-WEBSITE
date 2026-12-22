@@ -1,8 +1,9 @@
 @import 'tailwindcss';
+@import './motion/v2.css';
 
 @theme {
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Manrope Variable', 'Manrope', 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'Sora', 'Inter Variable', system-ui, sans-serif;
 
   /* SAN Engineering Solutions — Master Design Tokens */
   --color-navy: #071426; /* Deep Engineering Navy */

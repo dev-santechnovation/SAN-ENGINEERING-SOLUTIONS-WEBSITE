@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion'
 import { Layout } from './components/Layout'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
 import { Preloader } from './components/ui/Preloader'
+import { MotionProvider } from './motion/MotionProvider'
 import Home from './pages/Home'
 import Engineering from './pages/Engineering'
 import ProductDevelopment from './pages/ProductDevelopment'
@@ -21,6 +22,7 @@ import Admin from './pages/Admin'
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <MotionProvider>
       <Preloader />
       <ErrorBoundary>
         <Routes>
@@ -42,6 +44,7 @@ export default function App() {
           </Route>
         </Routes>
       </ErrorBoundary>
+    </MotionProvider>
     </MotionConfig>
   )
 }

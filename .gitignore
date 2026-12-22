@@ -31,3 +31,6 @@ dist-server
 !.env.example
 ADMIN-LOGIN.txt
 uploads
+qa/shots
+qa/video
+qa/trace

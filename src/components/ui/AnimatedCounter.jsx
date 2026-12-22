@@ -4,7 +4,7 @@ import { useInView, useReducedMotion } from 'framer-motion'
 /** Counts up to `value` once when scrolled into view. Shows the final value instantly if motion is reduced. */
 export function AnimatedCounter({ value, prefix = '', suffix = '', decimals = 0, grouping = true, duration = 1.6, className = '' }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const inView = useInView(ref, { once: true, margin: '0px 0px 0px 0px' })
   const reduce = useReducedMotion()
   const [n, setN] = useState(reduce ? value : 0)
 
