@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { company } from '../content/site'
 import { facilityCities } from '../content/sanData'
+import { scrollToTarget } from '../motion/MotionProvider'
 
 const FOOTER_SERVICES = [
   { label: 'Engineering Services', to: '/engineering-services' },
@@ -32,20 +33,12 @@ export function Footer() {
   useSiteContent()
   return (
     <footer className="on-navy relative overflow-hidden bg-midnight text-white">
-      <div aria-hidden="true" className="blueprint-overlay absolute inset-0 opacity-18 pointer-events-none" />
+      
       <div aria-hidden="true" className="relative h-1 w-full bg-amber" />
       <div className="wrap relative py-12 lg:py-14">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="inline-block rounded-[6px] bg-white px-3 py-2">
-              <img
-                src="/san-logo.png"
-                alt={company.name}
-                width={3122}
-                height={1280}
-                className="h-9 w-auto"
-              />
-            </div>
+            <span className="inline-flex rounded-[4px] bg-white px-3 py-1.5"><img src="/san-logo-color.webp" alt={company.name} width={720} height={295} className="h-11 w-auto" /></span>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
               Integrated engineering, technical workforce, and industrial training partner serving OEMs and technology leaders across {facilityCities.join(', ')} and pan-India client hubs.
             </p>
@@ -70,11 +63,11 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">Services</p>
+            <p className="mono-label text-cyan">Services</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {FOOTER_SERVICES.map((n) => (
                 <li key={n.to}>
-                  <Link to={n.to} className="text-white/80 transition hover:text-stone">
+                  <Link to={n.to} className="inline-block text-white/80 transition duration-200 hover:translate-x-1 hover:text-amber">
                     {n.label}
                   </Link>
                 </li>
@@ -83,11 +76,11 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">Company</p>
+            <p className="mono-label text-cyan">Company</p>
             <ul className="mt-4 space-y-2.5 text-sm">
               {FOOTER_COMPANY.map((n) => (
                 <li key={n.to}>
-                  <Link to={n.to} className="text-white/80 transition hover:text-stone">
+                  <Link to={n.to} className="inline-block text-white/80 transition duration-200 hover:translate-x-1 hover:text-amber">
                     {n.label}
                   </Link>
                 </li>
@@ -96,7 +89,7 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">SAN Group</p>
+            <p className="mono-label text-cyan">SAN Group</p>
             <ul className="mt-4 space-y-2 text-sm text-white/75">
               {GROUP_COMPANIES.map((g) => (
                 <li key={g}>{g}</li>
@@ -120,7 +113,7 @@ export function Footer() {
             <p>Perundurai · Coimbatore — Tamil Nadu, India</p>
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={() => scrollToTarget(0)}
               className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/25 px-3 py-1.5 text-xs font-semibold text-white transition hover:border-amber hover:bg-amber hover:text-white"
             >
               Back to top

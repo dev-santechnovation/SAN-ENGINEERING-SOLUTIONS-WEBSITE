@@ -82,3 +82,7 @@ html[data-motion='optimized'] [data-split]:not(.is-split) { visibility: hidden; 
 .hero-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; font-size: clamp(2.5rem, 6.1vw, 6.1rem); }
 .page-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; font-size: clamp(2.3rem, 5.2vw, 5rem); }
 .cta::after{pointer-events:none}
+/* Safety net: if the split-text effect never runs (script error), reveal the text after a short delay */
+@keyframes splitFallback { to { visibility: visible; } }
+html[data-motion='full'] [data-split]:not(.is-split),
+html[data-motion='optimized'] [data-split]:not(.is-split) { animation: splitFallback 0s linear 2.8s forwards; }

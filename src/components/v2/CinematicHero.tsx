@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { Play } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { useGsap } from '../../motion/useGsap'
 import { useMotionProfile } from '../../motion/MotionProvider'
 import { SplitReveal } from '../../motion/components/SplitReveal'
@@ -7,7 +6,6 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 import { MagneticCTA } from '../../motion/components/MagneticCTA'
 import { AnimatedCounter } from '../ui/AnimatedCounter'
 import { MarqueeStrip } from '../ui/MarqueeStrip'
-import { ShowreelModal } from '../ui/ShowreelModal'
 import { SHOWREEL_TRACKS } from '../../content/showreelTracks'
 
 const STATS = [
@@ -30,7 +28,6 @@ export function CinematicHero() {
   const root = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const { profile } = useMotionProfile()
-  const [reelOpen, setReelOpen] = useState(false)
   const track = SHOWREEL_TRACKS[0]
   const playVideo = profile === 'full' || profile === 'optimized'
 
@@ -160,9 +157,6 @@ export function CinematicHero() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span data-h="cta"><MagneticCTA to="/contact-us?type=engineering">Request a Quote</MagneticCTA></span>
-              <button data-h="cta" type="button" onClick={() => setReelOpen(true)} className="cta cta--ghost">
-                <Play className="h-4 w-4 fill-current" aria-hidden="true" /> <span>Watch showreel</span>
-              </button>
               <span data-h="cta"><MagneticCTA to="#services" variant="light" arrow={false} className="!px-1 !border-white/0 !text-white/80 hover:!bg-transparent hover:!text-cyan">Explore services ↓</MagneticCTA></span>
             </div>
           </div>
@@ -198,7 +192,6 @@ export function CinematicHero() {
         </div>
       </section>
       <MarqueeStrip items={TICKER} variant="ticker" />
-      <ShowreelModal open={reelOpen} onClose={() => setReelOpen(false)} />
     </>
   )
 }

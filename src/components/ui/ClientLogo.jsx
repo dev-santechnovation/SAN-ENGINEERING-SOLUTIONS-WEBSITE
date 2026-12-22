@@ -29,7 +29,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
               alt=""
               aria-hidden="true"
               onError={() => setBroken(true)}
-              className="max-h-full max-w-full object-contain"
+              className={`max-h-full max-w-full object-contain ${entry.darken ? 'brightness-0' : ''}`}
             />
           </span>
         ) : (
@@ -93,7 +93,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
           title={name}
           loading="lazy"
           onError={() => setBroken(true)}
-          className="max-h-[46px] max-w-[144px] object-contain"
+          className={`max-h-[46px] max-w-[144px] object-contain ${entry.darken ? 'brightness-0' : ''}`}
         />
       </div>
     )

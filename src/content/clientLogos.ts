@@ -10,6 +10,8 @@ export interface ClientLogoEntry {
   withLabel?: boolean
   /** Optional custom short display label when paired with an icon mark. */
   label?: string
+  /** Source artwork is white-on-transparent: render dark so it shows on light tiles. */
+  darken?: boolean
 }
 
 export const clientLogoEntries: Record<string, ClientLogoEntry> = {
@@ -22,7 +24,7 @@ export const clientLogoEntries: Record<string, ClientLogoEntry> = {
   'CNH Industrial': { src: '/logos/cnh-industrial.svg' },
   'Bull Machines': { src: '/logos/bull-machines.png' },
   'TATA Motors': { src: '/logos/tata-motors.svg' },
-  'TATA Autocomp': { src: '/logos/tata-autocomp.svg' },
+  'TATA Autocomp': { src: '/logos/tata-autocomp.svg', darken: true },
   LTTS: { src: '/logos/ltts.png' },
   Deloitte: { src: '/logos/deloitte.svg' },
   ARi: { src: '/logos/ari.png', withLabel: true, label: 'ARi' },

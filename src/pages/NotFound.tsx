@@ -42,7 +42,7 @@ export default function NotFound() {
   }, [])
   return (
     <>
-      <section className="on-navy relative isolate overflow-hidden bg-navy py-14 text-white lg:py-20">
+      <section className="on-navy relative isolate overflow-hidden bg-navy pb-16 pt-36 text-white lg:pb-24">
         <div aria-hidden="true" className="blueprint-overlay absolute inset-0 -z-10 opacity-30" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1 bg-blue" />
 

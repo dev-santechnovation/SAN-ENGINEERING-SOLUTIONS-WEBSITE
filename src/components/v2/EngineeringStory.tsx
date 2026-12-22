@@ -91,7 +91,7 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
       id: 'eng-pin',
       trigger: root.current,
       start: 'top top',
-      end: `+=${n * 75}%`,
+      end: `+=${n * 55}%`,
       pin: true,
       anticipatePin: 1,
       onUpdate: (s) => {
@@ -150,39 +150,39 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
       <div data-glow className="pointer-events-none absolute -left-[10%] top-[10%] h-[80%] w-[60%] rounded-full opacity-25 blur-3xl" style={{ backgroundColor: VISUALS[0].accent }} />
       <TechnicalGrid />
 
-      <div className="relative mx-auto grid h-full max-w-[1400px] grid-cols-12 gap-8 px-8 pb-20 pt-28">
+      <div className="relative mx-auto grid h-full max-w-[1400px] grid-cols-12 gap-8 px-8 pb-[4.5rem] pt-24">
         {/* LEFT: number, title, items, CTA */}
         <div className="col-span-5 flex flex-col justify-center">
           <div data-head className="mb-8">
             <p className="mono-label text-cyan">{number} — Engineering capabilities</p>
           </div>
-          <div className="relative h-[8.5rem] overflow-hidden">
+          <div className="grid overflow-hidden">
             {services.map((_, i) => (
-              <div key={i} data-n className="absolute inset-0 font-display text-[8rem] font-extrabold leading-none tracking-tighter" style={{ WebkitTextStroke: `1.5px ${VISUALS[i].accent}`, color: 'transparent' }} aria-hidden="true">
+              <div key={i} data-n className="[grid-area:1/1] font-display text-[clamp(4rem,15vh,8rem)] font-extrabold leading-[0.95] tracking-tighter" style={{ WebkitTextStroke: `1.5px ${VISUALS[i].accent}`, color: 'transparent' }} aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </div>
             ))}
           </div>
-          <div className="relative mt-4 h-[9.5rem] overflow-hidden">
+          <div className="mt-3 grid overflow-hidden py-1">
             {services.map((s) => (
-              <h3 key={s.title} data-t className="absolute inset-x-0 top-0 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight !text-white">{s.title}</h3>
+              <h3 key={s.title} data-t className="[grid-area:1/1] font-display text-[clamp(1.6rem,5.2vh,2.6rem)] font-extrabold leading-[1.08] tracking-tight !text-white">{s.title}</h3>
             ))}
           </div>
-          <div className="relative mt-3 h-[12rem]">
+          <div className="mt-4 grid">
             {services.map((s, i) => (
-              <div key={s.title} data-l className="absolute inset-0">
-                <ul className="space-y-2 text-[15.5px] text-white/80">
+              <div key={s.title} data-l className="[grid-area:1/1]">
+                <ul className="space-y-[clamp(2px,0.9vh,8px)] text-[clamp(14px,2vh,15.5px)] text-white/80">
                   {s.items.map((it) => <li key={it} className="flex gap-3"><span className="mt-[11px] h-px w-5 shrink-0" style={{ background: VISUALS[i].accent }} />{it}</li>)}
                 </ul>
               </div>
             ))}
           </div>
-          <Link to="/engineering-services" className="cta cta--primary mt-6 self-start">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>
+          <Link to="/engineering-services" className="cta cta--primary mt-5 self-start">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>
         </div>
 
         {/* RIGHT: imagery */}
         <div className="relative col-span-7 self-center">
-          <div className="relative aspect-[4/3] overflow-hidden border border-white/15 bg-deep shadow-[0_40px_120px_-40px_rgba(0,0,0,.8)]">
+          <div className="relative h-[min(58vh,620px)] w-full overflow-hidden border border-white/15 bg-deep shadow-[0_40px_120px_-40px_rgba(0,0,0,.8)]">
             {services.map((_, i) => (
               <div key={i} data-i className="absolute inset-0" style={{ zIndex: 1 }}>
                 <img src={`/images/${VISUALS[i].img}`} alt={VISUALS[i].alt} className="h-full w-full object-cover" />

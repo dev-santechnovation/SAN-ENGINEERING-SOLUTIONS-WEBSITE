@@ -12,15 +12,14 @@ export function WorkforceStory({ number = '08' }: { number?: string }) {
     <section id="workforce" className="on-navy relative isolate overflow-hidden bg-navy text-white" aria-label="Workforce delivery">
       <TechnicalGrid />
       <div className="relative">
-        <HorizontalShowcase label="Recruitment phases and delivery case study" className="pt-10 lg:pt-0" overlay={
-        <div className="mx-auto px-5 pt-20 sm:px-8 lg:absolute lg:left-0 lg:top-24 lg:z-10 lg:pt-0 lg:pl-[8vw]">
-          <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> {number} — Workforce solutions</p>
-          <h2 className="display-md mt-3 max-w-[22ch] !text-white">A structured four-phase recruitment workflow.</h2>
-        </div>
-}>
-          <div className="hidden w-[10vw] shrink-0 lg:block" />
+        <HorizontalShowcase label="Recruitment phases and delivery case study" className="pt-10 lg:pt-0">
+          <div className="flex shrink-0 flex-col justify-center px-5 pt-16 sm:px-8 lg:h-screen lg:w-[46vw] lg:pl-[8vw] lg:pr-10 lg:pt-24">
+            <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> {number} — Workforce solutions</p>
+            <h2 className="display-md mt-3 !text-white">A structured four-phase recruitment workflow.</h2>
+            <p className="mono-label mt-6 hidden text-white/60 lg:block">Scroll to move through the phases →</p>
+          </div>
           {recruitmentPhases.map((p, i) => (
-            <article key={p.phase} className={`${panel} border-l border-white/10 p-6 lg:pt-44`}>
+            <article key={p.phase} className={`${panel} border-l border-white/10 p-6 lg:pt-24`}>
               <span aria-hidden="true" className="absolute right-6 top-24 font-display text-[10rem] font-extrabold leading-none text-white/[.05] lg:text-[14rem]">{i + 1}</span>
               <p className="mono-label text-amber">{p.phase}</p>
               <h3 className="mt-3 font-display text-2xl font-extrabold !text-white sm:text-4xl">{p.title}</h3>
@@ -30,7 +29,7 @@ export function WorkforceStory({ number = '08' }: { number?: string }) {
               </ul>
             </article>
           ))}
-          <article className={`${panel} border-l border-white/10 bg-deep/60 p-6 lg:w-[78vw] lg:pt-44`}>
+          <article className={`${panel} border-l border-white/10 bg-deep/60 p-6 lg:w-[78vw] lg:pt-24`}>
             <p className="mono-label text-amber">Featured case study</p>
             <h3 className="mt-3 max-w-[22ch] font-display text-2xl font-extrabold !text-white sm:text-4xl">{odcCaseStudy.client}</h3>
             <p className="mt-4 max-w-2xl text-white/75">{odcCaseStudy.summary}</p>
