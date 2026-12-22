@@ -1,0 +1,21 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import express from 'express'
+import type { Express } from 'express'
+
+/** Optional: serve the prerendered website (dist/) from Node too, so one process is enough without Nginx. */
+export function serveWebsite(app: Express) {
+  const dist = path.resolve(process.cwd(), 'dist')
+  const notFound = path.join(dist, '404.html')
+  app.use(
+    express.static(dist, {
+      index: 'index.html',
+      setHeaders: (res, p) => p.includes(`${path.sep}assets${path.sep}`) && res.set('Cache-Control', 'public, max-age=31536000, immutable'),
+    }),
+  )
+  app.use((_req, res) => {
+    res.status(404)
+    if (fs.existsSync(notFound)) res.sendFile(notFound)
+    else res.end()
+  })
+}

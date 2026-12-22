@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Manrope Variable', 'Manrope', 'Inter Variable', system-ui, sans-serif;
+
+  /* SAN Engineering Solutions — Master Design Tokens */
+  --color-navy: #071426; /* Deep Engineering Navy */
+  --color-midnight: #050e1c; /* Ultra-deep Contrast Navy */
+  --color-deep: #0b2242; /* Elevated Navy Surface */
+  --color-blue: #0057b8; /* Corporate Blue */
+  --color-electric: #168bff; /* Electric Blue */
+  --color-teal: #007ea7; /* Secondary Engineering Blue-Cyan */
+  --color-cyan: #00d4ff; /* Technology Cyan */
+  --color-amber: #ff961b; /* Industrial Orange */
+  --color-orange: #e07b00; /* Accessible Industrial Orange Hover */
+  --color-indigo: #0057b8; /* Mapped cleanly to Corporate Blue */
+  --color-stone: #dbe7f4; /* Blueprint Mist */
+  --color-stone-soft: #eef4fa; /* Subtle Steel Surface */
+  --color-tint-blue: #f0f6fc; /* Light Architectural Tint */
+  --color-tint-teal: #eaf4fb; /* Cool Blueprint Tint */
+  --color-ink: #172335; /* Graphite Heading Ink */
+  --color-steel: #374961; /* Accessible Body Ink */
+  --color-slate-bg: #f4f8fc; /* Ice White Band */
+  --color-rule: #d3dfec; /* Hairline Border */
+  --color-pale: #e3eef9; /* Hover Surface */
+  --color-white: #ffffff; /* Pure White */
+
+  /* Accessible Semantic Colors */
+  --color-success: #117a52;
+  --color-warning: #b45309;
+  --color-danger: #b42318;
+  --color-info: #0057b8;
+
+  --breakpoint-nav: 68.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-[#f4f8fc] font-sans text-steel antialiased;
+    font-size: 16.5px;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+  h1 {
+    @apply font-extrabold text-ink;
+    font-size: clamp(2.35rem, 4.1vw, 3.65rem);
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+  }
+  .hero-h1 {
+    font-size: clamp(2.6rem, 4.9vw, 4.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    @apply font-extrabold text-ink;
+    font-size: clamp(1.85rem, 3vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.024em;
+  }
+  h3 {
+    @apply font-bold text-ink;
+    font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+    line-height: 1.25;
+    letter-spacing: -0.014em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-cyan);
+  }
+  .on-navy h1,
+  .on-navy h2,
+  .on-navy h3 {
+    color: #ffffff;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1380px] px-5 sm:px-8;
+  }
+  .measure {
+    max-width: 65ch;
+  }
+  .eyebrow {
+    @apply text-[12px] font-bold uppercase tracking-[0.14em] text-blue;
+  }
+  .on-navy .eyebrow {
+    color: var(--color-cyan);
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .draft-grid {
+    background-image:
+      linear-gradient(to right, rgba(0, 87, 184, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 87, 184, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .draft-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(0, 212, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .blueprint-overlay {
+    background-image:
+      linear-gradient(to right, rgba(0, 212, 255, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 212, 255, 0.075) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .caption {
+    @apply text-sm text-steel;
+  }
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .grad-hero {
+    background-color: var(--color-navy);
+    background-image: linear-gradient(135deg, #071426 0%, #0b2242 52%, #004591 100%);
+  }
+  .grad-accent-bar {
+    background-color: var(--color-amber);
+  }
+  .text-grad {
+    color: var(--color-cyan);
+  }
+  .text-grad-blue {
+    color: var(--color-blue);
+  }
+  .card-lift {
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.28s var(--ease);
+  }
+  .card-lift:hover {
+    transform: translateY(-7px) scale(1.012);
+    box-shadow: 0 22px 42px -20px rgba(7, 20, 38, 0.36);
+    border-color: var(--color-electric);
+  }
+  .card-lift:active {
+    transform: translateY(-2px) scale(0.992);
+  }
+  .img-zoom img {
+    transition: transform 0.6s var(--ease);
+  }
+  .group:hover .img-zoom img,
+  .img-zoom:hover img {
+    transform: scale(1.05);
+  }
+}
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite reverse;
+}
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes gearSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gearSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+.gear-spin {
+  animation: gearSpin 24s linear infinite;
+  transform-origin: center;
+}
+.gear-spin-reverse {
+  animation: gearSpinReverse 18s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+.scan-sweep {
+  animation: scanSweep 1.15s var(--ease) infinite;
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease);
+}
+.btn:hover .btn-arrow,
+.btn:focus-visible .btn-arrow,
+.link-arrow:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.js .bar {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.85s var(--ease) calc(var(--i, 0) * 80ms);
+}
+.js .bar-label {
+  opacity: 0;
+  transition: opacity 0.45s ease calc(var(--i, 0) * 80ms + 500ms);
+}
+.js .in .bar {
+  transform: scaleY(1);
+}
+.js .in .bar-label {
+  opacity: 1;
+}
+.js .chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease) 0.15s;
+}
+.js .in .chart-line {
+  stroke-dashoffset: 0;
+}
+.js .chart-dot {
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.35s ease calc(var(--i, 0) * 180ms + 200ms),
+    transform 0.45s var(--ease) calc(var(--i, 0) * 180ms + 200ms);
+}
+.js .in .chart-dot {
+  opacity: 1;
+  transform: none;
+}
+
+.zoom-img img {
+  transition: transform 0.6s var(--ease);
+}
+.zoom-tile:hover .zoom-img img {
+  transform: scale(1.05);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

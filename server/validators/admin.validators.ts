@@ -1,0 +1,41 @@
+import { z } from 'zod'
+import { statuses } from '../models/Submission.ts'
+
+const str = (n: number) => z.string().trim().max(n)
+
+export const loginBody = z.object({ username: z.string().max(200), password: z.string().max(200) })
+
+export const openingBody = z.object({
+  title: str(160).min(1),
+  field: str(80).min(1),
+  client: str(120).optional(),
+  location: str(120).optional(),
+  experience: str(60).optional(),
+  employmentType: str(60).optional(),
+  description: str(5000).optional(),
+  closesAt: z.union([z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/), z.literal(''), z.null()]).optional(),
+  active: z.boolean().optional(),
+})
+export const openingPatch = openingBody.partial()
+
+export const submissionPatch = z
+  .object({ status: z.enum(statuses).optional(), notes: str(2000).optional(), owner: str(80).optional() })
+  .refine((v) => Object.keys(v).length > 0, 'Nothing to update')
+
+export const replyBody = z.object({ subject: str(150).min(1, 'Add a subject'), body: str(5000).min(1, 'Add a message') })
+
+export const passwordBody = z.object({ current: z.string().min(1).max(200), next: z.string().min(8, 'The new password needs at least 8 characters').max(200) })
+
+// Editable site content: one schema per key, so only known, well-formed content can be stored.
+export const contentSchemas = {
+  contact: z.object({
+    email: z.string().trim().email().max(120),
+    phones: z.array(str(30).min(3)).max(6),
+    hours: str(120),
+    gstin: str(30).optional(),
+    offices: z.array(z.object({ city: str(60).min(1), street: str(200).min(1), locality: str(80), postalCode: str(12) })).max(6),
+  }),
+  testimonials: z.array(z.object({ quote: str(700).min(1), by: str(120).min(1), visible: z.boolean() })).max(30),
+  leadership: z.object({ name: str(80).min(1), title: str(120), bio: str(5000), photo: str(300).regex(/^(\/|https:\/\/)/) }),
+} as const
+export type ContentKey = keyof typeof contentSchemas
