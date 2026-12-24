@@ -129,6 +129,8 @@ export default function Staffing() {
         </div>
       </section>
 
+      <WorkforceStory />
+
       <section className="on-navy relative isolate overflow-hidden bg-navy py-20 text-white lg:py-24">
         <div aria-hidden="true" className="blueprint-overlay absolute inset-0 -z-10 opacity-30" />
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
@@ -157,8 +159,6 @@ export default function Staffing() {
           </RevealBlock>
         </div>
       </section>
-
-      <WorkforceStory />
 
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
