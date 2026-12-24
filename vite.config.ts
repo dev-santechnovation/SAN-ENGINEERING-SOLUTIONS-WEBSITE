@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    proxy: { '/api': 'http://localhost:3001' },
+    host: true, // also open on the network IP, not only localhost
+    proxy: { '/api': 'http://127.0.0.1:3001' },
   },
+  preview: { host: true },
 })

@@ -2,7 +2,7 @@ export const company = {
   name: 'SAN Engineering Solutions',
   tagline: 'Building a brighter future through engineering excellence',
   url: 'https://www.sanengineeringsolutions.com',
-  email: 'info@santechnovation.com',
+  email: 'info@sanengineeringsolutions.com',
   phones: ['+91 74181 69679', '+91 95001 73908'],
   gstin: '33BGLPS7462J1ZT',
   hours: '9:30 AM – 6:30 PM (Monday – Saturday)',

@@ -35,6 +35,7 @@ while (!pass || pass.length < 10) {
 const salt = crypto.randomBytes(16)
 const hash = crypto.scryptSync(pass, salt, 32, { N: 16384, r: 8, p: 1 })
 const values = {
+  HOST: '0.0.0.0', // open the site on the network IP too
   ADMIN_USER: user,
   ADMIN_PASS_HASH: `scrypt:${salt.toString('hex')}:${hash.toString('hex')}`,
   ADMIN_TOKEN: crypto.randomBytes(24).toString('hex'),

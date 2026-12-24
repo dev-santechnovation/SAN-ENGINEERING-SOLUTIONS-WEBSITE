@@ -514,7 +514,7 @@ export const careerFaqs = [
   },
   {
     q: 'How can I apply for a job through SAN Engineering Solutions?',
-    a: 'Submit your updated resume directly through the form on this page or email info@santechnovation.com with your contact details, qualifications, experience, and specialization.',
+    a: 'Submit your updated resume directly through the form on this page or email info@sanengineeringsolutions.com with your contact details, qualifications, experience, and specialization.',
   },
   {
     q: 'Can I submit my resume even if no specific opening is listed?',
@@ -542,6 +542,6 @@ export const careerFaqs = [
   },
   {
     q: 'How can I contact the recruitment team?',
-    a: 'Reach our team anytime at info@santechnovation.com or submit an enquiry through our Contact page.',
+    a: 'Reach our team anytime at info@sanengineeringsolutions.com or submit an enquiry through our Contact page.',
   },
 ] as const

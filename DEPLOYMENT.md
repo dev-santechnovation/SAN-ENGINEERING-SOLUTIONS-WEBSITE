@@ -55,7 +55,7 @@ npm ci
 node scripts/setup-env.mjs
 ```
 
-In `.env` set `HOST=0.0.0.0` so other computers can open the site. Then:
+The setup script sets `HOST=0.0.0.0`, so other computers on the network can open the site. Then:
 
 ```bash
 npm run build

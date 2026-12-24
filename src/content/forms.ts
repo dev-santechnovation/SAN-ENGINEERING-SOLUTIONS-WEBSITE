@@ -1,5 +1,5 @@
 export const failureText =
-  'Your message was not sent. Try again, or email info@santechnovation.com.'
+  'Your message was not sent. Try again, or email info@sanengineeringsolutions.com.'
 
 export const needs = [
   { value: 'engineering', label: 'Engineering' },
