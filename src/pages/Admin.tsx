@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BlogAdmin } from '../components/admin/BlogAdmin'
+import { ProjectAdmin } from '../components/admin/ProjectAdmin'
 import { careerFields } from '../content/forms'
 import { siteDefaults } from '../lib/siteContent'
 import type { ContactContent, Leadership, Testimonial } from '../lib/siteContent'
@@ -661,10 +662,15 @@ function Blogs({ token }: { token: string }) {
   return <BlogAdmin request={request} />
 }
 
+function Projects({ token }: { token: string }) {
+  const request = useCallback(<T,>(path: string, init?: RequestInit) => api<T>(token, path, init), [token])
+  return <ProjectAdmin request={request} />
+}
+
 export default function Admin() {
   const [token, setToken] = useState(() => sessionStorage.getItem(KEY) ?? '')
   const [authed, setAuthed] = useState(false)
-  const [tab, setTab] = useState<'overview' | 'submissions' | 'openings' | 'blogs' | 'content' | 'activity' | 'settings'>('overview')
+  const [tab, setTab] = useState<'overview' | 'submissions' | 'openings' | 'projects' | 'blogs' | 'content' | 'activity' | 'settings'>('overview')
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -719,15 +725,15 @@ export default function Admin() {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border-b-4 border-amber bg-gradient-to-r from-navy to-blue px-5 py-4">
         <h1 className="!text-3xl !text-white">Admin</h1>
         <div className="flex flex-wrap gap-2">
-          {(['overview', 'submissions', 'openings', 'blogs', 'content', 'activity', 'settings'] as const).map((t) => (
+          {(['overview', 'submissions', 'openings', 'projects', 'blogs', 'content', 'activity', 'settings'] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`${btn} ${tab === t ? '!bg-navy !text-white' : ''}`}>
-              {t === 'overview' ? 'Overview' : t === 'submissions' ? 'Submissions' : t === 'openings' ? 'Job openings' : t === 'blogs' ? 'Blogs' : t === 'content' ? 'Site content' : t === 'activity' ? 'Activity' : 'Settings'}
+              {t === 'overview' ? 'Overview' : t === 'submissions' ? 'Submissions' : t === 'openings' ? 'Job openings' : t === 'projects' ? 'Projects' : t === 'blogs' ? 'Blogs' : t === 'content' ? 'Site content' : t === 'activity' ? 'Activity' : 'Settings'}
             </button>
           ))}
           <button className={btn} onClick={() => { sessionStorage.removeItem(KEY); setToken(''); setAuthed(false) }}>Sign out</button>
         </div>
       </div>
-      <div className="mt-8">{tab === 'overview' ? <Overview token={token} /> : tab === 'submissions' ? <Submissions token={token} /> : tab === 'openings' ? <Openings token={token} /> : tab === 'blogs' ? <Blogs token={token} /> : tab === 'content' ? <SiteContent token={token} /> : tab === 'activity' ? <Activity token={token} /> : <Settings token={token} />}</div>
+      <div className="mt-8">{tab === 'projects' ? <Projects token={token} /> : tab === 'overview' ? <Overview token={token} /> : tab === 'submissions' ? <Submissions token={token} /> : tab === 'openings' ? <Openings token={token} /> : tab === 'blogs' ? <Blogs token={token} /> : tab === 'content' ? <SiteContent token={token} /> : tab === 'activity' ? <Activity token={token} /> : <Settings token={token} />}</div>
     </main>
   )
 }

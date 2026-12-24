@@ -8,6 +8,7 @@ import { Audit } from '../../models/Audit.ts'
 import { getFeedOpenings, feedStatus } from '../../services/careerFeed.service.ts'
 import { transporter } from '../../services/mail.service.ts'
 import { auditFrom } from '../../services/audit.service.ts'
+import { Project } from '../../models/Project.ts'
 import { Post } from '../../models/Post.ts'
 
 type Count = { _id: string; n: number }
@@ -59,8 +60,8 @@ export const activity = async (_req: Request, res: Response) => {
 
 /** Full backup (no uploaded files): submissions, openings and edited content as one JSON download. */
 export const backup = async (_req: Request, res: Response) => {
-  const [submissions, openings, content, posts] = await Promise.all([Submission.find().lean(), Opening.find().lean(), Content.find().lean(), Post.find().lean()])
+  const [submissions, openings, content, posts, projects] = await Promise.all([Submission.find().lean(), Opening.find().lean(), Content.find().lean(), Post.find().lean(), Project.find().lean()])
   auditFrom(res, 'Downloaded backup')
   res.set({ 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="san-backup-${new Date().toISOString().slice(0, 10)}.json"` })
-  res.send(JSON.stringify({ exportedAt: new Date().toISOString(), submissions, openings, content, posts }, null, 2))
+  res.send(JSON.stringify({ exportedAt: new Date().toISOString(), submissions, openings, content, posts, projects }, null, 2))
 }

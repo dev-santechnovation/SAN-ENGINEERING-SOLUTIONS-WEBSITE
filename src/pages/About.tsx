@@ -6,7 +6,6 @@ import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { ClientCards } from '../components/ui/ClientCards'
 import { FounderStory } from '../components/ui/FounderStory'
-import { WorkforceStory } from '../components/v2/WorkforceStory'
 import { CinematicTimeline } from '../components/v2/CinematicTimeline'
 import { about as a } from '../content/about'
 import {
@@ -108,8 +107,6 @@ export default function About() {
           </RevealBlock>
         </div>
       </section>
-
-      <WorkforceStory />
 
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">

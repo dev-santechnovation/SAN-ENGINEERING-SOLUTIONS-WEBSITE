@@ -1,10 +1,6 @@
-import { odcCaseStudy } from './sanData'
-
 /**
- * Products and projects shown on /products, /projects and the Home page.
- *
- * To add one: copy a block in `real`, fill it in, and put its photo in public/images.
- * Client names and pictures go here only with the client's permission.
+ * Products shown on /products and the Home page. To add one: copy a block, fill it in,
+ * and put its photo in public/images. Projects are added in /admin instead.
  */
 export interface Work {
   id: string
@@ -96,16 +92,5 @@ export const works: readonly Work[] = [
     tools: [],
     image: 'product-lms.webp',
     link: 'https://www.santechnovation.com/product/lms',
-  },
-  {
-    id: 'cnh-odc',
-    name: `${odcCaseStudy.client}: ${odcCaseStudy.totalResources}-resource ODC`,
-    type: 'Project',
-    industry: 'Agriculture & Construction',
-    summary: odcCaseStudy.summary,
-    done: odcCaseStudy.teams.map((t) => `${t.name} (${t.count}): ${t.scope}`),
-    tools: [],
-    result: odcCaseStudy.npdNote,
-    image: 'industry-agriculture-machinery.webp',
   },
 ]

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { PageHero } from '../components/ui/PageHero'
 import { StaffingCompare } from '../components/v2/Compare'
+import { WorkforceStory } from '../components/v2/WorkforceStory'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
@@ -156,6 +157,8 @@ export default function Staffing() {
           </RevealBlock>
         </div>
       </section>
+
+      <WorkforceStory />
 
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">

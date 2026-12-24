@@ -98,6 +98,17 @@ try {
   await fetch(`${base}/api/admin/posts/${one.post._id}`, { method: 'DELETE', headers: auth })
   assert.equal((await fetch(`${base}/api/posts`).then(j)).posts.length, 1)
 
+  // projects: admin only to write, drafts hidden
+  assert.equal((await send('POST', '/projects', { name: 'x' }, {})).status, 401)
+  assert.equal((await send('POST', '/projects', { name: '' })).status, 400)
+  assert.equal((await send('POST', '/projects', { name: 'x', link: 'javascript:alert(1)' })).status, 400)
+  const pr = await send('POST', '/projects', { name: 'Loader redesign', done: ['CAD'] }).then(j)
+  assert.equal((await fetch(`${base}/api/projects`).then(j)).projects.length, 0, 'draft hidden')
+  await send('PUT', `/projects/${pr.project._id}`, { status: 'published' })
+  assert.deepEqual((await fetch(`${base}/api/projects`).then(j)).projects.map((p: any) => p.name), ['Loader redesign'])
+  await fetch(`${base}/api/admin/projects/${pr.project._id}`, { method: 'DELETE', headers: auth })
+  assert.equal((await fetch(`${base}/api/projects`).then(j)).projects.length, 0)
+
   // integration API: key required, jobs upsert by externalId, applications readable
   const key = { 'X-API-Key': process.env.INTEGRATION_API_KEY!, 'Content-Type': 'application/json' }
   const api = `${base}/api/integration`

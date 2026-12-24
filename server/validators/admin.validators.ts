@@ -42,6 +42,19 @@ export const postBody = z.object({
 export const postPatch = postBody.partial()
 export const postOrder = z.object({ ids: z.array(z.string().max(40)).max(500) })
 
+export const projectBody = z.object({
+  name: str(160).min(1, 'Add a project name'),
+  industry: str(60).optional(),
+  summary: str(400).optional(),
+  done: z.array(str(300)).max(30).optional(),
+  tools: z.array(str(60)).max(30).optional(),
+  result: str(400).optional(),
+  image: z.union([z.literal(''), str(300).regex(/^(\/|https:\/\/)/, 'Picture must be an uploaded picture')]).optional(),
+  link: z.union([z.literal(''), str(300).regex(/^https?:\/\//, 'Link must start with https://')]).optional(),
+  status: z.enum(['draft', 'published']).optional(),
+})
+export const projectPatch = projectBody.partial()
+
 // Editable site content: one schema per key, so only known, well-formed content can be stored.
 export const contentSchemas = {
   // Off until switched on in /admin: the Blogs menu, pages and Home section only exist while this is true
