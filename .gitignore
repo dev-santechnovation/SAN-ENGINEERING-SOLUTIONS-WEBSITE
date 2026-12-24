@@ -34,3 +34,7 @@ uploads
 qa/shots
 qa/video
 qa/trace
+
+# local debug output
+qa/
+screenshots/

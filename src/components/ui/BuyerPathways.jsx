@@ -50,17 +50,17 @@ export function BuyerPathways() {
             <TiltCard maxTilt={5}>
               <Link
                 to={p.to}
-                className="group card-lift flex h-full flex-col rounded-[6px] border border-rule border-l-4 border-l-blue bg-white p-5 transition-colors hover:border-l-amber"
+                className="group card-lift flex h-full flex-col rounded-[6px] border border-rule bg-white p-5 transition-colors hover:border-l-amber"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-blue">
+                  <span className="text-[13px] font-bold uppercase tracking-[0.12em] text-blue">
                     {p.audience}
                   </span>
                   <p.icon className="h-5 w-5 shrink-0 text-navy transition-transform duration-200 group-hover:scale-110 group-hover:text-amber" />
                 </div>
                 <h2 className="mt-2 !text-[19px] font-bold leading-snug text-ink">{p.title}</h2>
-                <p className="mt-1 text-[13px] font-medium text-steel">{p.meta}</p>
-                <span className="mt-3.5 inline-flex items-center gap-1.5 text-[13.5px] font-bold text-navy group-hover:text-blue">
+                <p className="mt-1 text-[15px] font-medium text-steel">{p.meta}</p>
+                <span className="mt-3.5 inline-flex items-center gap-1.5 text-[15px] font-bold text-navy group-hover:text-blue">
                   {p.action}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
                 </span>

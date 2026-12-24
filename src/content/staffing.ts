@@ -2,7 +2,7 @@ export const staffing = {
   title: 'Engineers who fit your project and your team',
   intro: 'We connect your business with technical talent that aligns with your ethos and shares your ambitions.',
   cta: 'Request engineers',
-  image: { src: 'staffing-shop-floor.webp', alt: 'A machinist operating a milling machine on a shop floor' },
+  image: { src: 'office-coimbatore-hall.webp', alt: 'Workstations at the SAN Coimbatore office' },
   hire: {
     heading: 'Choose how you hire',
     models: [

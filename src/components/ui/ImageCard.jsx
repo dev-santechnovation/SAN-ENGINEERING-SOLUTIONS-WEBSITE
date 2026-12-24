@@ -45,9 +45,9 @@ export function ImageCard({
             <p className="font-display text-[19px] font-bold leading-snug transition-transform duration-300 group-hover:-translate-y-0.5">
               {title}
             </p>
-            {meta && <p className="mt-1 text-[12.5px] font-medium text-white/80">{meta}</p>}
+            {meta && <p className="mt-1 text-[14px] font-medium text-white/80">{meta}</p>}
             {onClick && (
-              <span className="mt-2.5 inline-flex translate-y-1 items-center gap-1 text-[11.5px] font-bold uppercase tracking-wider text-cyan opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              <span className="mt-2.5 inline-flex translate-y-1 items-center gap-1 text-[13px] font-bold uppercase tracking-wider text-cyan opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                 Quick view <ArrowUpRight className="h-3.5 w-3.5" />
               </span>
             )}
@@ -62,7 +62,7 @@ export function ImageCard({
           </h3>
           {text && <p className="mt-2 flex-1 text-[15px] leading-relaxed text-steel">{text}</p>}
           {to && (
-            <span className="mt-5 inline-flex items-center gap-1.5 border-t border-rule pt-3.5 text-[14.5px] font-bold text-navy transition-colors group-hover:text-blue">
+            <span className="mt-5 inline-flex items-center gap-1.5 border-t border-rule pt-3.5 text-[15px] font-bold text-navy transition-colors group-hover:text-blue">
               Explore details
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>

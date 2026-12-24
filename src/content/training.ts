@@ -7,7 +7,7 @@ export interface Program {
 
 export const training = {
   title: 'Training that gets engineers ready for the job',
-  intro: 'Certified programs that combine industry-specific skills with the soft skills employers look for.',
+  intro: 'Certified courses that teach industry skills along with the people skills employers want.',
   cta: 'Ask about a program',
   image: { src: 'training-workstations.webp', alt: 'A computer training lab with rows of workstations' },
   programsHeading: 'Programs',
@@ -21,7 +21,7 @@ export const training = {
     {
       slug: 'vlsi-design-and-verification',
       name: 'VLSI design and verification',
-      description: 'In-depth exposure to VLSI design and functional verification.',
+      description: 'Deep practice in VLSI design and checking.',
       covers: ['Analog and digital circuit design', 'RTL design', 'IP design and SoC integration', 'Verilog, SystemVerilog and VHDL', 'AMBA SoC bus protocols', 'UVM'],
     },
     {
@@ -33,7 +33,7 @@ export const training = {
     {
       slug: 'full-stack-web-development',
       name: 'Full stack web development',
-      description: 'Build complete, robust web applications.',
+      description: 'Build complete, strong web applications.',
       covers: ['HTML, CSS, JavaScript', 'React', 'Node.js', 'MongoDB', 'SQL'],
     },
     {
@@ -54,7 +54,7 @@ export const training = {
   custom: {
     image: { src: 'training-team.webp', alt: 'A trainer presenting to a small group' },
     heading: 'Built around your team',
-    text: 'Every organization has its own goals. Tell us your requirement and we will put together a program just for you.',
+    text: 'Every company has its own goals. Tell us your need and we will make a course just for you.',
     cta: 'Plan a custom program',
   },
   enquiry: {

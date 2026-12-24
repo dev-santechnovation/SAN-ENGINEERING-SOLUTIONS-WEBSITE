@@ -8,16 +8,19 @@ import { useGsap } from '../../motion/useGsap'
 import { SplitReveal } from '../../motion/components/SplitReveal'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
-/** Interactive staffing model comparison: choose up to three of the six models and read them side by side. */
+// the offshore centre model has its own page (/odc)
+const MODELS = staffingModels.filter((m) => m.id !== 'odc')
+
+/** Interactive staffing model comparison: choose up to three of the five models and read them side by side. */
 export function StaffingCompare() {
   const [sel, setSel] = useState<string[]>(['permanent', 'contract', 'c2h'])
   const reduce = useReducedMotion()
   const toggle = (id: string) => setSel((s) => (s.includes(id) ? (s.length > 1 ? s.filter((x) => x !== id) : s) : s.length >= 3 ? [...s.slice(1), id] : [...s, id]))
-  const chosen = staffingModels.filter((m) => sel.includes(m.id))
+  const chosen = MODELS.filter((m) => sel.includes(m.id))
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose up to three engagement models to compare">
-        {staffingModels.map((m) => {
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose up to three hiring models to compare">
+        {MODELS.map((m) => {
           const on = sel.includes(m.id)
           return (
             <button key={m.id} type="button" aria-pressed={on} onClick={() => toggle(m.id)} className={`inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-bold transition-colors ${on ? 'border-navy bg-navy text-white' : 'border-rule bg-white text-ink hover:border-blue'}`}>
@@ -26,15 +29,15 @@ export function StaffingCompare() {
           )
         })}
       </div>
-      <p className="mono-label mt-3 text-[10px] text-steel">Selected {chosen.length} of 3 · select another to swap</p>
-      <div className={`mt-6 grid gap-px bg-rule md:grid-cols-${chosen.length === 1 ? 1 : chosen.length}`} style={{ gridTemplateColumns: `repeat(${chosen.length}, minmax(0,1fr))` }}>
+      <p className="mono-label mt-3 text-[12px] text-steel">Selected {chosen.length} of 3 · select another to swap</p>
+      <div className="mt-6 grid grid-cols-1 gap-px bg-rule md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" style={{ '--n': chosen.length } as React.CSSProperties}>
         <AnimatePresence mode="popLayout" initial={false}>
           {chosen.map((m) => (
             <motion.article layout key={m.id} initial={reduce ? false : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="flex min-w-0 flex-col bg-white p-6">
               <h3 className="font-display text-xl font-extrabold text-ink">{m.name}</h3>
               <p className="mt-1 text-sm font-semibold text-blue">{m.subtitle}</p>
               <p className="mt-4 flex-1 text-[15px] leading-relaxed text-steel">{m.description}</p>
-              <div className="mt-5 border-t border-rule pt-4"><p className="mono-label text-[10px] text-blue">Best for</p><p className="mt-1 text-[15px] font-semibold text-ink">{m.bestFor}</p></div>
+              <div className="mt-5 border-t border-rule pt-4"><p className="mono-label text-[12px] text-blue">Best for</p><p className="mt-1 text-[15px] font-semibold text-ink">{m.bestFor}</p></div>
             </motion.article>
           ))}
         </AnimatePresence>
@@ -50,7 +53,7 @@ const TRACKS: { label: string; slugs: string[] }[] = [
 ]
 
 /** Training roadmap: three tracks, programs as connected nodes on scroll-drawn lines. Filter by track. */
-export function TrainingRoadmap({ number = '02' }: { number?: string }) {
+export function TrainingRoadmap() {
   const root = useRef<HTMLElement>(null)
   const [f, setF] = useState<string>('All')
   useGsap(root, ({ gsap, reduced }) => {
@@ -66,9 +69,9 @@ export function TrainingRoadmap({ number = '02' }: { number?: string }) {
     <section ref={root} className="on-navy relative isolate overflow-hidden bg-navy py-20 text-white lg:py-28" aria-label="Learning roadmap">
       <TechnicalGrid />
       <div className="wrap relative">
-        <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" />{number} — Learning roadmap</p>
-        <SplitReveal as="h2" className="display-md mt-4 max-w-[20ch] !text-white">Pick a track. See how the programs connect.</SplitReveal>
-        <p className="mt-4 max-w-xl text-white/70">Suggested pathways across the six programs, based on what each one covers. Select a program to ask about it.</p>
+        <p className="mono-label flex items-center gap-3 text-cyan">Learning roadmap</p>
+        <SplitReveal as="h2" className="display-md mt-4 max-w-[20ch] !text-white">Pick a track. See how the courses connect.</SplitReveal>
+        <p className="mt-4 max-w-xl text-white/80">Suggested learning paths across our six courses. Select a course to ask about it.</p>
         <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter tracks">
           {['All', ...TRACKS.map((t) => t.label)].map((x) => (
             <button key={x} type="button" aria-pressed={f === x} onClick={() => setF(x)} className={`border px-4 py-2 text-sm font-bold transition-colors ${f === x ? 'border-cyan bg-cyan/15 text-cyan' : 'border-white/20 text-white/75 hover:border-white/50'}`}>{x}</button>
@@ -87,8 +90,8 @@ export function TrainingRoadmap({ number = '02' }: { number?: string }) {
                       <li key={s} className="relative">
                         <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border-2 border-cyan bg-navy font-display text-sm font-bold text-cyan">{i + 1}</span>
                         <h3 className="mt-3 font-display text-lg font-bold !text-white">{p.name}</h3>
-                        <p className="mt-1 text-sm text-white/65">{p.covers.slice(0, 3).join(' · ')}</p>
-                        <Link to={`/training-services?program=${p.slug}#enquiry`} className="mono-label mt-2 inline-block text-[10px] text-amber hover:text-white">Ask about this program →</Link>
+                        <p className="mt-1 text-sm text-white/80">{p.covers.slice(0, 3).join(' · ')}</p>
+                        <Link to={`/training-services?program=${p.slug}#enquiry`} className="mono-label mt-2 inline-block text-[12px] text-amber hover:text-white">Ask about this program →</Link>
                       </li>
                     )
                   })}

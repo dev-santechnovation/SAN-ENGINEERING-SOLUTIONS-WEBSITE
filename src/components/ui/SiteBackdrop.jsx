@@ -1,6 +1,6 @@
 /**
  * Fixed, subtle corporate background layer rendered behind every public page:
- * faint engineering drafting grid + crisp SAN logo watermark + geometric
+ * soft colour washes + crisp SAN logo watermark + geometric
  * interlocking diamond marks mirroring the SAN logo emblem.
  * Keeps cards and text razor-sharp while eliminating flat blank white areas.
  */
@@ -10,13 +10,12 @@ export function SiteBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#f7fafe]"
     >
-      {/* Subtle architectural drafting grid */}
+      {/* Soft colour washes */}
       <div
-        className="absolute inset-0 opacity-70"
+        className="absolute inset-0"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(13, 92, 171, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(13, 92, 171, 0.045) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
+            'radial-gradient(45% 40% at 0% 15%, rgba(22,139,255,0.09), transparent 70%), radial-gradient(40% 45% at 100% 45%, rgba(124,140,255,0.09), transparent 70%), radial-gradient(50% 40% at 40% 100%, rgba(255,150,27,0.06), transparent 70%)',
         }}
       />
 

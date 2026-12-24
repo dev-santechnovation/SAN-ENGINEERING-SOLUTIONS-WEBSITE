@@ -55,7 +55,8 @@ for (const p of Object.values(seo)) {
   const out = p.path === '/' ? path.join(dist, 'index.html') : path.join(dist, p.path.slice(1), 'index.html')
   fs.mkdirSync(path.dirname(out), { recursive: true })
   fs.writeFileSync(out, html)
-  urls.push(company.url + (p.path === '/' ? '/' : p.path))
+  // the blog can be switched off in the admin, so it is not advertised in the sitemap
+  if (p.path !== '/blogs') urls.push(company.url + (p.path === '/' ? '/' : p.path))
   console.log('prerendered', p.path)
 }
 
@@ -64,6 +65,12 @@ fs.mkdirSync(path.join(dist, 'admin'), { recursive: true })
 fs.writeFileSync(
   path.join(dist, 'admin', 'index.html'),
   page({ title: 'Admin / SAN Engineering Solutions', description: 'Admin', path: '/admin', noindex: true })(''),
+)
+
+// Shell for /blogs/<article>: client-rendered, because articles are added from the admin after the build
+fs.writeFileSync(
+  path.join(dist, 'blog-post.html'),
+  template,
 )
 
 // 404 page (Nginx serves it with a 404 status)

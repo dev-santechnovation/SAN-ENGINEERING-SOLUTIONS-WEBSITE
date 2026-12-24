@@ -73,5 +73,26 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   }, [state.profile])
 
   const value = useMemo(() => state, [state])
+  // Pinned sections remember where they start. When the page above them grows or shrinks
+  // (a list opened, content arriving late) they have to measure again, or they cover their neighbours.
+  useEffect(() => {
+    let height = document.body.offsetHeight
+    let timer = 0
+    const watch = new ResizeObserver(() => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (document.body.offsetHeight === height) return
+        registerGsap()
+        ScrollTrigger.refresh()
+        height = document.body.offsetHeight
+      }, 150)
+    })
+    watch.observe(document.body)
+    return () => {
+      window.clearTimeout(timer)
+      watch.disconnect()
+    }
+  }, [])
+
   return <MotionCtx.Provider value={value}>{children}</MotionCtx.Provider>
 }

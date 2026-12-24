@@ -78,7 +78,7 @@ export function CompanyTimeline({ milestones = [] }) {
       </div>
 
       {/* Active milestone detail card */}
-      <div className="mt-4 overflow-hidden rounded-[6px] border border-rule border-t-4 border-t-blue bg-white">
+      <div className="mt-4 overflow-hidden rounded-[6px] border border-rule bg-white">
         <AnimatePresence mode="wait">
           <motion.div
             key={current.year}
@@ -96,7 +96,7 @@ export function CompanyTimeline({ milestones = [] }) {
               <p className="mt-2.5 text-[15.5px] leading-relaxed text-steel">{current.note}</p>
             </div>
             <div className="lg:col-span-5">
-              <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-steel">
+              <p className="mb-2.5 text-[13px] font-bold uppercase tracking-wider text-steel">
                 Key Partnerships
               </p>
               <div className="flex flex-wrap gap-2">

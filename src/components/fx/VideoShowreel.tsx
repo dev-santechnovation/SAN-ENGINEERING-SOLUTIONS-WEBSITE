@@ -15,7 +15,7 @@ const CHAPTERS: Chapter[] = [
     id: 'reel',
     label: 'Full Showreel',
     video: '/videos/san-showreel.mp4',
-    poster: '/images/hero-drawing-to-machine.webp',
+    poster: '/images/office-coimbatore-hall.webp',
     caption: 'From CAD concept & CAE simulation to production-ready machines.',
     stat: '9 Industries · 257+ Engineers',
   },
@@ -183,7 +183,7 @@ export function VideoShowreel() {
                 setPlaying(true)
               }}
               className={`group flex items-center gap-4 p-4 text-left transition-all duration-300 ${
-                on ? 'bg-navy/90 text-white' : 'text-white/65 hover:bg-white/5 hover:text-white'
+                on ? 'bg-navy/90 text-white' : 'text-white/80 hover:bg-white/5 hover:text-white'
               }`}
             >
               <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg border border-white/15">
@@ -191,7 +191,7 @@ export function VideoShowreel() {
                 {on && <span className="absolute inset-0 ring-2 ring-inset ring-sky-400 rounded-lg" />}
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-sky-300">
+                <p className="text-[13px] font-semibold uppercase tracking-widest text-sky-300">
                   0{i + 1} · {on ? 'Now Playing' : 'Watch'}
                 </p>
                 <p className="truncate text-sm font-semibold">{c.label}</p>

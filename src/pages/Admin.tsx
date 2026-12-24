@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import { BlogAdmin } from '../components/admin/BlogAdmin'
 import { careerFields } from '../content/forms'
 import { siteDefaults } from '../lib/siteContent'
 import type { ContactContent, Leadership, Testimonial } from '../lib/siteContent'
@@ -320,7 +321,7 @@ function Overview({ token }: { token: string }) {
             <div key={w.week} className="flex flex-1 flex-col items-center justify-end gap-1" title={`${w.n} in week of ${w.week}`}>
               <span className="text-xs font-bold text-blue">{w.n}</span>
               <div className="w-full rounded-t bg-gradient-to-t from-blue to-cyan" style={{ height: `${Math.max(6, (w.n / Math.max(...s.perWeek.map((x) => x.n), 1)) * 80)}px` }} />
-              <span className="text-[10px] text-steel">{w.week.slice(5)}</span>
+              <span className="text-[12px] text-steel">{w.week.slice(5)}</span>
             </div>
           ))}
           {s.perWeek.length === 0 && <p className="text-sm text-steel">No submissions yet.</p>}
@@ -576,7 +577,7 @@ function SiteContent({ token }: { token: string }) {
               Change photo
               <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => upload(e.target.files?.[0])} />
             </label>
-            <p className="mt-1 text-[11px] text-steel">PNG, JPG or WebP, up to 3 MB.</p>
+            <p className="mt-1 text-[13px] text-steel">PNG, JPG or WebP, up to 3 MB.</p>
           </div>
           <div className="grid gap-3">
             <div className="grid gap-3 sm:grid-cols-2">
@@ -655,10 +656,15 @@ function Settings({ token }: { token: string }) {
   )
 }
 
+function Blogs({ token }: { token: string }) {
+  const request = useCallback(<T,>(path: string, init?: RequestInit) => api<T>(token, path, init), [token])
+  return <BlogAdmin request={request} />
+}
+
 export default function Admin() {
   const [token, setToken] = useState(() => sessionStorage.getItem(KEY) ?? '')
   const [authed, setAuthed] = useState(false)
-  const [tab, setTab] = useState<'overview' | 'submissions' | 'openings' | 'content' | 'activity' | 'settings'>('overview')
+  const [tab, setTab] = useState<'overview' | 'submissions' | 'openings' | 'blogs' | 'content' | 'activity' | 'settings'>('overview')
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -693,7 +699,7 @@ export default function Admin() {
       <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-navy via-deep to-blue px-4 py-16">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-cyan/25 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-amber/25 blur-3xl" />
-        <div className="relative w-full max-w-sm rounded-[8px] border border-white/20 border-t-4 border-t-amber bg-white p-8 shadow-2xl">
+        <div className="relative w-full max-w-sm rounded-[8px] border border-white/20 bg-white p-8 shadow-2xl">
           <img src="/san-logo.png" alt="SAN Engineering Solutions" className="mx-auto h-14 w-auto" />
           <h1 className="mt-5 text-center !text-2xl">Admin sign in</h1>
           <p className="mt-1 text-center text-sm text-steel">Manage submissions, jobs and site content</p>
@@ -712,16 +718,16 @@ export default function Admin() {
     <main className="mx-auto max-w-6xl px-4 py-10">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border-b-4 border-amber bg-gradient-to-r from-navy to-blue px-5 py-4">
         <h1 className="!text-3xl !text-white">Admin</h1>
-        <div className="flex gap-2">
-          {(['overview', 'submissions', 'openings', 'content', 'activity', 'settings'] as const).map((t) => (
+        <div className="flex flex-wrap gap-2">
+          {(['overview', 'submissions', 'openings', 'blogs', 'content', 'activity', 'settings'] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`${btn} ${tab === t ? '!bg-navy !text-white' : ''}`}>
-              {t === 'overview' ? 'Overview' : t === 'submissions' ? 'Submissions' : t === 'openings' ? 'Job openings' : t === 'content' ? 'Site content' : t === 'activity' ? 'Activity' : 'Settings'}
+              {t === 'overview' ? 'Overview' : t === 'submissions' ? 'Submissions' : t === 'openings' ? 'Job openings' : t === 'blogs' ? 'Blogs' : t === 'content' ? 'Site content' : t === 'activity' ? 'Activity' : 'Settings'}
             </button>
           ))}
           <button className={btn} onClick={() => { sessionStorage.removeItem(KEY); setToken(''); setAuthed(false) }}>Sign out</button>
         </div>
       </div>
-      <div className="mt-8">{tab === 'overview' ? <Overview token={token} /> : tab === 'submissions' ? <Submissions token={token} /> : tab === 'openings' ? <Openings token={token} /> : tab === 'content' ? <SiteContent token={token} /> : tab === 'activity' ? <Activity token={token} /> : <Settings token={token} />}</div>
+      <div className="mt-8">{tab === 'overview' ? <Overview token={token} /> : tab === 'submissions' ? <Submissions token={token} /> : tab === 'openings' ? <Openings token={token} /> : tab === 'blogs' ? <Blogs token={token} /> : tab === 'content' ? <SiteContent token={token} /> : tab === 'activity' ? <Activity token={token} /> : <Settings token={token} />}</div>
     </main>
   )
 }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { scrollToTarget } from '../MotionProvider'
 import { MagneticButton } from '../../components/ui/MagneticButton'
 
 interface Props {
@@ -22,7 +23,10 @@ export function MagneticCTA({ to, children, variant = 'primary', className = '',
   const cls = `cta cta--${variant} ${className}`
   return (
     <MagneticButton>
-      {to.startsWith('/') || to.startsWith('http') ? (
+      {to.startsWith('#') ? (
+        // a jump within the page
+        <button type="button" className={cls} onClick={() => { onClick?.(); const el = document.getElementById(to.slice(1)); if (el) scrollToTarget(el, false, -64) }}>{inner}</button>
+      ) : to.startsWith('/') || to.startsWith('http') ? (
         <Link to={to} className={cls} onClick={onClick}>{inner}</Link>
       ) : (
         <button type="button" className={cls} onClick={onClick}>{inner}</button>

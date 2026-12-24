@@ -24,10 +24,10 @@ export function ModelSection() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> 05 — Engineering in 3D</p>
+            <p className="mono-label flex items-center gap-3 text-cyan">Engineering in 3D</p>
             <SplitReveal as="h2" className="display-lg mt-5 !text-white">Take the assembly apart. See how it works.</SplitReveal>
           </div>
-          <p className="text-white/70 lg:col-span-5">An illustrative gearbox, generated for this page to show how we think about assemblies: parts, fits and load paths. Drag to orbit, explode it, switch to wireframe and select any component.</p>
+          <p className="text-white/80 lg:col-span-5">A sample gearbox made for this page to show how we design parts that fit and work together. Drag to turn it, pull it apart, see the outline view and select any part.</p>
         </div>
         <div className="mt-10 border border-white/15">
           {interactive && near ? (
@@ -36,7 +36,7 @@ export function ModelSection() {
             </Suspense>
           ) : (
             <ModelFallback
-              reason={profile === 'reduced' ? 'Reduced-motion is on, so the animated model does not start automatically.' : profile === 'optimized' ? 'To save battery and data on this device, the 3D model loads only when you ask.' : undefined}
+              reason={profile === 'reduced' ? 'Animation is off because your device is set to reduce motion.' : profile === 'optimized' ? 'To save battery and data on this device, the 3D model loads only when you ask.' : undefined}
               onLoad={() => setForced(true)}
             />
           )}

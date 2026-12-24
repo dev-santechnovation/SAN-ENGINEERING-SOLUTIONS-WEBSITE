@@ -9,11 +9,11 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
 const VISUALS = [
   { img: 'home-cad-workstation.webp', accent: '#168bff', tag: 'CAD · PACKAGING · DFM', alt: 'Engineer modelling assemblies at a CAD workstation' },
-  { img: 'engineering-excavator-wireframe.webp', accent: '#00d4ff', tag: 'FEA · CFD · MBD', alt: 'Excavator shown as a wireframe analysis model' },
-  { img: 'hero-drawing-to-machine-wireframe.webp', accent: '#7c8cff', tag: 'FIRMWARE · HARDWARE · IOT', alt: 'Wireframe drawing of a machine with its control hardware' },
-  { img: 'staffing-shop-floor.webp', accent: '#ff961b', tag: 'TOOLING · NC / CNC · SCM', alt: 'Precision machined turbine component being inspected' },
-  { img: 'engineering-excavator.webp', accent: '#2fd0a0', tag: 'HARNESS · ROUTING · VALIDATION', alt: 'Finished excavator representing integrated systems' },
-  { img: 'about-turbine-review.webp', accent: '#ffc24a', tag: 'PLM · LEGACY CONVERSION', alt: 'Engineers reviewing a turbine design' },
+  { img: 'industry-automotive.webp', accent: '#00d4ff', tag: 'FEA · CFD · MBD', alt: 'Automotive graphic' },
+  { img: 'office-coimbatore-hall.webp', accent: '#7c8cff', tag: 'FIRMWARE · HARDWARE · IOT', alt: 'Workstations at the SAN Coimbatore office' },
+  { img: 'office-coimbatore-hall.webp', accent: '#ff961b', tag: 'TOOLING · NC / CNC · SCM', alt: 'Workstations at the SAN Coimbatore office' },
+  { img: 'engineering-excavator.webp', accent: '#2fd0a0', tag: 'HARNESS · ROUTING · VALIDATION', alt: 'Construction machinery graphic' },
+  { img: 'office-coimbatore-hall.webp', accent: '#ffc24a', tag: 'PLM · LEGACY CONVERSION', alt: 'Workstations at the SAN Coimbatore office' },
 ] as const
 
 /** A distinct line-art glyph per service (drawn, not stock) so each panel has its own technical atmosphere. */
@@ -30,7 +30,7 @@ function Glyph({ i, color }: { i: number; color: string }) {
   return <svg viewBox="0 0 160 120" className="h-full w-full" aria-hidden="true">{g[i]}</svg>
 }
 
-export function EngineeringStory({ number = '04' }: { number?: string }) {
+export function EngineeringStory() {
   const { profile } = useMotionProfile()
   const pinned = profile === 'full'
   const root = useRef<HTMLElement>(null)
@@ -119,7 +119,7 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
       <section id="services" aria-label="Engineering capabilities" className="on-navy relative isolate overflow-hidden bg-midnight py-16 text-white lg:py-24">
         <TechnicalGrid className="opacity-70" />
         <div className="wrap relative">
-          <p className="mono-label text-cyan">{number} — Engineering capabilities</p>
+          <p className="mono-label text-cyan">Engineering capabilities</p>
           <h2 className="display-md mt-4 max-w-[18ch] !text-white">{engineering.title}</h2>
           <div className="mt-12 space-y-14">
             {services.map((s, i) => (
@@ -130,7 +130,7 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
                 </div>
                 <div className="relative mt-5 aspect-[16/10] overflow-hidden">
                   <img src={`/images/${VISUALS[i].img}`} alt={VISUALS[i].alt} loading="lazy" className="h-full w-full object-cover" />
-                  <span className="mono-label absolute bottom-3 left-3 bg-midnight/80 px-2 py-1 text-[10px] text-cyan">{VISUALS[i].tag}</span>
+                  <span className="mono-label absolute bottom-3 left-3 bg-midnight/80 px-2 py-1 text-[12px] text-cyan">{VISUALS[i].tag}</span>
                 </div>
                 <ul className="mt-5 grid gap-2 text-white/80 sm:grid-cols-2">
                   {s.items.map((it) => <li key={it} className="flex gap-2"><span className="mt-2.5 h-px w-4 shrink-0" style={{ background: VISUALS[i].accent }} />{it}</li>)}
@@ -150,15 +150,15 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
       <div data-glow className="pointer-events-none absolute -left-[10%] top-[10%] h-[80%] w-[60%] rounded-full opacity-25 blur-3xl" style={{ backgroundColor: VISUALS[0].accent }} />
       <TechnicalGrid />
 
-      <div className="relative mx-auto grid h-full max-w-[1400px] grid-cols-12 gap-8 px-8 pb-[4.5rem] pt-24">
+      <div className="relative mx-auto grid h-full max-w-[1400px] grid-cols-12 gap-8 px-8 pb-[5.25rem] pt-20">
         {/* LEFT: number, title, items, CTA */}
         <div className="col-span-5 flex flex-col justify-center">
-          <div data-head className="mb-8">
-            <p className="mono-label text-cyan">{number} — Engineering capabilities</p>
+          <div data-head className="mb-[clamp(6px,3vh,32px)]">
+            <p className="mono-label text-cyan">Engineering capabilities</p>
           </div>
           <div className="grid overflow-hidden">
             {services.map((_, i) => (
-              <div key={i} data-n className="[grid-area:1/1] font-display text-[clamp(4rem,15vh,8rem)] font-extrabold leading-[0.95] tracking-tighter" style={{ WebkitTextStroke: `1.5px ${VISUALS[i].accent}`, color: 'transparent' }} aria-hidden="true">
+              <div key={i} data-n className="[grid-area:1/1] font-display text-[clamp(3rem,12vh,8rem)] font-extrabold leading-[0.95] tracking-tighter" style={{ WebkitTextStroke: `1.5px ${VISUALS[i].accent}`, color: 'transparent' }} aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </div>
             ))}
@@ -177,7 +177,7 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
               </div>
             ))}
           </div>
-          <Link to="/engineering-services" className="cta cta--primary mt-5 self-start">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>
+          <Link to="/engineering-services" className="cta cta--primary mt-[clamp(8px,2vh,20px)] self-start !py-3">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>
         </div>
 
         {/* RIGHT: imagery */}
@@ -191,7 +191,7 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
               </div>
             ))}
             <div className="pointer-events-none absolute left-4 top-4 z-10 flex flex-col gap-1">
-              {services.map((_, i) => <span key={i} data-g className="mono-label whitespace-nowrap bg-midnight/80 px-2 py-1 text-[10px]" style={{ color: VISUALS[i].accent, position: i === 0 ? 'relative' : 'absolute' }}>{VISUALS[i].tag}</span>)}
+              {services.map((_, i) => <span key={i} data-g className="mono-label whitespace-nowrap bg-midnight/80 px-2 py-1 text-[12px]" style={{ color: VISUALS[i].accent, position: i === 0 ? 'relative' : 'absolute' }}>{VISUALS[i].tag}</span>)}
             </div>
           </div>
         </div>
@@ -201,14 +201,14 @@ export function EngineeringStory({ number = '04' }: { number?: string }) {
       <nav aria-label="Select an engineering capability" className="absolute inset-x-0 bottom-0 z-10 border-t border-white/12 bg-midnight/70 backdrop-blur">
         <div className="relative mx-auto flex max-w-[1400px] flex-wrap gap-x-1 px-8">
           {services.map((s, i) => (
-            <button key={s.title} data-nav type="button" onClick={() => jump(i)} aria-current={i === cur ? 'true' : 'false'} className="group flex-1 py-4 pr-4 text-left text-[12px] font-semibold uppercase tracking-[.1em] text-white/50 transition-colors hover:text-white aria-[current=true]:text-white">
+            <button key={s.title} data-nav type="button" onClick={() => jump(i)} aria-current={i === cur ? 'true' : 'false'} className="group flex-1 py-2.5 pr-4 text-left leading-tight text-[14px] font-semibold uppercase tracking-[.1em] text-white/80 transition-colors hover:text-white aria-[current=true]:text-white">
               <span className="mono-label mr-2 text-cyan">{String(i + 1).padStart(2, '0')}</span>{s.title}
             </button>
           ))}
           <span aria-hidden="true" data-bar className="absolute inset-x-8 top-0 h-[2px] origin-left bg-gradient-to-r from-cyan to-amber" style={{ transform: 'scaleX(0)' }} />
         </div>
       </nav>
-      <p className="sr-only">Scroll to move through our engineering capabilities, or select one below.</p>
+      <p className="sr-only">Scroll to see our engineering services, or select one below.</p>
     </section>
   )
 }

@@ -74,7 +74,7 @@ export function RadialGauge({ value, max = 100, suffix = '', label = '', size = 
         </span>
       </div>
       {label && (
-        <span className={`mt-2 text-[11.5px] font-bold uppercase tracking-wider ${dark ? 'text-cyan' : 'text-blue'}`}>
+        <span className={`mt-2 text-[13px] font-bold uppercase tracking-wider ${dark ? 'text-cyan' : 'text-blue'}`}>
           {label}
         </span>
       )}

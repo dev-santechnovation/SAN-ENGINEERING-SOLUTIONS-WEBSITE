@@ -10,15 +10,14 @@ import { primaryCta } from '../content/site'
 import { Button } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
 import { AssemblyScene3D } from '../components/three/AssemblyScene3D'
-import { BeforeAfterSlider } from '../components/fx/BeforeAfterSlider'
 
 const OFFERINGS = [
   { title: 'Concept Development & Advanced Engineering', desc: 'Model theme development, criteria definition, feasibility studies, architecture layouts, and packaging design.' },
-  { title: 'Re-engineering & Reverse Engineering', desc: 'Scanning, legacy reconstruction, benchmarking, and redesigning assemblies to extend performance and life.' },
+  { title: 'Re-engineering & Reverse Engineering', desc: 'Scanning, rebuilding old designs, comparing with others and redesigning parts to work better and last longer.' },
   { title: 'Detail Engineering', desc: 'Production-ready parametric 3D assemblies across plastics, sheet metal, castings, and machined components.' },
   { title: 'CAD', desc: 'Multi-CAD modelling, surfacing, assembly management, and platform conversion across CATIA, NX, Creo, and SolidWorks.' },
   { title: 'CAE Analysis', desc: 'Linear and non-linear structural FEA, thermal coupled analysis, CFD, multi-body dynamics, and fatigue validation.' },
-  { title: 'Value Engineering / Value Analysis', desc: 'Systematic cost reduction, material optimization, lightweighting, and manufacturability improvements (VAVE).' },
+  { title: 'Value Engineering / Value Analysis', desc: 'Planned cost cutting, better material use, lighter parts and easier manufacturing (VAVE).' },
   { title: 'Drawing Creation', desc: 'Production drawings, BOMs, exploded views, engineering graphics, and part data management.' },
   { title: 'Dimensional Management', desc: 'GD&T specification, tolerance stack-up analysis, datum strategy, and launch-readiness quality control.' },
 ] as const
@@ -32,11 +31,10 @@ export default function ProductDevelopment() {
       <PageHero
         variant="wire"
         crumb="Product Development"
-        trail={{ label: 'Services', to: '/engineering-services' }}
         eyebrow="Concept to launch"
         title={<>Product Development</>}
-        text={<>From early-stage model theme development, criteria definition, feasibility design, and packaging — through production design release and launch support.</>}
-        image="hero-drawing-to-machine.webp"
+        text={<>From the first design idea, study and packaging, to final design release and launch support.</>}
+        image="office-coimbatore-hall.webp"
         aside={<AssemblyScene3D className="w-full !rounded-[6px]" />}
       >
         <Button variant="primary" to="/contact-us?type=engineering">Start a project</Button>
@@ -46,15 +44,15 @@ export default function ProductDevelopment() {
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
           <RevealBlock direction="left" className="space-y-5 lg:col-span-6">
-            <SectionHeading
-              eyebrow="01 / Concept to Launch"
-              title="Seamless transfer from theme approval to production release"
+            <SectionHeading align="left"
+              eyebrow="Concept to Launch"
+              title="Smooth move from design approval to production"
             />
             <p className="text-[16.5px] leading-relaxed text-steel">
-              SAN Engineering Solutions design teams engage with counterparts in client organizations at the conceptual stage to provide assistance in early model theme development through criteria development, feasibility design, and packaging design across automotive, manufacturing, general engineering, and high-tech industries.
+              Our design teams work with your teams from the idea stage, helping with early designs, feasibility and packaging for automotive, manufacturing, engineering and technology industries.
             </p>
             <p className="text-[16.5px] leading-relaxed text-steel">
-              We enable the transfer of design from theme approval to production design release and support continuous engineering up to launch — with CAD services in all major systems, dimensional management (GD&amp;T), part data management, and engineering graphics.
+              We take the design from approval to production release and support it until launch, with CAD work in all major software, GD&T, part data and engineering drawings.
             </p>
           </RevealBlock>
           <RevealBlock direction="right" delay={0.08} className="lg:col-span-6">
@@ -72,7 +70,7 @@ export default function ProductDevelopment() {
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="02 / Core Pillars"
+            eyebrow="Core Pillars"
             title="Eight core product development capabilities"
           />
           <MotionList className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -87,12 +85,14 @@ export default function ProductDevelopment() {
         </div>
       </section>
 
+      <ProcessFlow />
+
       <section className="draft-grid border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-8 flex flex-col items-center gap-4">
             <SectionHeading
-              eyebrow="03 / Comparison"
-              title="Wireframe to production assembly"
+              eyebrow="Showcase"
+              title="Production assemblies"
             />
             <div className="inline-flex rounded-[8px] border border-rule bg-slate-bg p-1 text-sm font-semibold">
               {(
@@ -123,25 +123,15 @@ export default function ProductDevelopment() {
             </div>
           </div>
           <RevealBlock className="overflow-hidden rounded-[6px] border border-rule bg-white shadow-[0_18px_40px_-28px_rgba(20,99,243,0.3)] p-2.5 shadow-[0_20px_50px_-34px_rgba(11,29,50,0.3)]">
-            <BeforeAfterSlider
-              key={mode}
-              src={mode === 'ev' ? '/images/hero-drawing-to-machine.webp' : '/images/engineering-excavator.webp'}
-              beforeSrc={mode === 'ev' ? '/images/hero-drawing-to-machine-wireframe.webp' : '/images/engineering-excavator-wireframe.webp'}
-              alt="CAD wireframe to production comparison"
-              leftLabel="CAD Wireframe"
-              rightLabel="Production Machine"
-              className="!rounded-[8px]"
-            />
+            <img key={mode} src={mode === 'ev' ? '/images/office-coimbatore-hall.webp' : '/images/engineering-excavator.webp'} alt={mode === 'ev' ? 'Workstations in the SAN Coimbatore office' : 'Construction machinery graphic'} loading="lazy" className="aspect-video w-full object-cover rounded-[8px]" />
           </RevealBlock>
         </div>
       </section>
 
-      <ProcessFlow number="04" />
-
       <CTABand
         eyebrow="Product Engineering"
         title="Accelerate your next product launch"
-        text="Engage dedicated CAD, CAE, and detail engineering teams aligned with your release milestones."
+        text="Get CAD, CAE and design engineers who work to your release dates."
         primaryLabel="Discuss a project"
         primaryTo={primaryCta.to}
         secondaryLabel="Design & Support"

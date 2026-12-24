@@ -33,7 +33,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
             />
           </span>
         ) : (
-          <span className="flex h-8 w-14 shrink-0 items-center justify-center rounded-[3px] border border-rule bg-slate-bg font-display text-[10px] font-bold uppercase tracking-wider text-navy">
+          <span className="flex h-8 w-14 shrink-0 items-center justify-center rounded-[3px] border border-rule bg-slate-bg font-display text-[12px] font-bold uppercase tracking-wider text-navy">
             {name.slice(0, 3)}
           </span>
         )}
@@ -45,7 +45,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
   if (variant === 'badge') {
     return (
       <span
-        className={`inline-flex items-center gap-2 rounded-[4px] border border-rule bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-navy ${className}`}
+        className={`inline-flex items-center gap-2 rounded-[4px] border border-rule bg-white px-2.5 py-1 text-[13px] font-bold uppercase tracking-wider text-navy ${className}`}
       >
         {entry && !broken && (
           <img
@@ -101,7 +101,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
 
   return (
     <div
-      className={`flex h-[76px] w-[192px] shrink-0 items-center justify-center rounded-[5px] border border-rule bg-white px-5 py-3 text-center font-display text-[14.5px] font-bold tracking-tight text-navy transition-colors hover:border-blue hover:text-blue ${className}`}
+      className={`flex h-[76px] w-[192px] shrink-0 items-center justify-center rounded-[5px] border border-rule bg-white px-5 py-3 text-center font-display text-[15px] font-bold tracking-tight text-navy transition-colors hover:border-blue hover:text-blue ${className}`}
     >
       {name}
     </div>

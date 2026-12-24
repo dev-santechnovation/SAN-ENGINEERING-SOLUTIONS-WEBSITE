@@ -3,14 +3,13 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Search, X } from 'lucide-react'
 import { PageHero } from '../components/ui/PageHero'
-import { IndustryExplorer } from '../components/v2/IndustryExplorer'
 import { CTABand } from '../components/ui/CTABand'
 import { allIndustries } from '../content/sanData'
 import { primaryCta } from '../content/site'
 import { usePageMeta } from '../components/usePageMeta'
 
 const FILTERS = [
-  { id: 'all', label: 'All Sectors (13)' },
+  { id: 'all', label: 'All Sectors' },
   { id: 'mobility', label: 'Mobility & Aero' },
   { id: 'heavy-energy', label: 'Heavy, Energy & Defence' },
   { id: 'tech-infra', label: 'IT, Civil & Embedded' },
@@ -58,8 +57,8 @@ export default function Industries() {
         variant="center"
         crumb="Industries"
         eyebrow="Industry Explorer"
-        title={<>Thirteen industries we serve</>}
-        text={<>Specialized engineering design, technical staffing, and domain recruitment across core industrial and technology sectors.</>}
+        title={<>Industries we serve</>}
+        text={<>Engineering design, technical staffing and hiring for major industrial and technology sectors.</>}
         image="industry-heavy-engineering.webp"
       >
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter industries">
@@ -85,8 +84,6 @@ export default function Industries() {
         </div>
       </PageHero>
 
-      <IndustryExplorer number="01" heading="Pick a sector. See what we do in it." />
-
       <section id="directory" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -98,7 +95,7 @@ export default function Industries() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search sectors or skills (e.g. Automotive, SAP, FEA)…"
                 aria-label="Search industries"
-                className="min-h-[46px] w-full rounded-[8px] border border-rule bg-white pl-10 pr-10 text-sm text-ink placeholder:text-steel/70 focus:border-blue focus:outline-none"
+                className="min-h-[46px] w-full rounded-[8px] border border-rule bg-white pl-10 pr-10 text-sm text-ink placeholder:text-steel focus:border-blue focus:outline-none"
               />
               {query && (
                 <button
@@ -111,9 +108,6 @@ export default function Industries() {
                 </button>
               )}
             </div>
-            <p className="text-sm font-medium text-steel">
-              Showing <span className="font-semibold text-ink">{list.length}</span> of {allIndustries.length} industries
-            </p>
           </div>
 
           {list.length === 0 ? (
@@ -165,7 +159,7 @@ export default function Industries() {
                     </h2>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-steel">{ind.summary}</p>
                     <div className="mt-4 border-t border-rule pt-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-steel">Key Skill Sets</p>
+                      <p className="text-[13px] font-semibold uppercase tracking-wider text-steel">Key Skill Sets</p>
                       <p className="mt-1 text-xs font-medium text-navy">{ind.skills.join(' · ')}</p>
                     </div>
                     {ind.detailLink && (
@@ -188,7 +182,7 @@ export default function Industries() {
       <CTABand
         eyebrow="Domain Expertise"
         title="Working in one of these sectors?"
-        text="Connect with our engineering and domain recruitment teams for project delivery or staffing support."
+        text="Talk to our engineering and hiring teams about your project or staffing need."
         primaryLabel="Discuss your requirement"
         primaryTo={primaryCta.to}
         secondaryLabel="Heavy Machinery"

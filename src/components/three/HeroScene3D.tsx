@@ -549,7 +549,7 @@ export function HeroScene3D({ className = '', showControls = false }: Props) {
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-300 ${
                 mode === id
                   ? 'bg-blue text-white shadow-[0_0_20px_rgba(0,122,195,0.65)]'
-                  : 'text-white/70 hover:text-white'
+                  : 'text-white/80 hover:text-white'
               }`}
             >
               {label}

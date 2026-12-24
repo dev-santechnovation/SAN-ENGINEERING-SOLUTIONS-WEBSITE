@@ -9,10 +9,10 @@ export const company = {
   offices: [
     {
       city: 'Coimbatore',
-      street: 'No. 814/4, Kathir IT Park, Kathir Institution Campus, Neelambur',
+      street: 'No. T(8), 3rd Floor, Grand Brenton, Door No. 281/4FH, Avinashi Road',
       locality: 'Coimbatore',
-      postalCode: '641062',
-      lines: 'No. 814/4, Kathir IT Park, Kathir Institution Campus, Neelambur, Coimbatore 641 062',
+      postalCode: '641015',
+      lines: 'No. T(8), 3rd Floor, Grand Brenton, Door No. 281/4FH, Avinashi Road, Coimbatore 641 015',
     },
     {
       city: 'Erode',

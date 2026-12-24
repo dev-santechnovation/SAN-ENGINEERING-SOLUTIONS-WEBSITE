@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { allIndustries } from '../../content/sanData'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
+
+const STEP_MS = 3500
 
 const GROUP = {
   mobility: { accent: '#ff961b', label: 'Mobility & Aero', related: [['Product development', '/product-development'], ['Design & support', '/design-support']] },
@@ -13,9 +15,10 @@ const GROUP = {
 
 /**
  * 08 — Interactive industry explorer. Every industry is one keyboard-accessible tab (arrow keys / Home / End);
- * the stage swaps imagery through an animated mask. Verified data comes from allIndustries (13 sectors).
+ * the stage swaps imagery through an animated mask.
+ * Advances by itself while on screen; holds while the pointer or keyboard focus is on it. Verified data comes from allIndustries (13 sectors).
  */
-export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering partner.', number = '07' }: { heading?: string; number?: string }) {
+export function IndustryExplorer({ heading = 'Many sectors, one engineering partner.' }: { heading?: string }) {
   const [i, setI] = useState(0)
   const reduce = useReducedMotion()
   const list = useRef<HTMLDivElement>(null)
@@ -23,6 +26,23 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
   const g = GROUP[cur.group]
   const dirRef = useRef(1)
   const go = (n: number) => { dirRef.current = n >= i ? 1 : -1; setI(n) }
+
+  const stage = useRef<HTMLDivElement>(null)
+  const inView = useInView(stage, { amount: 0.25 })
+  const [held, setHeld] = useState(false)
+  const playing = inView && !held && !reduce
+  useEffect(() => {
+    if (!playing) return
+    const t = setTimeout(() => { dirRef.current = 1; setI((k) => (k + 1) % allIndustries.length) }, STEP_MS)
+    return () => clearTimeout(t)
+  }, [playing, i])
+
+  // on small screens the names are a sideways strip: keep the current one in view without moving the page
+  useEffect(() => {
+    const box = list.current
+    const tab = box?.querySelectorAll<HTMLButtonElement>('[role=tab]')[i]
+    if (box && tab && box.scrollWidth > box.clientWidth) box.scrollTo({ left: tab.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' })
+  }, [i])
 
   const onKey = (e: React.KeyboardEvent) => {
     const N = allIndustries.length
@@ -38,13 +58,13 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
   }
 
   return (
-    <section id="industries" className="on-navy relative isolate overflow-hidden bg-midnight py-20 text-white lg:py-28" aria-label="Industries we serve">
+    <section id="industries" className="on-navy relative isolate overflow-hidden bg-midnight py-16 text-white lg:py-20" aria-label="Industries we serve">
       <TechnicalGrid />
       <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8">
-        <p className="mono-label flex items-center gap-3 text-cyan"><span className="h-px w-10 bg-cyan" /> {number} — Industries</p>
-        <h2 className="display-lg mt-5 max-w-[18ch] !text-white">{heading}</h2>
+        <p className="mono-label flex items-center gap-3 text-cyan">Industries</p>
+        <h2 className="display-lg mt-5 max-w-[22ch] !text-white lg:!text-[clamp(2.2rem,min(4.6vw,8vh),5rem)]">{heading}</h2>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        <div ref={stage} onPointerEnter={(e) => e.pointerType === 'mouse' && setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)} className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* navigation: horizontal scroller on small screens, typographic list on desktop */}
           <div ref={list} role="tablist" aria-label="Industries" aria-orientation="vertical" onKeyDown={onKey}
             className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 lg:col-span-4 lg:mx-0 lg:block lg:overflow-visible lg:px-0 lg:pb-0">
@@ -52,9 +72,9 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
               const on = k === i
               return (
                 <button key={x.slug} role="tab" id={`ind-tab-${x.slug}`} aria-selected={on} aria-controls="ind-panel" tabIndex={on ? 0 : -1} type="button" onClick={() => go(k)}
-                  className={`group relative shrink-0 whitespace-nowrap border px-4 py-2.5 text-left transition-colors lg:flex lg:w-full lg:items-baseline lg:gap-4 lg:whitespace-normal lg:border-0 lg:border-b lg:border-white/10 lg:px-0 lg:py-[9px] ${on ? 'border-cyan bg-cyan/10 text-white' : 'border-white/15 text-white/55 hover:text-white'}`}>
-                  <span className="mono-label hidden text-[10px] lg:inline" style={{ color: on ? GROUP[x.group].accent : undefined }}>{String(k + 1).padStart(2, '0')}</span>
-                  <span className={`font-display text-sm font-bold sm:text-base lg:text-[1.3rem] lg:leading-tight lg:transition-transform lg:duration-300 ${on ? 'lg:translate-x-3' : 'lg:group-hover:translate-x-2'}`}>{x.name}</span>
+                  className={`group relative shrink-0 whitespace-nowrap border px-4 py-2.5 text-left transition-colors lg:flex lg:w-full lg:items-baseline lg:gap-4 lg:whitespace-normal lg:border-0 lg:border-b lg:border-white/10 lg:px-0 lg:py-[clamp(3px,0.8vh,9px)] ${on ? 'border-cyan bg-cyan/10 text-white' : 'border-white/15 text-white/80 hover:text-white'}`}>
+                  <span className="mono-label hidden text-[12px] lg:inline" style={{ color: on ? GROUP[x.group].accent : undefined }}>{String(k + 1).padStart(2, '0')}</span>
+                  <span className={`font-display text-sm font-bold sm:text-base lg:text-[clamp(1rem,2.3vh,1.3rem)] lg:leading-tight lg:transition-transform lg:duration-300 ${on ? 'lg:translate-x-3' : 'lg:group-hover:translate-x-2'}`}>{x.name}</span>
                   {on && <motion.span layoutId="ind-bar" aria-hidden="true" className="absolute bottom-0 left-0 hidden h-px w-full lg:block" style={{ background: g.accent }} />}
                 </button>
               )
@@ -63,7 +83,7 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
 
           {/* stage */}
           <div id="ind-panel" role="tabpanel" aria-labelledby={`ind-tab-${cur.slug}`} className="lg:col-span-8">
-            <div className="relative aspect-[4/3] overflow-hidden border border-white/15 sm:aspect-[16/10]">
+            <div className="relative aspect-[4/3] overflow-hidden border border-white/15 sm:aspect-[16/10] lg:aspect-auto lg:h-[clamp(340px,62vh,680px)]">
               <AnimatePresence initial={false} custom={dirRef.current}>
                 <motion.img
                   key={cur.slug}
@@ -77,7 +97,7 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
                 />
               </AnimatePresence>
               <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/35 to-transparent" />
-              <span className="mono-label absolute left-4 top-4 bg-midnight/80 px-2 py-1 text-[10px]" style={{ color: g.accent }}>{g.label}</span>
+              <span className="mono-label absolute left-4 top-4 bg-midnight/80 px-2 py-1 text-[12px]" style={{ color: g.accent }}>{g.label}</span>
               <span aria-hidden="true" className="absolute right-4 top-3 font-display text-6xl font-extrabold text-white/15">{String(i + 1).padStart(2, '0')}</span>
               <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10"><motion.i className="block h-full" style={{ background: g.accent }} animate={{ width: `${((i + 1) / allIndustries.length) * 100}%` }} transition={{ duration: 0.6 }} /></div>
               <AnimatePresence mode="wait">
@@ -93,7 +113,7 @@ export function IndustryExplorer({ heading = 'Thirteen sectors, one engineering 
                 <p className="mono-label text-cyan">Capabilities</p>
                 <p className="mt-2 text-white/80">{cur.capabilities}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
-                  {cur.skills.map((s) => <li key={s} className="border border-white/18 px-2.5 py-1 text-[12.5px] text-white/80">{s}</li>)}
+                  {cur.skills.map((s) => <li key={s} className="border border-white/18 px-2.5 py-1 text-[14px] text-white/80">{s}</li>)}
                 </ul>
               </div>
               <div>

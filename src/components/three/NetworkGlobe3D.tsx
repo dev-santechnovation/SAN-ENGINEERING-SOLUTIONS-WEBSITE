@@ -292,7 +292,7 @@ export function NetworkGlobe3D({ className = '' }: Props) {
         className={`h-[380px] w-full sm:h-[460px] transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}
         aria-label="Interactive 3D engineering network globe connecting Coimbatore and Erode with client sites across India and globally"
       />
-      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#071426]/65 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-sky-300 backdrop-blur-md">
+      <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-[#071426]/65 px-3.5 py-1 text-[13px] font-semibold uppercase tracking-widest text-sky-300 backdrop-blur-md">
         Drag to spin 3D network
       </div>
     </div>

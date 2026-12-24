@@ -44,7 +44,7 @@ export default function Training() {
         crumb="Training & Development"
         eyebrow="Training & Development"
         title={<>Industry-ready engineering training</>}
-        text={<>{t.intro} Our training division also partners with NAAC-accredited institutions to build job-ready bench talent aligned with client requirements.</>}
+        text={<>{t.intro} Our training team also works with NAAC-accredited colleges to prepare job-ready people for client needs.</>}
         image="training-workstations.webp"
       >
         <Button variant="primary" to="/training-services#enquiry">{t.cta}</Button>
@@ -53,9 +53,9 @@ export default function Training() {
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="01 / Programs"
+            eyebrow="Programs"
             title={t.programsHeading}
-            text="Select a track to explore modules, tool exposure, and industry readiness deliverables."
+            text="Select a track to see the topics, tools and job skills you will learn."
           />
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -112,7 +112,7 @@ export default function Training() {
         </div>
       </section>
 
-      <TrainingRoadmap number="02" />
+      <TrainingRoadmap />
 
       <section className="border-b border-rule bg-pale py-12 lg:py-16">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2">
@@ -124,8 +124,8 @@ export default function Training() {
             />
           </RevealBlock>
           <RevealBlock direction="right" delay={0.08}>
-            <SectionHeading
-              eyebrow="03 / Corporate Training"
+            <SectionHeading align="left"
+              eyebrow="Corporate Training"
               title={t.custom.heading}
               text={t.custom.text}
             />
@@ -139,15 +139,15 @@ export default function Training() {
       </section>
 
       <section id="enquiry" className="bg-white/68 py-12 lg:py-16">
-        <div className="wrap grid gap-10 lg:grid-cols-12">
-          <RevealBlock direction="left" className="lg:col-span-4">
+        <div className="wrap flex flex-col items-center gap-8">
+          <RevealBlock direction="left" className="w-full">
             <SectionHeading
               eyebrow="Enquiry"
               title={t.enquiry.heading}
               text="Request syllabus details, batch schedules, or custom corporate training proposals."
             />
           </RevealBlock>
-          <RevealBlock direction="right" delay={0.08} className="rounded-[6px] border border-rule bg-slate-bg p-6 sm:p-10 lg:col-span-8">
+          <RevealBlock direction="right" delay={0.08} className="rounded-[6px] border border-rule bg-slate-bg p-6 sm:p-10 w-full max-w-4xl">
             <TrainingForm program={preset} />
           </RevealBlock>
         </div>

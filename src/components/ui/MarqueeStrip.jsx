@@ -32,7 +32,7 @@ export function MarqueeStrip({ items = [], variant = 'ticker', reverse = false }
         {doubled.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="inline-flex shrink-0 items-center gap-3 font-display text-[13px] font-bold uppercase tracking-[0.14em] text-white"
+            className="inline-flex shrink-0 items-center gap-3 font-display text-[15px] font-bold uppercase tracking-[0.14em] text-white"
           >
             <span aria-hidden="true" className="h-1.5 w-1.5 bg-amber" />
             {item}

@@ -1,8 +1,8 @@
 export const engineering = {
   title: 'Engineering, from first concept to production',
   intro:
-    'We support new product development, product improvement, reverse engineering, cost reduction and legacy conversion using CAD, CAM and CAE.',
-  image: { src: 'engineering-excavator.webp', alt: 'An excavator, shown as a CAD-style line drawing on the left and as the finished machine on the right' },
+    'We support new product design, product improvement, reverse engineering, cost cutting and old file conversion using CAD, CAM and CAE.',
+  image: { src: 'engineering-excavator.webp', alt: 'Construction machinery graphic' },
   servicesHeading: 'What we do',
   services: [
     {

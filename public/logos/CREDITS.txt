@@ -23,3 +23,11 @@ axiscades.png | Official domain mark | https://www.axiscades.com/
 motherson.png | Official domain mark | https://www.motherson.com/
 hinduja-tech.png | Official domain mark | https://www.hindujatech.com/
 ari.png | Official domain mark | https://www.arigs.com/
+
+logos/tech/: from the devicon (MIT) and simple-icons (CC0) npm packages. The logos are trademarks of their owners and are shown only to name the skill.
+
+san-technovation.png | Company mark, from the header of santechnovation.com
+
+bel.svg | Company logo | English Wikipedia | https://en.wikipedia.org/wiki/File:Bharat_Electronics_logo.svg
+siva-wind.png | Company logo | https://www.sivawind.com/
+career-*.jpg | Company logos for the founder timeline, supplied by SAN Engineering Solutions

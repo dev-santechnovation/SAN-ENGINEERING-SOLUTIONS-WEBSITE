@@ -1,14 +1,14 @@
 export const about = {
-  title: 'Affordable, high-quality, eco-conscious engineering',
+  title: 'Affordable, high-quality and eco-friendly engineering',
   breadcrumb: 'About us',
-  image: { src: 'about-turbine-review.webp', alt: 'A technician carrying out maintenance on a gas turbine' },
+  image: { src: 'office-coimbatore-hall.webp', alt: 'Workstations at the SAN Coimbatore office' },
   who: {
     heading: 'Who we are',
     paragraphs: [
-      'SAN Engineering Solutions is an integrated Engineering, Technology, Training and Staffing solutions provider. We offer services and solutions that are simultaneously affordable, sustainable and of high quality with cost-conscious and eco-aware product development.',
-      'Our service offerings include New Product Development, Product Improvement, Reverse Engineering, Cost Reduction, Legacy Conversions and Engineering Process Support using cutting-edge CAD / CAM / CAE technology in various domains — with explicit expertise in Automotive, Commercial Vehicles, Farm Equipment, Aerospace and Construction & Industrial Equipment.',
-      'Promoted and managed by a team of proven, talented technologists with a long-term vision, domain expertise and commitment to the core, our dedicated professionals bring vast technical experience, cross-functional expertise and state-of-the-art infrastructure to understand client requirements in a dynamically changing world.',
-      'The team at SAN Engineering Solutions supports customers across their entire product lifecycle — partnering strategically to deliver distinctive solutions and measurable business value by innovating, transforming and optimizing execution on client offerings.',
+      'SAN Engineering Solutions provides engineering, technology, training and staffing services. Our work is affordable, long-lasting and high in quality, and we care about cost and the environment.',
+      'We offer new product design, product improvement, reverse engineering, cost cutting, old file conversion and engineering support using modern CAD / CAM / CAE tools. We have special experience in cars, commercial vehicles, farm equipment, aerospace, and construction and industrial equipment.',
+      'Our company is run by skilled and experienced technical people with a long-term view. Our team brings wide technical knowledge and modern facilities to understand client needs in a fast-changing world.',
+      'We support customers through the whole life of a product, working closely with them to give real business value by improving how work gets done.',
     ],
     tags: [
       'New Product Development',
@@ -23,31 +23,31 @@ export const about = {
   pillars: [
     {
       title: 'Innovate',
-      text: 'Cutting-edge engineering and sustainable design thinking tailored to complex product challenges.',
+      text: 'Modern and eco-friendly design for difficult product problems.',
     },
     {
       title: 'Transform',
-      text: 'Legacy conversions, digital workflows and cross-functional talent that modernize execution.',
+      text: 'Old file conversion, digital processes and mixed-skill teams that update the way you work.',
     },
     {
       title: 'Optimize',
-      text: 'Cost reduction, lightweighting and mindful use of material and time across every lifecycle stage.',
+      text: 'Lower cost, lighter parts and careful use of material and time at every stage.',
     },
   ],
   visionMission: {
     vision: {
       title: 'Vision',
-      text: 'To be a professionally managed, globally respected company that strives to offer world-class solutions and services in the field of Engineering, Training, Staffing and Product Development with cutting-edge technologies and updating knowledge through continuous learning.',
+      text: 'To be a well-managed company respected around the world, giving top-quality services in Engineering, Training, Staffing and Product Development, using the latest technology and always learning.',
     },
     mission: {
       title: 'Mission',
-      text: 'To provide services and cost-effective solutions with quality commitments, business ethics, progressive HR practices and strong customer relation management.',
+      text: 'To provide good services at a fair cost, keeping our quality promises, business ethics, modern HR practices and strong customer relationships.',
     },
   },
   strengths: [
     {
       title: 'Proven Technologists',
-      text: 'Promoted and managed by experienced leaders with long-term vision and core domain expertise.',
+      text: 'Run by experienced leaders with a long-term view and deep industry knowledge.',
     },
     {
       title: 'Cross-Functional Teams',
@@ -55,11 +55,11 @@ export const about = {
     },
     {
       title: 'State-of-the-Art Infrastructure',
-      text: 'Modern CAD/CAM/CAE workstations and training labs built for dynamic global engineering standards.',
+      text: 'Modern CAD/CAM/CAE computers and training labs that meet global engineering standards.',
     },
     {
       title: 'Full Product Lifecycle',
-      text: 'From initial feasibility and concept development through virtual prototyping and technical publication.',
+      text: 'From first study and idea through to computer testing and technical manuals.',
     },
   ],
   explicitDomains: [
@@ -73,27 +73,27 @@ export const about = {
     heading: 'What guides us',
     statements: [
       'Quality over quantity.',
-      'Technology that moves towards sustainability.',
-      'Mindful use of time.',
+      'Technology that protects the environment.',
+      'Careful use of time.',
     ],
   },
   growth: {
     heading: 'How we have grown',
     caption: 'Company strength by year',
     milestones: [
-      { year: '2017', value: 18, note: 'Foundation team focused on core CAD/CAE design engineering.' },
-      { year: '2018', value: 51, note: 'Rapid expansion into automotive and farm equipment programs.' },
-      { year: '2019', value: 75, note: 'Scaled staffing operations and certified training tracks.' },
-      { year: '2020', value: 123, note: 'Crossed 100+ engineers delivering full lifecycle engineering support.' },
-      { year: '2021', value: 172, note: 'Expanded aerospace, heavy engineering and embedded capabilities.' },
-      { year: '2022', value: 215, note: 'Strengthened pan-India onsite deployment across major OEM hubs.' },
-      { year: '2023', value: 257, note: 'Total strength of 257* serving 15+ enterprise engineering partners.' },
+      { year: '2017', value: 18, note: 'Founding team focused on CAD/CAE design work.' },
+      { year: '2018', value: 51, note: 'Fast growth into car and farm equipment projects.' },
+      { year: '2019', value: 75, note: 'Grew our staffing work and certified courses.' },
+      { year: '2020', value: 123, note: 'Passed 100+ engineers supporting products from start to finish.' },
+      { year: '2021', value: 172, note: 'Added aerospace, heavy engineering and embedded skills.' },
+      { year: '2022', value: 215, note: 'Placed more engineers at major client sites across India.' },
+      { year: '2023', value: 257, note: 'Total team of 257* serving 15+ business clients.' },
     ],
   },
   offices: {
     heading: 'Our offices',
     images: [
-      { src: 'office-coimbatore.webp', alt: 'The Coimbatore office building' },
+      { src: 'office-coimbatore-hall.webp', alt: 'Workstations at the SAN Coimbatore office' },
       { src: 'office-erode.webp', alt: 'The Erode office building' },
     ],
   },

@@ -13,6 +13,9 @@ export function serveWebsite(app: Express) {
       setHeaders: (res, p) => p.includes(`${path.sep}assets${path.sep}`) && res.set('Cache-Control', 'public, max-age=31536000, immutable'),
     }),
   )
+  // Blog articles are written after the build: serve the empty app shell and let the browser load the article.
+  const post = path.join(dist, 'blog-post.html')
+  app.get('/blogs/:slug', (_req, res, next) => (fs.existsSync(post) ? res.sendFile(post) : next()))
   app.use((_req, res) => {
     res.status(404)
     if (fs.existsSync(notFound)) res.sendFile(notFound)

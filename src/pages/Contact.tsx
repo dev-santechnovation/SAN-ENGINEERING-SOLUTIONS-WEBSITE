@@ -1,8 +1,7 @@
 import { useSiteContent } from '../lib/siteContent'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { MapPin, ArrowUpRight, Copy, Check } from 'lucide-react'
-import { PageHero } from '../components/ui/PageHero'
+import { MapPin, ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
@@ -20,43 +19,17 @@ const mapEmbedUrl = (address: string) =>
 export default function Contact() {
   useSiteContent()
   usePageMeta('contact')
-  const [copied, setCopied] = useState(false)
   const [activeCity, setActiveCity] = useState(0)
   const office = company.offices[activeCity]
 
-  const copyEmail = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(company.email).catch(() => {})
-    }
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   return (
     <>
-      <PageHero
-        variant="center"
-        crumb="Contact Us"
-        eyebrow="Get in touch"
-        title="Let's discuss your requirement"
-        text="Reach our engineering, workforce, and training teams across Perundurai and Coimbatore."
-        image="office-erode.webp"
-      >
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="inline-flex min-h-[48px] items-center gap-2.5 rounded-[6px] border border-white/40 px-5 text-sm font-semibold text-white transition hover:border-white hover:bg-white hover:text-navy"
-        >
-          <span>{company.email}</span>
-          {copied ? <Check className="h-4 w-4 text-emerald-300" /> : <Copy className="h-4 w-4" />}
-        </button>
-      </PageHero>
-
-      <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
-        <div className="wrap grid gap-12 lg:grid-cols-12">
+      <section className="border-b border-rule bg-white/68 pb-12 pt-28 lg:pb-16 lg:pt-32">
+        <div className="wrap grid gap-x-12 gap-y-8 lg:grid-cols-12">
+          <h1 className="text-center !text-[clamp(1.8rem,3vw,2.6rem)] lg:col-span-12">Contact us</h1>
           <MotionList className="space-y-6 lg:col-span-5">
             <MotionItem>
-              <div className="rounded-[6px] border border-rule border-t-4 border-t-orange bg-white p-5">
+              <div className="rounded-[6px] border border-rule bg-white p-5">
                 <p className="text-lg font-bold text-ink">Call or email us</p>
                 <ul className="mt-3 space-y-1.5 text-sm text-steel">
                   {company.phones.map((ph) => (
@@ -73,7 +46,7 @@ export default function Contact() {
             </MotionItem>
             {company.offices.map((o) => (
               <MotionItem key={o.city}>
-                <address className="card-lift block rounded-[6px] border border-rule border-t-4 border-t-blue bg-slate-bg p-5 not-italic hover:border-t-teal hover:bg-white">
+                <address className="card-lift block rounded-[6px] border border-rule bg-slate-bg p-5 not-italic hover:bg-white">
                   <p className="flex items-center gap-2 text-lg font-bold text-ink">
                     <MapPin className="h-4 w-4 text-blue" />
                     {o.city} Office
@@ -95,7 +68,7 @@ export default function Contact() {
           </MotionList>
 
           <RevealBlock direction="right" delay={0.08} className="rounded-[6px] border border-rule bg-slate-bg p-6 sm:p-10 lg:col-span-7">
-            <SectionHeading
+            <SectionHeading align="left"
               eyebrow="Enquiry Form"
               title="Start your project enquiry"
               text="Six short steps. Attach CAD or specification documents (up to 10 MB) if you have them."

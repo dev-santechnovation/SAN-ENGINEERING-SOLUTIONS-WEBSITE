@@ -4,7 +4,7 @@ export const SHOWREEL_TRACKS = [
     label: 'Full Showreel',
     title: 'SAN Engineering Solutions — Capabilities Reel',
     src: '/videos/san-showreel.mp4',
-    poster: '/images/about-turbine-review.webp',
+    poster: '/images/industry-automotive.webp',
   },
   {
     id: 'auto-aero',

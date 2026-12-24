@@ -93,10 +93,10 @@ export function ProjectWizard() {
       const json = (await res.json().catch(() => null)) as { ok?: boolean; errors?: Record<string, string>; error?: string } | null
       if (res.ok && json?.ok) { setStatus('success'); return }
       if (json?.errors) setErrors(json.errors)
-      setServerMsg(json?.error || 'We could not send your enquiry. Your answers are kept — please try again, or email us directly.')
+      setServerMsg(json?.error || 'We could not send your message. Your answers are saved. Please try again, or email us.')
       setStatus('error')
     } catch {
-      setServerMsg('Network problem — your answers are kept. Please try again, or email us directly.')
+      setServerMsg('Network problem. Your answers are saved. Please try again, or email us.')
       setStatus('error')
     }
   }
@@ -125,7 +125,7 @@ export function ProjectWizard() {
       <div className="mb-8" aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}>
         <div className="flex justify-between">
           {STEPS.map((s, i) => (
-            <button key={s} type="button" disabled={i > step} onClick={() => go(i)} className={`mono-label flex-1 pb-2 text-left text-[10px] ${i === step ? 'text-blue' : i < step ? 'text-ink' : 'text-steel/50'}`}>
+            <button key={s} type="button" disabled={i > step} onClick={() => go(i)} className={`mono-label flex-1 pb-2 text-left text-[12px] ${i === step ? 'text-blue' : i < step ? 'text-ink' : 'text-steel'}`}>
               <span className="hidden sm:inline">{String(i + 1).padStart(2, '0')} · {s}</span><span className="sm:hidden">{i + 1}</span>
             </button>
           ))}
@@ -156,7 +156,7 @@ export function ProjectWizard() {
                   <div className="grid gap-2 sm:grid-cols-3">
                     {NEEDS.map((n) => (
                       <label key={n.v} className="relative"><input type="radio" name="need" value={n.v} checked={d.need === n.v} onChange={() => { set('need', n.v); set('serviceRequired', '') }} className="peer sr-only" />
-                        <span className={`block ${pill(d.need === n.v)}`}>{n.label}<span className={`mt-1 block text-[12.5px] font-normal ${d.need === n.v ? 'text-white/75' : 'text-steel'}`}>{n.hint}</span></span></label>
+                        <span className={`block ${pill(d.need === n.v)}`}>{n.label}<span className={`mt-1 block text-[14px] font-normal ${d.need === n.v ? 'text-white/75' : 'text-steel'}`}>{n.hint}</span></span></label>
                     ))}
                   </div><Err k="need" />
                 </fieldset>
@@ -203,9 +203,9 @@ export function ProjectWizard() {
               <div className="mt-6">
                 <dl className="grid gap-px border border-rule bg-rule text-[15px] sm:grid-cols-2">
                   {([['Industry', d.industry], ['Need', NEEDS.find((n) => n.v === d.need)?.label], ['Service', d.serviceRequired], ['Timeline', d.timeline || '—'], ['Budget', d.budget || '—'], ['Name', d.name], ['Company', d.company || '—'], ['Email', d.email], ['Phone', d.phone || '—'], ['Attachment', d.file?.name || '—']] as const).map(([k, v]) => (
-                    <div key={k} className="bg-white p-3"><dt className="mono-label text-[10px] text-blue">{k}</dt><dd className="mt-0.5 break-words text-ink">{v}</dd></div>
+                    <div key={k} className="bg-white p-3"><dt className="mono-label text-[12px] text-blue">{k}</dt><dd className="mt-0.5 break-words text-ink">{v}</dd></div>
                   ))}
-                  <div className="bg-white p-3 sm:col-span-2"><dt className="mono-label text-[10px] text-blue">Requirements</dt><dd className="mt-0.5 whitespace-pre-wrap text-ink">{d.message}</dd></div>
+                  <div className="bg-white p-3 sm:col-span-2"><dt className="mono-label text-[12px] text-blue">Requirements</dt><dd className="mt-0.5 whitespace-pre-wrap text-ink">{d.message}</dd></div>
                 </dl>
                 {errors.form && <p role="alert" data-err tabIndex={-1} className="mt-3 font-semibold text-danger">{errors.form}</p>}
                 {status === 'error' && <p role="alert" className="mt-4 border border-danger/40 bg-danger/5 p-3 font-semibold text-danger">{serverMsg}</p>}

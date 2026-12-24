@@ -28,9 +28,9 @@ function Result({ status, success }: { status: Status; success: string }) {
   return (
     <div aria-live="polite" role="status">
       {status === 'error' && (
-        <p className="border-l-4 border-navy bg-pale p-4 font-semibold text-navy">{failureText}</p>
+        <p className="bg-pale p-4 font-semibold text-navy">{failureText}</p>
       )}
-      {status === 'success' && <p className="border-l-4 border-blue bg-pale p-4 font-semibold text-navy">{success}</p>}
+      {status === 'success' && <p className="bg-pale p-4 font-semibold text-navy">{success}</p>}
     </div>
   )
 }

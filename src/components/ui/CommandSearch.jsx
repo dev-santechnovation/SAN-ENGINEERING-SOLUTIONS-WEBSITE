@@ -1,3 +1,4 @@
+import { useSiteContent } from '../../lib/siteContent'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -11,12 +12,16 @@ const BASE_ITEMS = [
   { group: 'Pages', label: 'Product Development', desc: 'Concept, CAD, CAE, VAVE, drawings & GD&T', to: '/product-development', icon: Compass },
   { group: 'Pages', label: 'Design & Support', desc: 'Castings, sheetmetal, harnesses, hydraulics & QA', to: '/design-support', icon: Compass },
   { group: 'Pages', label: 'Data Conversion', desc: '2D-to-3D parametric rebuild & legacy CAD migration', to: '/data-conversion', icon: Compass },
-  { group: 'Pages', label: 'Workforce Solutions', desc: 'Permanent, contract, C2H, ODC & RPO staffing', to: '/staffing-solutions', icon: Briefcase },
+  { group: 'Pages', label: 'Workforce Solutions', desc: 'Permanent, contract, C2H & RPO staffing', to: '/staffing-solutions', icon: Briefcase },
   { group: 'Pages', label: 'Training & Development', desc: 'Industry-ready CAD, VLSI, embedded & IT tracks', to: '/training-services', icon: GraduationCap },
-  { group: 'Pages', label: 'All 13 Industries', desc: 'Interactive searchable industry explorer', to: '/industries', icon: Factory },
+  { group: 'Pages', label: 'All Industries', desc: 'Interactive searchable industry explorer', to: '/industries', icon: Factory },
+  { group: 'Pages', label: 'Offshore Development Centre (ODC)', desc: 'Dedicated offshore engineering teams', to: '/odc', icon: Briefcase },
   { group: 'Pages', label: 'Heavy Machinery Engineering', desc: 'Mining, construction, booms, hydraulics & 3D model', to: '/heavy-machinery', icon: Factory },
+  { group: 'Pages', label: 'Blogs', desc: 'Articles from the SAN team', to: '/blogs', icon: Briefcase },
+  { group: 'Pages', label: 'Products', desc: 'SAN HRMS, CareerConnect AI, ATS and LMS', to: '/products', icon: Briefcase },
+  { group: 'Pages', label: 'Projects', desc: 'Engineering work delivered for clients', to: '/projects', icon: Briefcase },
   { group: 'Pages', label: 'Careers — Job Seekers', desc: 'Open roles, search, filters & resume upload', to: '/careers', icon: Briefcase },
-  { group: 'Pages', label: 'Careers — Employers', desc: 'Hire pre-screened engineers & technical talent', to: '/careers?track=client', icon: Briefcase },
+  { group: 'Pages', label: 'Careers — Employers', desc: 'Hire checked engineers and technical people', to: '/careers?track=client', icon: Briefcase },
   { group: 'Pages', label: 'Contact Us', desc: 'Coimbatore & Erode offices, phone, email & enquiry form', to: '/contact-us', icon: FileText },
 ]
 
@@ -30,6 +35,7 @@ const BASE_ITEMS = [
  * }} props
  */
 export function CommandSearch({ open, onClose }) {
+  const { blog } = useSiteContent()
   const navigate = useNavigate()
   const reduce = useReducedMotion()
   const inputRef = useRef(null)
@@ -51,8 +57,8 @@ export function CommandSearch({ open, onClose }) {
       to: '/staffing-solutions',
       icon: Briefcase,
     }))
-    return [...BASE_ITEMS, ...industryItems, ...staffingItems]
-  }, [])
+    return [...BASE_ITEMS.filter((i) => blog.enabled || i.to !== '/blogs'), ...industryItems, ...staffingItems]
+  }, [blog.enabled])
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -138,7 +144,7 @@ export function CommandSearch({ open, onClose }) {
                 onKeyDown={onKeyDown}
                 placeholder="Search services, industries, staffing models, pages…"
                 aria-label="Search website"
-                className="w-full bg-transparent text-[15.5px] text-ink placeholder:text-steel/70 focus:outline-none"
+                className="w-full bg-transparent text-[15.5px] text-ink placeholder:text-steel focus:outline-none"
               />
               <button
                 type="button"
@@ -178,10 +184,10 @@ export function CommandSearch({ open, onClose }) {
                             <Icon className="h-4 w-4" />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[14.5px] font-bold">{item.label}</span>
+                            <span className="block truncate text-[15px] font-bold">{item.label}</span>
                             <span className="block truncate text-xs text-steel">{item.desc}</span>
                           </span>
-                          <span className="hidden shrink-0 rounded-[3px] border border-rule bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-steel sm:inline">
+                          <span className="hidden shrink-0 rounded-[3px] border border-rule bg-white px-2 py-0.5 text-[12px] font-bold uppercase tracking-wider text-steel sm:inline">
                             {item.group}
                           </span>
                           <ArrowRight className={`h-4 w-4 shrink-0 ${active ? 'text-amber' : 'text-rule'}`} />
@@ -193,7 +199,7 @@ export function CommandSearch({ open, onClose }) {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-rule bg-slate-bg px-4 py-2 text-[11.5px] font-medium text-steel">
+            <div className="flex items-center justify-between border-t border-rule bg-slate-bg px-4 py-2 text-[13px] font-medium text-steel">
               <span>Use ↑ ↓ arrows and Enter to jump</span>
               <span>Esc to close</span>
             </div>

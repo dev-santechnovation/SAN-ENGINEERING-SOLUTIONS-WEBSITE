@@ -4,7 +4,7 @@
     text: 'Product engineering, technical staffing and certified training for the companies that build vehicles, aircraft and heavy machinery.',
     cta: 'Discuss a project',
     secondary: { label: 'See our services', to: '#services' },
-    image: { src: 'hero-drawing-to-machine.webp', alt: 'A CNC machining centre, shown as a blue line drawing on the left and as the real machine on the right' },
+    image: { src: 'office-coimbatore-hall.webp', alt: 'Workstations at the SAN Coimbatore office' },
   },
   clients: {
     heading: 'Teams we work with',

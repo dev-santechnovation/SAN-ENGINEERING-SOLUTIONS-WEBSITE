@@ -19,9 +19,9 @@ export const defaultLeadership: Leadership = {
   title: 'Founder & CEO',
   photo: '/images/founder-ceo.webp',
   bio: [
-    'Senthilkumar V S is the founder and CEO of SAN Engineering Solutions, where he oversees business operations, technology and overall strategy. SAN is an integrated provider of engineering, technology, training and staffing solutions.',
-    'He holds a degree in mechanical engineering and has over 25 years of experience in top MNCs across engineering design and project management. He began as a senior engineer at Bharat Electronics Limited, then Twin City Fan Companies, advanced to Assistant Engineer and Lead Engineer roles at Automotive Robotics India and SIVA Wind Turbine India, and joined Onward Technologies as a Project Manager before launching SAN Engineering Solutions.',
-    'In 2017 he became Managing Director, leading the expansion into training, staffing and engineering solutions. He speaks at academic and commercial gatherings and coaches businesspeople and students on their careers.',
+    'Senthilkumar V S is the founder and CEO of SAN Engineering Solutions. He looks after business operations, technology and overall planning. SAN provides engineering, technology, training and staffing services.',
+    'He holds a degree in mechanical engineering and has over 25 years of experience across engineering design and project management. He started at Bharat Electronics Limited as an Engineer Trainee and then Contract Engineer (2002 to 2005), was a Senior Engineer at Twin City Fan Companies (2005 to 2007), Lead Engineer at SIVA Wind Turbine India (2008 to 2010), Assistant Manager at Automotive Robotics India (2010 to 2015) and Project Manager for Strategic Accounts at Onward Technologies (2015 to 2017).',
+    'He has led SAN Engineering Solutions since December 2017. He is also a Director of SAN Planners and Building Designs (since 2024) and SAN Technovation Pvt Ltd (since 2025). He speaks at college and business events and guides business people and students on their careers.',
   ].join('\n\n'),
 }
 
@@ -38,9 +38,10 @@ export const siteDefaults = {
   contact: defaultContact,
   testimonials: defaultTestimonials.map((t) => ({ quote: t.quote as string, by: t.by as string, visible: true })) as Testimonial[],
   leadership: defaultLeadership,
+  blog: { enabled: false },
 }
 
-let state = { testimonials: siteDefaults.testimonials, leadership: siteDefaults.leadership }
+let state = { testimonials: siteDefaults.testimonials, leadership: siteDefaults.leadership, blog: siteDefaults.blog }
 const listeners = new Set<() => void>()
 const subscribe = (l: () => void) => (listeners.add(l), () => void listeners.delete(l))
 
@@ -66,12 +67,13 @@ export async function loadSiteContent() {
   try {
     const res = await fetch('/api/content', { cache: 'no-cache' })
     if (!res.ok) return
-    const { content } = (await res.json()) as { content?: Partial<Record<'contact' | 'testimonials' | 'leadership', unknown>> }
+    const { content } = (await res.json()) as { content?: Partial<Record<'contact' | 'testimonials' | 'leadership' | 'blog', unknown>> }
     if (!content) return
     if (content.contact) applyContact(content.contact as ContactContent)
     state = {
       testimonials: Array.isArray(content.testimonials) ? (content.testimonials as Testimonial[]).filter((t) => t.visible) : state.testimonials,
       leadership: (content.leadership as Leadership) ?? state.leadership,
+      blog: (content.blog as { enabled: boolean }) ?? state.blog,
     }
     listeners.forEach((l) => l())
   } catch {

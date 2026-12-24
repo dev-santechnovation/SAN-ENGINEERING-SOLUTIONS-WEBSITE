@@ -3,11 +3,12 @@ import { adminLimiter } from '../middleware/rateLimiters.ts'
 import { requireAdmin } from '../middleware/requireAdmin.ts'
 import { requireDb } from '../middleware/requireDb.ts'
 import { validate } from '../middleware/validate.ts'
-import { loginBody, openingBody, openingPatch, submissionPatch, replyBody, passwordBody } from '../validators/admin.validators.ts'
+import { loginBody, openingBody, openingPatch, submissionPatch, replyBody, passwordBody, postBody, postPatch, postOrder } from '../validators/admin.validators.ts'
 import * as auth from '../controllers/admin/auth.controller.ts'
 import * as overview from '../controllers/admin/overview.controller.ts'
 import * as submissions from '../controllers/admin/submissions.controller.ts'
 import * as openings from '../controllers/admin/openings.controller.ts'
+import * as posts from '../controllers/admin/posts.controller.ts'
 import * as content from '../controllers/admin/content.controller.ts'
 
 export const adminRouter = Router()
@@ -38,6 +39,12 @@ adminRouter.get('/openings', openings.list)
 adminRouter.post('/openings', validate(openingBody), openings.create)
 adminRouter.put('/openings/:id', validate(openingPatch), openings.update)
 adminRouter.delete('/openings/:id', openings.remove)
+
+adminRouter.get('/posts', posts.list)
+adminRouter.post('/posts', validate(postBody), posts.create)
+adminRouter.put('/posts/:id', validate(postPatch), posts.update)
+adminRouter.delete('/posts/:id', posts.remove)
+adminRouter.put('/posts-order', validate(postOrder), posts.reorder)
 
 adminRouter.get('/content', content.getAll)
 adminRouter.put('/content/:key', content.put)

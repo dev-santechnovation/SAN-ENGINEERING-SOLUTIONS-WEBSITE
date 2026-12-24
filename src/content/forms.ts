@@ -39,16 +39,16 @@ export const careersPage = {
   title: 'Work on machines that matter',
   breadcrumb: 'Careers',
   text: 'We place and employ engineers across automotive, aerospace, embedded, heavy engineering, manufacturing and IT.',
-  image: { src: 'careers-team.webp', alt: 'Engineers holding a team meeting around a conference table' },
+  image: { src: 'office-coimbatore-hall.webp', alt: 'Workstations at the SAN Coimbatore office' },
   openingsHeading: 'Current openings',
-  empty: 'No specific openings are listed right now, but we hire year-round across all 8 engineering domains. Submit your resume below and our recruitment team will contact you as soon as a role fits.',
+  empty: 'No openings are listed now, but we hire all year in all 8 engineering areas. Send your resume below and our hiring team will contact you when a role fits.',
   formHeading: 'Send your resume',
   success: 'Resume received. We will contact you when a role fits.',
 }
 
 export const clientHiring = {
   heading: 'Tell us who you need to hire',
-  text: 'Share the roles, headcount and location. A recruitment lead from SAN replies by email, usually within one working day.',
+  text: 'Tell us the roles, number of people and location. Our hiring lead replies by email, usually within one working day.',
   success: 'Hiring request received. Our recruitment team will contact you shortly.',
 }
 

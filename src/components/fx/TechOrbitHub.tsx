@@ -39,7 +39,7 @@ export function TechOrbitHub() {
         {/* Center hub medallion */}
         <div className="relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full bg-gradient-to-br from-navy to-blue p-4 text-center text-white shadow-[0_0_55px_rgba(0,122,195,0.45)] ring-4 ring-white">
           <ActiveIcon className="h-7 w-7 text-sky-200" />
-          <span className="mt-1.5 text-[11px] font-bold uppercase leading-tight tracking-wider">
+          <span className="mt-1.5 text-[13px] font-bold uppercase leading-tight tracking-wider">
             Technologies We Support
           </span>
         </div>
@@ -67,7 +67,7 @@ export function TechOrbitHub() {
               }`}
             >
               <Icon className="h-6 w-6 shrink-0" style={{ color: on ? '#fff' : d.color }} />
-              <span className="mt-1 text-[10px] font-bold leading-tight">{d.name.split(' ')[0]}</span>
+              <span className="mt-1 text-[12px] font-bold leading-tight">{d.name.split(' ')[0]}</span>
             </button>
           )
         })}

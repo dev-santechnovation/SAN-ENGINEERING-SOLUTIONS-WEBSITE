@@ -6,9 +6,9 @@ import { MotionList, MotionItem } from '../components/ui/MotionList'
 
 const QUICK_LINKS = [
   { num: '01', title: 'Engineering Services', desc: 'CAD, CAE, product development & data conversion', to: '/engineering-services' },
-  { num: '02', title: 'Workforce Solutions', desc: 'Permanent, contract, C2H, ODC & RPO hiring', to: '/staffing-solutions' },
+  { num: '02', title: 'Workforce Solutions', desc: 'Permanent, contract, C2H & RPO hiring', to: '/staffing-solutions' },
   { num: '03', title: 'Training & Development', desc: 'Industry-ready CAD, VLSI & embedded tracks', to: '/training-services' },
-  { num: '04', title: 'All 13 Industries', desc: 'Automotive, aerospace, heavy machinery & IT', to: '/industries' },
+  { num: '04', title: 'All Industries', desc: 'Automotive, aerospace, heavy machinery & IT', to: '/industries' },
 ] as const
 
 function GearIcon({ size = 120, teeth = 10, className = '' }: { size?: number; teeth?: number; className?: string }) {
@@ -48,7 +48,7 @@ export default function NotFound() {
 
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.14em] text-cyan">
+            <p className="inline-flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.14em] text-cyan">
               <span aria-hidden="true" className="h-[2px] w-7 bg-amber" />
               Error 404
             </p>
@@ -56,7 +56,7 @@ export default function NotFound() {
               Looks like this part is <span className="border-b-4 border-amber pb-0.5">missing.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/82">
-              Let&apos;s get you back on the right path. The page may have moved or the URL could be mistyped.
+              The page may have moved, or the address may be typed wrongly.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Button to="/" variant="amber">Return to Homepage</Button>
@@ -82,7 +82,7 @@ export default function NotFound() {
               <MotionItem key={item.to}>
                 <Link
                   to={item.to}
-                  className="group card-lift flex h-full flex-col rounded-[6px] border border-rule border-t-4 border-t-navy bg-white p-6 hover:border-t-blue"
+                  className="group card-lift flex h-full flex-col rounded-[6px] border border-rule border-t-navy bg-white p-6"
                 >
                   <span className="font-mono text-xs font-bold text-blue">{item.num}</span>
                   <h2 className="mt-2 !text-lg font-bold text-ink group-hover:text-blue">{item.title}</h2>

@@ -8,7 +8,6 @@ import { CTABand } from '../components/ui/CTABand'
 import { primaryCta } from '../content/site'
 import { Button, TextLink } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
-import { BeforeAfterSlider } from '../components/fx/BeforeAfterSlider'
 
 const OFFERINGS = [
   { title: 'Castings and Forgings', desc: 'Draft angles, fillets, core design, and machining allowances for cast/forged components.' },
@@ -53,11 +52,10 @@ export default function DesignSupport() {
       <PageHero
         variant="wire" accent="#00d4ff"
         crumb="Design &amp; Support"
-        trail={{ label: 'Services', to: '/engineering-services' }}
         eyebrow="Engineering Services"
         title={<>Design &amp; Support</>}
-        text={<>SAN Engineering Solutions has engineers providing dedicated engineering design and checking support for prestigious clients across automotive, aerospace, heavy machinery, and industrial sectors.</>}
-        image="about-turbine-review.webp"
+        text={<>SAN Engineering Solutions has engineers giving design and checking support to leading clients in automotive, aerospace, heavy machinery and industry.</>}
+        image="office-coimbatore-hall.webp"
       >
         <Button variant="primary" to="/contact-us?type=engineering">Request design support</Button>
         <Button to="/data-conversion" variant="glass">Data Conversion</Button>
@@ -66,9 +64,9 @@ export default function DesignSupport() {
       <section className="draft-grid border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="01 / Design Disciplines"
+            eyebrow="Design Disciplines"
             title="Nine core mechanical &amp; electrical disciplines"
-            text="Production-ready component design, harness routing, hydraulic layouts, and tooling engineered for manufacturability."
+            text="Part design, wire routing, hydraulic layouts and tools designed to be easy to make."
           />
           <MotionList className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {OFFERINGS.map((o, i) => (
@@ -84,9 +82,9 @@ export default function DesignSupport() {
 
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col items-center gap-4">
             <SectionHeading
-              eyebrow="02 / Validation &amp; QA"
+              eyebrow="Validation &amp; QA"
               title="Design and independent checking"
             />
             <div className="inline-flex rounded-[8px] border border-rule bg-white p-1 text-sm font-semibold">
@@ -147,18 +145,11 @@ export default function DesignSupport() {
       <section className="draft-grid border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="03 / CAD Showcase"
-            title="Blueprint to finished structural assembly"
+            eyebrow="CAD Showcase"
+            title="Finished structural assembly"
           />
           <RevealBlock className="mt-8 overflow-hidden rounded-[6px] border border-rule bg-white shadow-[0_18px_40px_-28px_rgba(20,99,243,0.3)] p-2.5 shadow-[0_20px_50px_-34px_rgba(11,29,50,0.3)]">
-            <BeforeAfterSlider
-              src="/images/engineering-excavator.webp"
-              beforeSrc="/images/engineering-excavator-wireframe.webp"
-              alt="Hydraulic excavator arm transitioning from CAD blueprint to finished machine"
-              leftLabel="3D Model & Drafting"
-              rightLabel="Verified Production Arm"
-              className="!rounded-[8px]"
-            />
+            <img src="/images/engineering-excavator.webp" alt="Construction machinery graphic" loading="lazy" className="aspect-video w-full object-cover rounded-[8px]" />
           </RevealBlock>
           <p className="mt-8"><TextLink to="/data-conversion">Continue to Data Conversion</TextLink></p>
         </div>
@@ -167,7 +158,7 @@ export default function DesignSupport() {
       <CTABand
         eyebrow="Design Support"
         title="Need design or checking engineers?"
-        text="Add dedicated mechanical, electrical, or independent GD&T checking capacity to your program."
+        text="Add mechanical, electrical or GD&T checking engineers to your project."
         primaryLabel="Discuss a project"
         primaryTo={primaryCta.to}
         secondaryLabel="Data Conversion"

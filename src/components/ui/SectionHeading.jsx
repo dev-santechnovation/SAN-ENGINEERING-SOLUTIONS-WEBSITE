@@ -11,13 +11,12 @@ import { SplitReveal } from '../../motion/components/SplitReveal'
  *   className?: string,
  * }} props
  */
-export function SectionHeading({ eyebrow = '', title, text = null, align = 'left', dark = false, className = '' }) {
+export function SectionHeading({ eyebrow = '', title, text = null, align = 'center', dark = false, className = '' }) {
   const center = align === 'center'
   return (
     <div className={`${center ? 'mx-auto text-center' : ''} max-w-3xl ${dark ? 'on-navy' : ''} ${className}`}>
       {eyebrow && (
         <p className={`mono-label flex items-center gap-3 ${center ? 'justify-center' : ''} ${dark ? 'text-cyan' : 'text-blue'}`}>
-          <span aria-hidden="true" className={`h-px w-10 ${dark ? 'bg-cyan' : 'bg-blue'}`} />
           {eyebrow}
         </p>
       )}

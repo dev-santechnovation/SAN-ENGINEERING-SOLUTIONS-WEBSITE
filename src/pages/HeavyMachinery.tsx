@@ -8,7 +8,6 @@ import { primaryCta } from '../content/site'
 import { Button, TextLink } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
 import { AssemblyScene3D } from '../components/three/AssemblyScene3D'
-import { BeforeAfterSlider } from '../components/fx/BeforeAfterSlider'
 
 const PRODUCT_GROUPS = [
   { title: 'Mining', img: 'industry-mining-and-construction.webp', desc: 'Excavators, haul trucks, drilling rigs, booms, buckets, chassis frames, and telematics.' },
@@ -35,21 +34,20 @@ export default function HeavyMachinery() {
       <PageHero
         variant="curtain"
         crumb="Heavy Machinery"
-        trail={{ label: 'Industries', to: '/industries' }}
         eyebrow="Heavy Machinery Engineering"
         title={<>Heavy Machinery Engineering</>}
-        text={<>SAN Engineering Solutions offers a complete range of engineering solutions to the heavy machinery industry — combining advanced design tools with rich domain expertise for customers across the globe.</>}
+        text={<>SAN Engineering Solutions offers full engineering services to heavy machinery makers around the world, with modern design tools and deep industry knowledge.</>}
         image="industry-mining-and-construction.webp"
         videoSrc="/videos/san-heavy-energy.mp4"
       >
         <Button variant="primary" to="/contact-us?type=engineering">Discuss a program</Button>
-        <Button to="/industries" variant="glass">All 13 industries</Button>
+        <Button to="/industries" variant="glass">All industries</Button>
       </PageHero>
 
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="01 / Product Groups"
+            eyebrow="Product Groups"
             title="Mining, construction, and heavy equipment"
           />
           <MotionList className="mt-10 grid gap-8 md:grid-cols-3">
@@ -72,7 +70,7 @@ export default function HeavyMachinery() {
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="02 / Engineering Scope"
+            eyebrow="Engineering Scope"
             title="Services for heavy machinery customers"
           />
           <MotionList as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -89,18 +87,11 @@ export default function HeavyMachinery() {
       <section className="draft-grid border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="03 / Blueprint-to-Production"
-            title="Hydraulic boom blueprint to production steel"
+            eyebrow="Production"
+            title="Hydraulic boom in production steel"
           />
           <RevealBlock className="mt-8 overflow-hidden rounded-[6px] border border-rule bg-white shadow-[0_18px_40px_-28px_rgba(20,99,243,0.3)] p-2.5 shadow-[0_20px_50px_-34px_rgba(11,29,50,0.3)]">
-            <BeforeAfterSlider
-              src="/images/engineering-excavator.webp"
-              beforeSrc="/images/engineering-excavator-wireframe.webp"
-              alt="Hydraulic excavator arm blueprint to production comparison"
-              leftLabel="Subsystem Blueprint"
-              rightLabel="Production Boom"
-              className="!rounded-[8px]"
-            />
+            <img src="/images/engineering-excavator.webp" alt="Construction machinery graphic" loading="lazy" className="aspect-video w-full object-cover rounded-[8px]" />
           </RevealBlock>
         </div>
       </section>
@@ -108,8 +99,8 @@ export default function HeavyMachinery() {
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
           <RevealBlock direction="left" className="lg:col-span-5">
-            <SectionHeading
-              eyebrow="04 / Interactive Machinery Model"
+            <SectionHeading align="left"
+              eyebrow="Interactive Machinery Model"
               title="Inspect drivetrain subsystems"
               text="Orbit 360°, scrub the explode control, and switch between solid and wireframe modes inside the interactive CAD viewport."
             />
@@ -124,10 +115,10 @@ export default function HeavyMachinery() {
       <CTABand
         eyebrow="Heavy Machinery"
         title="Start a heavy machinery project"
-        text="From hydraulic booms and chassis weldments to legacy conversion and FEA validation."
+        text="From hydraulic arms and welded frames to old file conversion and strength checks."
         primaryLabel="Discuss a project"
         primaryTo={primaryCta.to}
-        secondaryLabel="All 13 industries"
+        secondaryLabel="All industries"
         secondaryTo="/industries"
       />
     </>

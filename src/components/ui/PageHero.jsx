@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { useGsap } from '../../motion/useGsap'
 import { useMotionProfile } from '../../motion/MotionProvider'
 import { SplitReveal } from '../../motion/components/SplitReveal'
@@ -15,7 +14,6 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 /**
  * @param {{
  *   crumb?: string,
- *   trail?: { label: string, to: string } | null,
  *   eyebrow?: string,
  *   index?: string,
  *   title: import('react').ReactNode,
@@ -31,7 +29,7 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
  *   accent?: string,
  * }} props
  */
-export function PageHero({ crumb = '', trail = null, eyebrow = '', index = '', title, text = null, image = '', videoSrc = '', alt = '', children = null, aside = null, tall = false, position = 'center', variant = 'curtain', accent = '#ff961b' }) {
+export function PageHero({ crumb = '', eyebrow = '', index = '', title, text = null, image = '', videoSrc = '', alt = '', children = null, aside = null, tall = false, position = 'center', variant = 'curtain', accent = '#ff961b' }) {
   const root = useRef(null)
   const { profile } = useMotionProfile()
   const playVideo = videoSrc && profile === 'full'
@@ -40,10 +38,8 @@ export function PageHero({ crumb = '', trail = null, eyebrow = '', index = '', t
     if (reduced || !root.current) return
     const q = (s) => gsap.utils.toArray(`[data-p="${s}"]`, root.current)
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-    tl.from(q('media'), { clipPath: variant === 'wire' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', duration: 1.1, ease: 'expo.inOut' }, 0)
-      .from(q('img'), { scale: 1.3, duration: 1.6 }, 0)
-      .from(q('crumb'), { opacity: 0, y: 12, duration: 0.6 }, 0.3)
-      .from(q('label'), { opacity: 0, x: -18, duration: 0.7 }, 0.4)
+    // the picture itself is left alone: hiding it again after first paint made it flicker
+    tl.from(q('label'), { opacity: 0, x: -18, duration: 0.7 }, 0.4)
       .from(q('text'), { opacity: 0, y: 22, duration: 0.8 }, 0.75)
       .from(q('actions'), { opacity: 0, y: 22, duration: 0.8 }, 0.9)
       .from(q('aside'), { opacity: 0, y: 40, duration: 1 }, 0.6)
@@ -73,17 +69,9 @@ export function PageHero({ crumb = '', trail = null, eyebrow = '', index = '', t
 
       <div data-p="content" className={`wrap relative grid ${minH} items-center gap-10 pb-16 pt-36 ${aside ? 'lg:grid-cols-12' : ''}`}>
         <div className={`${aside ? 'lg:col-span-6' : variant === 'center' ? 'mx-auto max-w-4xl text-center' : 'max-w-3xl'}`}>
-          {crumb && (
-            <nav data-p="crumb" aria-label="Breadcrumb" className={`mono-label mb-5 flex flex-wrap items-center gap-2 text-[11px] text-white/70 ${variant === 'center' ? 'justify-center' : ''}`}>
-              <Link to="/" className="hover:text-white">Home</Link>
-              {trail && (<><span aria-hidden="true">/</span><Link to={trail.to} className="hover:text-white">{trail.label}</Link></>)}
-              <span aria-hidden="true">/</span>
-              <span style={{ color: accent }}>{crumb}</span>
-            </nav>
-          )}
-          {eyebrow && (
+          {eyebrow && eyebrow.toLowerCase() !== crumb.toLowerCase() && (
             <p data-p="label" className={`mono-label mb-5 flex items-center gap-3 text-cyan ${variant === 'center' ? 'justify-center' : ''}`}>
-              <span aria-hidden="true" className="h-px w-10 bg-cyan" />{index ? `${index} — ` : ''}{eyebrow}
+{eyebrow}
             </p>
           )}
           <SplitReveal as="h1" when="load" delay={0.4} className="page-title !text-white">{title}</SplitReveal>

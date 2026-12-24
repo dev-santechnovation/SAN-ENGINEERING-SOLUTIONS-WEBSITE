@@ -26,8 +26,25 @@ export const replyBody = z.object({ subject: str(150).min(1, 'Add a subject'), b
 
 export const passwordBody = z.object({ current: z.string().min(1).max(200), next: z.string().min(8, 'The new password needs at least 8 characters').max(200) })
 
+export const postBody = z.object({
+  title: str(160).min(1, 'Add a title'),
+  slug: str(80).optional(),
+  excerpt: str(300).optional(),
+  body: str(40000).optional(),
+  cover: z.union([z.literal(''), str(300).regex(/^(\/|https:\/\/)/, 'Cover must be an uploaded picture')]).optional(),
+  category: str(40).optional(),
+  author: str(80).optional(),
+  status: z.enum(['draft', 'published']).optional(),
+  featured: z.boolean().optional(),
+  showOnHome: z.boolean().optional(),
+})
+export const postPatch = postBody.partial()
+export const postOrder = z.object({ ids: z.array(z.string().max(40)).max(500) })
+
 // Editable site content: one schema per key, so only known, well-formed content can be stored.
 export const contentSchemas = {
+  // Off until switched on in /admin: the Blogs menu, pages and Home section only exist while this is true
+  blog: z.object({ enabled: z.boolean() }),
   contact: z.object({
     email: z.string().trim().email().max(120),
     phones: z.array(str(30).min(3)).max(6),

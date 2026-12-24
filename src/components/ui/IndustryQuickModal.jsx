@@ -75,7 +75,7 @@ export function IndustryQuickModal({ industry, onClose }) {
                 <X className="h-5 w-5" />
               </button>
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-cyan">
+                <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-cyan">
                   Sector Quick View
                 </p>
                 <h2 id="ind-modal-title" className="mt-1 !text-2xl font-extrabold !text-white sm:!text-3xl">
@@ -88,23 +88,23 @@ export function IndustryQuickModal({ industry, onClose }) {
               <p className="text-[15.5px] leading-relaxed text-steel">{industry.summary}</p>
 
               <div className="mt-5 rounded-[6px] border border-rule bg-slate-bg p-4">
-                <p className="text-[11.5px] font-bold uppercase tracking-wider text-blue">
+                <p className="text-[13px] font-bold uppercase tracking-wider text-blue">
                   Core Engineering Capabilities
                 </p>
-                <p className="mt-1.5 text-[14.5px] font-semibold text-ink">
+                <p className="mt-1.5 text-[15px] font-semibold text-ink">
                   {industry.capabilities}
                 </p>
               </div>
 
               <div className="mt-5">
-                <p className="text-[11.5px] font-bold uppercase tracking-wider text-steel">
+                <p className="text-[13px] font-bold uppercase tracking-wider text-steel">
                   Specialized Skill Sets &amp; Hiring Scope
                 </p>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                   {industry.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="flex items-center gap-2 rounded-[4px] border border-rule bg-white px-3 py-2 text-[13.5px] font-medium text-ink"
+                      className="flex items-center gap-2 rounded-[4px] border border-rule bg-white px-3 py-2 text-[15px] font-medium text-ink"
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-blue" />
                       <span>{skill}</span>
@@ -117,7 +117,7 @@ export function IndustryQuickModal({ industry, onClose }) {
                 <Link
                   to={industry.slug === 'heavy-engineering' ? '/heavy-machinery' : `/industries#${industry.slug}`}
                   onClick={onClose}
-                  className="btn inline-flex min-h-[46px] items-center gap-2 rounded-[5px] bg-blue px-5 text-[14.5px] font-bold text-white transition hover:bg-navy"
+                  className="btn inline-flex min-h-[46px] items-center gap-2 rounded-[5px] bg-blue px-5 text-[15px] font-bold text-white transition hover:bg-navy"
                 >
                   Open Full Section
                   <ArrowRight className="h-4 w-4" />
@@ -125,7 +125,7 @@ export function IndustryQuickModal({ industry, onClose }) {
                 <Link
                   to="/contact-us?type=engineering"
                   onClick={onClose}
-                  className="btn inline-flex min-h-[46px] items-center rounded-[5px] border border-navy/30 px-5 text-[14.5px] font-bold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
+                  className="btn inline-flex min-h-[46px] items-center rounded-[5px] border border-navy/30 px-5 text-[15px] font-bold text-navy transition hover:border-navy hover:bg-navy hover:text-white"
                 >
                   Request a Quote
                 </Link>

@@ -77,13 +77,13 @@ export function JobDetailModal({ opening, onClose }) {
                     {opening.client ? (
                       <ClientLogo name={opening.client} variant="badge" />
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-blue px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+                      <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-blue px-2.5 py-0.5 text-[13px] font-bold uppercase tracking-wider text-white">
                         <Building2 className="h-3 w-3" />
                         SAN Engineering Solutions
                       </span>
                     )}
                     {opening.employmentType && (
-                      <span className="rounded-[4px] border border-white/25 px-2.5 py-0.5 text-[11px] font-semibold text-white/90">
+                      <span className="rounded-[4px] border border-white/25 px-2.5 py-0.5 text-[13px] font-semibold text-white/90">
                         {opening.employmentType}
                       </span>
                     )}
@@ -91,7 +91,7 @@ export function JobDetailModal({ opening, onClose }) {
                   <h2 id="job-modal-title" className="mt-3 !text-2xl font-extrabold !text-white sm:!text-[28px]">
                     {opening.title}
                   </h2>
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[13.5px] text-white/80">
+                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-white/80">
                     {opening.field && (
                       <span className="inline-flex items-center gap-1.5">
                         <Briefcase className="h-4 w-4 text-cyan" />
@@ -128,7 +128,7 @@ export function JobDetailModal({ opening, onClose }) {
                 <button
                   type="button"
                   onClick={() => setTab('details')}
-                  className={`rounded-[5px] px-4 py-2 text-[13.5px] font-bold transition ${
+                  className={`rounded-[5px] px-4 py-2 text-[15px] font-bold transition ${
                     tab === 'details' ? 'bg-white text-navy' : 'bg-white/10 text-white hover:bg-white/20'
                   }`}
                 >
@@ -137,7 +137,7 @@ export function JobDetailModal({ opening, onClose }) {
                 <button
                   type="button"
                   onClick={() => setTab('apply')}
-                  className={`rounded-[5px] px-4 py-2 text-[13.5px] font-bold transition ${
+                  className={`rounded-[5px] px-4 py-2 text-[15px] font-bold transition ${
                     tab === 'apply' ? 'bg-amber text-white' : 'bg-white/10 text-white hover:bg-white/20'
                   }`}
                 >
@@ -159,7 +159,7 @@ export function JobDetailModal({ opening, onClose }) {
                     className="space-y-6"
                   >
                     {(opening.openings || opening.deadline) && (
-                      <div className="flex flex-wrap gap-4 rounded-[6px] border border-rule bg-slate-bg px-4 py-3 text-[13.5px] font-medium text-ink">
+                      <div className="flex flex-wrap gap-4 rounded-[6px] border border-rule bg-slate-bg px-4 py-3 text-[15px] font-medium text-ink">
                         {opening.openings && (
                           <span className="inline-flex items-center gap-1.5">
                             <Users className="h-4 w-4 text-blue" />
@@ -192,7 +192,7 @@ export function JobDetailModal({ opening, onClose }) {
                     {!!opening.requirements?.length && (
                       <div>
                         <h3 className="text-base font-bold text-ink">Requirements</h3>
-                        <ul className="mt-2.5 space-y-2 text-[14.5px] text-steel">
+                        <ul className="mt-2.5 space-y-2 text-[15px] text-steel">
                           {opening.requirements.map((req) => (
                             <li key={req} className="flex items-start gap-2.5">
                               <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-blue" />
@@ -210,7 +210,7 @@ export function JobDetailModal({ opening, onClose }) {
                           {opening.skills.map((skill) => (
                             <span
                               key={skill}
-                              className="rounded-[4px] border border-rule bg-slate-bg px-3 py-1.5 text-[12.5px] font-semibold text-navy"
+                              className="rounded-[4px] border border-rule bg-slate-bg px-3 py-1.5 text-[14px] font-semibold text-navy"
                             >
                               {skill}
                             </span>
@@ -221,7 +221,7 @@ export function JobDetailModal({ opening, onClose }) {
 
                     <div className="flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5">
                       <p className="text-xs text-steel">
-                        Review takes place directly through our recruitment team.
+                        Our hiring team checks every application.
                       </p>
                       <button
                         type="button"
@@ -241,7 +241,7 @@ export function JobDetailModal({ opening, onClose }) {
                     exit={reduce ? undefined : { opacity: 0, y: -4 }}
                     transition={{ duration: 0.18 }}
                   >
-                    <p className="mb-5 rounded-[5px] border-l-4 border-blue bg-slate-bg px-4 py-3 text-sm text-steel">
+                    <p className="mb-5 rounded-[5px] bg-slate-bg px-4 py-3 text-sm text-steel">
                       Applying for:{' '}
                       <strong className="text-ink">
                         {opening.title}

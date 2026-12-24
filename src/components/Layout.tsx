@@ -5,6 +5,7 @@ import { Header } from './Header'
 import { Footer } from './Footer'
 import { ScrollProgress } from './motion'
 import { SiteBackdrop } from './ui/SiteBackdrop'
+import { CursorFx } from './ui/CursorFx'
 import { scrollToTarget } from '../motion/MotionProvider'
 import { ScrollTrigger } from '../motion/gsap'
 
@@ -43,6 +44,7 @@ export function Layout() {
   return (
     <>
       <SiteBackdrop />
+      <CursorFx />
       <ScrollProgress />
       <a
         href="#main"

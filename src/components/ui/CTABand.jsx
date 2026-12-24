@@ -19,7 +19,7 @@ export function CTABand({
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber via-amber/40 to-transparent" />
       <div className="wrap relative grid items-end gap-10 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          {eyebrow && <p className="mono-label flex items-center gap-3 text-cyan"><span aria-hidden="true" className="h-px w-10 bg-cyan" />{eyebrow}</p>}
+          {eyebrow && <p className="mono-label flex items-center gap-3 text-cyan">{eyebrow}</p>}
           <SplitReveal as="h2" className="display-md mt-5 max-w-[22ch] !text-[clamp(2rem,4.4vw,4.2rem)] !text-white">{title}</SplitReveal>
           {text && <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-white/78">{text}</p>}
         </div>

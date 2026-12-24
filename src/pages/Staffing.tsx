@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { PageHero } from '../components/ui/PageHero'
 import { StaffingCompare } from '../components/v2/Compare'
-import { WorkforceStory } from '../components/v2/WorkforceStory'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
@@ -13,7 +12,6 @@ import {
   slaAndTerms,
   deliveryCapabilities,
   deliveryNote,
-  itSkills,
 } from '../content/sanData'
 import { Button } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
@@ -30,9 +28,9 @@ export default function Staffing() {
       <PageHero
         crumb="Workforce Solutions"
         eyebrow="Workforce Solutions"
-        title={<>Workforce Solutions Aligned With Your Requirements</>}
-        text={<>Permanent, contract, contract-to-hire, offshore development teams, and RPO — supported by 150+ recruiters across India and a 3.2 lakh+ candidate database.</>}
-        image="staffing-shop-floor.webp"
+        title={<>Workforce Solutions That Match Your Needs</>}
+        text={<>Permanent, contract, contract-to-hire, and RPO — supported by 50+ recruiters across India and a 3.2 lakh+ candidate database.</>}
+        image="office-coimbatore-hall.webp"
       >
         <Button variant="primary" to="/contact-us?type=staffing">Request talent</Button>
         <Button to="/careers" variant="glass">For job seekers</Button>
@@ -41,9 +39,9 @@ export default function Staffing() {
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="01 / Engagement Models"
-            title="Six structured engagement models"
-            text="Flexible workforce structures built for long-term hiring, peak engineering demand, offshore centres, and high-volume RPO."
+            eyebrow="Engagement Models"
+            title="Five structured engagement models"
+            text="Flexible staffing for long-term hiring, busy engineering periods and large-volume hiring."
           />
           <div className="mt-10"><StaffingCompare /></div>
         </div>
@@ -52,7 +50,7 @@ export default function Staffing() {
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="02 / Technical Recruitment"
+            eyebrow="Technical Recruitment"
             title="Specialized hiring across five core domains"
           />
 
@@ -116,13 +114,27 @@ export default function Staffing() {
         </div>
       </section>
 
+      <section className="border-b border-rule bg-white/68 py-10">
+        <div className="wrap">
+          <SectionHeading eyebrow="Delivery capabilities" title="Built to fill jobs fast" text={deliveryNote} />
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {deliveryCapabilities.map((d) => (
+              <div key={d.label} className="rounded-[6px] border border-rule bg-white p-6 text-center">
+                <p className="font-display text-3xl font-bold text-blue">{d.value}</p>
+                <p className="mt-1 text-sm text-steel">{d.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="on-navy relative isolate overflow-hidden bg-navy py-20 text-white lg:py-24">
         <div aria-hidden="true" className="blueprint-overlay absolute inset-0 -z-10 opacity-30" />
         <div className="wrap grid items-center gap-12 lg:grid-cols-12">
           <RevealBlock direction="left" className="lg:col-span-7">
-            <SectionHeading
+            <SectionHeading align="left"
               dark
-              eyebrow="03 / Talent Network &amp; India Presence"
+              eyebrow="Talent Network &amp; India Presence"
               title="Backed by people, process, and technology"
             />
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -145,32 +157,10 @@ export default function Staffing() {
         </div>
       </section>
 
-      <section className="border-b border-rule bg-white/68 py-10">
-        <div className="wrap">
-          <SectionHeading eyebrow="Delivery capabilities" title="Built to fill roles fast" text={deliveryNote} />
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {deliveryCapabilities.map((d) => (
-              <div key={d.label} className="rounded-[6px] border border-rule border-t-4 border-t-orange bg-white p-6 text-center">
-                <p className="font-display text-3xl font-bold text-blue">{d.value}</p>
-                <p className="mt-1 text-sm text-steel">{d.label}</p>
-              </div>
-            ))}
-          </div>
-          <h3 className="mt-10 text-lg font-bold text-ink">Skills we hire for</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {itSkills.map((k) => (
-              <li key={k} className="rounded-full border border-rule bg-white px-3 py-1 text-sm text-steel">{k}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <WorkforceStory number="04" />
-
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="05 / Commercial Terms"
+            eyebrow="Commercial Terms"
             title="Turnaround time, replacement, and terms"
           />
 
@@ -196,7 +186,7 @@ export default function Staffing() {
           </RevealBlock>
 
           <MotionList className="mt-8 grid gap-6 md:grid-cols-2">
-            <MotionItem className="rounded-[6px] border border-rule border-t-4 border-t-teal bg-white p-7">
+            <MotionItem className="rounded-[6px] border border-rule bg-white p-7">
               <h3 className="text-lg font-bold text-ink">90-Day Replacement Guarantee</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-steel">
                 {slaAndTerms.replacement.map((line) => (
@@ -207,7 +197,7 @@ export default function Staffing() {
                 ))}
               </ul>
             </MotionItem>
-            <MotionItem className="rounded-[6px] border border-rule border-t-4 border-t-blue bg-white p-7">
+            <MotionItem className="rounded-[6px] border border-rule bg-white p-7">
               <h3 className="text-lg font-bold text-ink">Commercial &amp; Payment Terms</h3>
               <ul className="mt-4 space-y-2.5 text-sm text-steel">
                 {slaAndTerms.payment.map((line) => (
@@ -225,7 +215,7 @@ export default function Staffing() {
       <CTABand
         eyebrow="Hiring Requirement"
         title="Share your hiring requirement"
-        text="Permanent, contract, C2H, ODC, or RPO — we respond promptly with vetted profiles."
+        text="Permanent, contract, C2H or RPO: we reply quickly with checked profiles."
         primaryLabel="Submit requirement"
         primaryTo="/contact-us?type=staffing"
         secondaryLabel="For job seekers"

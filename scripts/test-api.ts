@@ -72,6 +72,31 @@ try {
   await fetch(`${base}/api/admin/openings/${a.opening._id}`, { method: 'DELETE', headers: auth })
   assert.equal((await fetch(`${base}/api/openings`).then(j)).openings.length, 0)
 
+  // blogs: admin only to write, drafts hidden, order and featured respected
+  const send = (method: string, path: string, body: object, headers: Record<string, string> = auth) =>
+    fetch(`${base}/api/admin${path}`, { method, headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  assert.equal((await send('POST', '/posts', { title: 'x' }, {})).status, 401)
+  assert.equal((await send('POST', '/posts', { title: '' })).status, 400)
+  assert.equal((await send('POST', '/posts', { title: 'x', cover: 'javascript:alert(1)' })).status, 400)
+  const one = await send('POST', '/posts', { title: 'First Post!', body: 'Hello', status: 'published', featured: true }).then(j)
+  const two = await send('POST', '/posts', { title: 'First Post!', featured: true }).then(j)
+  assert.deepEqual([one.post.slug, two.post.slug], ['first-post', 'first-post-2'])
+  assert.equal((await fetch(`${base}/api/posts`).then(j)).posts.length, 0, 'blog is off by default')
+  assert.equal((await fetch(`${base}/api/posts/first-post`)).status, 404)
+  assert.equal((await send('PUT', '/content/blog', { value: { enabled: true } })).status, 200)
+  let shown = await fetch(`${base}/api/posts`).then(j)
+  assert.deepEqual(shown.posts.map((x: any) => x.slug), ['first-post'], 'draft hidden')
+  assert.equal(shown.posts[0].body, undefined, 'list has no article text')
+  assert.equal((await fetch(`${base}/api/posts/first-post-2`)).status, 404)
+  assert.equal((await fetch(`${base}/api/posts/first-post`).then(j)).post.body, 'Hello')
+  await send('PUT', `/posts/${two.post._id}`, { status: 'published' })
+  await send('PUT', '/posts-order', { ids: [one.post._id, two.post._id] })
+  shown = await fetch(`${base}/api/posts`).then(j)
+  assert.deepEqual(shown.posts.map((x: any) => [x.slug, x.featured]), [['first-post', false], ['first-post-2', true]])
+  assert.equal(shown.posts[0].status, 'published')
+  await fetch(`${base}/api/admin/posts/${one.post._id}`, { method: 'DELETE', headers: auth })
+  assert.equal((await fetch(`${base}/api/posts`).then(j)).posts.length, 1)
+
   console.log('all API checks passed')
 } finally {
   server.close()

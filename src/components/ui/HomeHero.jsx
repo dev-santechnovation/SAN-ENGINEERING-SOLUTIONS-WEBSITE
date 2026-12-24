@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, Play } from 'lucide-react'
-import { BeforeAfterSlider } from '../fx/BeforeAfterSlider'
 import { AnimatedCounter } from './AnimatedCounter'
 import { MarqueeStrip } from './MarqueeStrip'
 import { ShowreelModal } from './ShowreelModal'
@@ -12,7 +11,7 @@ import { SHOWREEL_TRACKS } from '../../content/showreelTracks'
 
 const STATS = [
   { value: 2017, grouping: false, label: 'Established In' },
-  { value: 150, suffix: '+', label: 'Recruiters PAN India' },
+  { value: 50, suffix: '+', label: 'Recruiters PAN India' },
   { value: 3.2, decimals: 1, suffix: 'L+', label: 'Candidate Profiles' },
   { value: 257, label: 'Company Strength (2023*)' },
   { value: 2, suffix: ' hrs', label: 'Basic Skillset TAT' },
@@ -123,7 +122,7 @@ export function HomeHero() {
             </h1>
 
             <motion.p {...rise(0.28)} className="mt-5 max-w-xl text-[18px] leading-relaxed text-white/88">
-              Integrated CAD / CAM / CAE engineering, specialized technical workforce solutions, and certified industrial training across 13 major sectors.
+              Integrated CAD / CAM / CAE engineering, specialized technical workforce solutions, and certified industrial training across major industry sectors.
             </motion.p>
 
             <motion.div {...rise(0.36)} className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -156,7 +155,7 @@ export function HomeHero() {
 
             {/* Background video reel switcher */}
             <motion.div {...rise(0.42)} className="mt-7 flex flex-wrap items-center gap-2 border-t border-white/15 pt-4">
-              <span className="mr-1 font-mono text-[11px] font-bold uppercase tracking-wider text-cyan">
+              <span className="mr-1 font-mono text-[13px] font-bold uppercase tracking-wider text-cyan">
                 Reel:
               </span>
               {SHOWREEL_TRACKS.map((t) => (
@@ -164,10 +163,10 @@ export function HomeHero() {
                   key={t.id}
                   type="button"
                   onClick={() => setBgTrack(t.id)}
-                  className={`relative rounded-[4px] border px-2.5 py-1 text-[11.5px] font-bold transition ${
+                  className={`relative rounded-[4px] border px-2.5 py-1 text-[13px] font-bold transition ${
                     bgTrack === t.id
                       ? 'border-cyan text-white'
-                      : 'border-white/20 bg-white/5 text-white/70 hover:border-white/50 hover:text-white'
+                      : 'border-white/20 bg-white/5 text-white/80 hover:border-white/50 hover:text-white'
                   }`}
                 >
                   {bgTrack === t.id && (
@@ -182,7 +181,7 @@ export function HomeHero() {
               ))}
             </motion.div>
 
-            <motion.p {...rise(0.46)} className="mt-4 text-[13px] font-medium text-white/70">
+            <motion.p {...rise(0.46)} className="mt-4 text-[15px] font-medium text-white/80">
               SAN Group: SAN Engineering (2017) · SAN Technovation (2022) · SAN Planners (2024)
             </motion.p>
           </div>
@@ -196,18 +195,9 @@ export function HomeHero() {
           >
             <div className="relative overflow-hidden rounded-[6px] border border-white/25 bg-midnight/85 p-2 shadow-[0_28px_64px_-26px_rgba(0,0,0,0.75)] backdrop-blur-xs">
               <div aria-hidden="true" className="h-[3px] w-full bg-amber" />
-              <BeforeAfterSlider
-                src="/images/hero-drawing-to-machine.webp"
-                beforeSrc="/images/hero-drawing-to-machine-wireframe.webp"
-                alt="CAD engineering line drawing transforming into a finished industrial machine"
-                leftLabel="CAD Blueprint"
-                rightLabel="Production Machine"
-                aspect="16 / 10"
-                className="!rounded-[3px]"
-              />
-              <div className="flex items-center justify-between gap-2 px-2 pb-1 pt-2.5 text-[12.5px] font-medium text-white/75">
-                <span>Drag slider to compare CAD drawing vs finished assembly</span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-cyan">Interactive</span>
+              <img src="/images/office-coimbatore-hall.webp" alt="Workstations at the SAN Coimbatore office" loading="lazy" className="aspect-video w-full object-cover rounded-[3px]" />
+              <div className="flex items-center justify-between gap-2 px-2 pb-1 pt-2.5 text-[14px] font-medium text-white/75">
+                <span>Finished assembly on the shop floor</span>
               </div>
             </div>
           </motion.div>
@@ -228,7 +218,7 @@ export function HomeHero() {
                 <p className="font-display text-[30px] font-extrabold leading-none tracking-tight text-white sm:text-[36px]">
                   <AnimatedCounter value={s.value} suffix={s.suffix} decimals={s.decimals} grouping={s.grouping !== false} />
                 </p>
-                <p className="mt-1.5 text-[11.5px] font-bold uppercase tracking-[0.1em] text-cyan">
+                <p className="mt-1.5 text-[13px] font-bold uppercase tracking-[0.1em] text-cyan">
                   {s.label}
                 </p>
               </motion.div>

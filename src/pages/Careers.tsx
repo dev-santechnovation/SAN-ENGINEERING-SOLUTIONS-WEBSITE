@@ -7,8 +7,9 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { JobDetailModal } from '../components/ui/JobDetailModal'
 import { ClientLogo } from '../components/ui/ClientLogo'
 import { TiltCard } from '../components/ui/TiltCard'
+import { SkillOrbit } from '../components/ui/SkillOrbit'
 import { careersPage as c, clientHiring } from '../content/forms'
-import { technicalDomains, careerFaqs, staffingModels } from '../content/sanData'
+import { technicalDomains, careerFaqs } from '../content/sanData'
 import { ResumeForm, ClientHiringForm } from '../components/forms'
 import { TextLink } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
@@ -65,18 +66,18 @@ export default function Careers() {
         viewport={{ once: true, amount: 'some' }}
         transition={{ type: 'spring', stiffness: 250, damping: 23 }}
         onClick={() => setActiveOpening(o)}
-        className="group card-lift flex h-full cursor-pointer flex-col rounded-[6px] border border-rule border-t-4 border-t-navy bg-white p-5 transition-colors hover:border-t-blue"
+        className="group card-lift flex h-full cursor-pointer flex-col rounded-[6px] border border-rule border-t-navy bg-white p-5 transition-colors"
       >
       <div className="flex flex-wrap items-center justify-between gap-2">
         {o.client ? (
           <ClientLogo name={o.client} variant="badge" />
         ) : (
-          <span className="inline-flex items-center rounded-[4px] bg-pale px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-navy">
+          <span className="inline-flex items-center rounded-[4px] bg-pale px-2.5 py-1 text-[13px] font-bold uppercase tracking-wider text-navy">
             SAN Direct
           </span>
         )}
         {o.employmentType && (
-          <span className="rounded-[4px] border border-rule bg-slate-bg px-2.5 py-1 text-[11px] font-semibold text-steel">
+          <span className="rounded-[4px] border border-rule bg-slate-bg px-2.5 py-1 text-[13px] font-semibold text-steel">
             {o.employmentType}
           </span>
         )}
@@ -92,17 +93,17 @@ export default function Careers() {
         </button>
       </h3>
 
-      <dl className="mt-3.5 space-y-1.5 text-[13.5px] text-steel">
+      <dl className="mt-3.5 space-y-1.5 text-[15px] text-steel">
         {o.field && (
           <div className="flex items-center gap-2">
             <Briefcase className="h-4 w-4 shrink-0 text-blue" />
-            <dd className="truncate">{o.field}</dd>
+            <dd className="min-w-0 truncate">{o.field}</dd>
           </div>
         )}
         {o.location && (
           <div className="flex items-center gap-2">
             <MapPin className="h-4 w-4 shrink-0 text-blue" />
-            <dd className="truncate">{o.location}</dd>
+            <dd className="min-w-0 truncate">{o.location}</dd>
           </div>
         )}
         {o.experience && (
@@ -118,13 +119,13 @@ export default function Careers() {
           {o.skills.slice(0, 3).map((k) => (
             <span
               key={k}
-              className="rounded-[4px] border border-rule bg-slate-bg px-2 py-0.5 text-[11.5px] font-semibold text-ink"
+              className="rounded-[4px] border border-rule bg-slate-bg px-2 py-0.5 text-[13px] font-semibold text-ink"
             >
               {k}
             </span>
           ))}
           {o.skills.length > 3 && (
-            <span className="rounded-[4px] px-1.5 py-0.5 text-[11.5px] font-semibold text-steel">
+            <span className="rounded-[4px] px-1.5 py-0.5 text-[13px] font-semibold text-steel">
               +{o.skills.length - 3} more
             </span>
           )}
@@ -132,7 +133,7 @@ export default function Careers() {
       )}
 
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-rule pt-4">
-        <span className="text-[12px] font-medium text-steel">
+        <span className="text-[14px] font-medium text-steel">
           {o.openings ? `${o.openings} opening${o.openings > 1 ? 's' : ''}` : 'Open role'}
         </span>
         <button
@@ -141,7 +142,7 @@ export default function Careers() {
             e.stopPropagation()
             setActiveOpening(o)
           }}
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] bg-blue px-4 text-[13.5px] font-bold text-white transition hover:bg-navy"
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[5px] bg-blue px-4 text-[15px] font-bold text-white transition hover:bg-navy"
         >
           View &amp; Apply
           <ArrowUpRight className="h-4 w-4" />
@@ -156,7 +157,7 @@ export default function Careers() {
       <PageHero
         crumb={track === 'client' ? 'Employers' : 'Careers'}
         eyebrow={track === 'client' ? 'Careers — Employers' : 'Careers — Job Seekers'}
-        title={track === 'client' ? 'Hire vetted engineering & technology talent' : 'Build your career across engineering & technology'}
+        title={track === 'client' ? 'Hire checked engineering and technology people' : 'Build your career across engineering & technology'}
         text={c.text}
         image={c.image.src}
         alt={c.image.alt}
@@ -188,7 +189,7 @@ export default function Careers() {
             <div className="wrap">
               {openings.length > 0 ? (
                 <div>
-                  <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div className="flex flex-col items-center gap-4">
                     <SectionHeading eyebrow="Open Roles" title={c.openingsHeading} />
                     <TextLink to="/training-services">Freshers: explore training</TextLink>
                   </div>
@@ -203,7 +204,7 @@ export default function Careers() {
                         onChange={(e) => setJobQuery(e.target.value)}
                         placeholder="Search roles, skills, or location…"
                         aria-label="Search job openings"
-                        className="min-h-[44px] w-full rounded-[8px] border border-rule bg-slate-bg pl-10 pr-10 text-sm text-ink placeholder:text-steel/70 focus:border-blue focus:bg-white focus:outline-none"
+                        className="min-h-[44px] w-full rounded-[8px] border border-rule bg-slate-bg pl-10 pr-10 text-sm text-ink placeholder:text-steel focus:border-blue focus:bg-white focus:outline-none"
                       />
                       {jobQuery && (
                         <button
@@ -236,14 +237,14 @@ export default function Careers() {
 
                   {ownOpenings.length === 0 && clientOpenings.length === 0 ? (
                     <p className="mt-8 rounded-[6px] border border-rule bg-slate-bg p-6 text-sm text-steel">
-                      No openings match your current filter. Clear your search or submit your resume below for upcoming roles.
+                      No openings match your search. Clear it, or send your resume below for future roles.
                     </p>
                   ) : (
                     <>
                       {ownOpenings.length > 0 && (
                         <>
                           <p className="eyebrow mt-8">SAN Engineering Solutions</p>
-                          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             {ownOpenings.map(renderCard)}
                           </div>
                         </>
@@ -267,7 +268,7 @@ export default function Careers() {
                               ))}
                             </div>
                           )}
-                          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                             {shownClientOpenings.map(renderCard)}
                           </div>
                         </>
@@ -276,7 +277,7 @@ export default function Careers() {
                   )}
                 </div>
               ) : (
-                <div className="rounded-r-[10px] border-l-4 border-blue bg-slate-bg p-5 sm:flex sm:items-center sm:justify-between sm:gap-8">
+                <div className="rounded-r-[10px] bg-slate-bg p-5 sm:flex sm:items-center sm:justify-between sm:gap-8">
                   <div className="max-w-2xl">
                     <h2 className="!text-xl font-bold text-ink">{c.openingsHeading}</h2>
                     {openingsLoading ? (
@@ -301,7 +302,7 @@ export default function Careers() {
 
               <p className="eyebrow mt-14">Departments &amp; Domains</p>
               <h2 className="mt-2">Select a domain to pre-fill your application</h2>
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {technicalDomains.map((d, i) => (
                   <button
                     key={d.id}
@@ -319,24 +320,30 @@ export default function Careers() {
             </div>
           </section>
 
+          <section aria-label="Skills we hire for" className="border-b border-rule bg-white py-12 lg:py-16">
+            <div className="wrap">
+              <SkillOrbit cta={{ label: 'Submit your resume', to: '/careers#resume' }} />
+            </div>
+          </section>
+
           <section id="resume" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
-            <div className="wrap grid gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-4">
+            <div className="wrap flex flex-col items-center gap-10">
+              <div className="w-full text-center">
                 <SectionHeading
                   eyebrow="Application"
                   title={c.formHeading}
                   text="Share your contact details, experience level (Fresher to Above 5 years), and updated PDF or DOCX resume."
                 />
-                <ol className="mt-8 space-y-3 border-t border-rule pt-6 text-sm text-steel">
-                  <li><strong className="text-ink">01.</strong> Profile screening by recruitment team</li>
-                  <li><strong className="text-ink">02.</strong> TA Lead evaluation &amp; alignment</li>
+                <ol className="mx-auto mt-8 grid max-w-5xl gap-3 text-sm text-steel sm:grid-cols-2 lg:grid-cols-4 [&>li]:rounded-[10px] [&>li]:border [&>li]:border-rule [&>li]:bg-white [&>li]:p-4">
+                  <li><strong className="text-ink">01.</strong> Our hiring team checks your profile</li>
+                  <li><strong className="text-ink">02.</strong> Review by the hiring lead</li>
                   <li><strong className="text-ink">03.</strong> Technical SME assessment</li>
                   <li><strong className="text-ink">04.</strong> Client interview &amp; onboarding</li>
                 </ol>
               </div>
-              <div className="rounded-[6px] border border-rule bg-white p-6 shadow-[0_12px_28px_-20px_rgba(7,25,51,0.22)] sm:p-10 lg:col-span-8">
+              <div className="rounded-[6px] border border-rule bg-white p-6 shadow-[0_12px_28px_-20px_rgba(7,25,51,0.22)] sm:p-10 w-full max-w-4xl">
                 {job && (
-                  <p className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-r-[8px] border-l-4 border-blue bg-slate-bg p-4 text-sm font-semibold text-navy">
+                  <p className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-r-[8px] bg-slate-bg p-4 text-sm font-semibold text-navy">
                     <span>Applying for: {job.title}{job.client ? ` · ${job.client}` : ''}</span>
                     <button type="button" onClick={() => setJob(null)} className="text-xs font-semibold text-steel underline hover:text-blue">
                       Clear
@@ -350,49 +357,25 @@ export default function Careers() {
         </>
       ) : (
         <>
-          <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
-            <div className="wrap">
-              <SectionHeading
-                eyebrow="Employer Engagement"
-                title="Hiring models built around your project"
-              />
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {staffingModels.map((m, i) => (
-                  <div key={m.id} className="rounded-[6px] border border-rule bg-slate-bg p-5">
-                    <span className="font-mono text-xs font-semibold text-blue">0{i + 1}</span>
-                    <p className="mt-2 text-lg font-bold text-ink">{m.name}</p>
-                    <p className="mt-1.5 text-sm text-steel">{m.subtitle}</p>
-                    <p className="mt-3 text-xs font-semibold text-blue">Best for: {m.bestFor}</p>
-                  </div>
-                ))}
-                <a href="#client-hiring" className="flex flex-col justify-center rounded-[6px] border border-blue/25 bg-pale p-6 transition hover:border-blue">
-                  <p className="text-lg font-bold text-ink">Not sure which model fits?</p>
-                  <p className="mt-1.5 text-sm text-steel">Share your requirement and we will recommend one.</p>
-                  <span className="mt-3 text-sm font-semibold text-blue">Share a requirement →</span>
-                </a>
-              </div>
-            </div>
-          </section>
-
           <section id="client-hiring" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
-            <div className="wrap grid gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-4">
+            <div className="wrap flex flex-col items-center gap-10">
+              <div className="w-full text-center">
                 <SectionHeading
                   eyebrow="Requirement"
                   title={clientHiring.heading}
                   text={clientHiring.text}
                 />
-                <ol className="mt-8 space-y-3 border-t border-rule pt-6 text-sm text-steel">
-                  <li><strong className="text-ink">01.</strong> Requirement review and role scoping</li>
-                  <li><strong className="text-ink">02.</strong> Sourcing and technical screening</li>
+                <ol className="mx-auto mt-8 grid max-w-5xl gap-3 text-sm text-steel sm:grid-cols-2 lg:grid-cols-4 [&>li]:rounded-[10px] [&>li]:border [&>li]:border-rule [&>li]:bg-white [&>li]:p-4">
+                  <li><strong className="text-ink">01.</strong> We study your need and the role</li>
+                  <li><strong className="text-ink">02.</strong> We find and test candidates</li>
                   <li><strong className="text-ink">03.</strong> Shortlist shared with your team</li>
-                  <li><strong className="text-ink">04.</strong> Interviews, offer and onboarding support</li>
+                  <li><strong className="text-ink">04.</strong> Help with interviews, offer and joining</li>
                 </ol>
                 <p className="mt-6 text-xs text-steel">
                   Prefer to talk first? <Link to="/contact-us" className="font-semibold text-blue underline hover:text-blue">Contact our team</Link>
                 </p>
               </div>
-              <div className="rounded-[6px] border border-rule bg-white p-6 shadow-[0_12px_28px_-20px_rgba(7,25,51,0.22)] sm:p-10 lg:col-span-8">
+              <div className="rounded-[6px] border border-rule bg-white p-6 shadow-[0_12px_28px_-20px_rgba(7,25,51,0.22)] sm:p-10 w-full max-w-4xl">
                 <ClientHiringForm />
               </div>
             </div>
@@ -402,7 +385,7 @@ export default function Careers() {
 
       <section className="bg-white/68 py-12 lg:py-16">
         <div className="wrap">
-          <div className="max-w-3xl">
+          <div className="mx-auto max-w-4xl">
             <SectionHeading eyebrow="FAQ" title="Frequently asked questions" />
             <div className="mt-8 divide-y divide-rule border-y border-rule">
               {careerFaqs.map((item, i) => {

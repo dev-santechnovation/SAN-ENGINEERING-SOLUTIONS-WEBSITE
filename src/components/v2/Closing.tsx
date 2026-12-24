@@ -10,26 +10,28 @@ import { SplitReveal } from '../../motion/components/SplitReveal'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 import { MagneticCTA } from '../../motion/components/MagneticCTA'
 
-/** 10 — Partner showcase: two counter-moving logo tracks (CSS), pause on hover/focus, static grid when motion is reduced. */
+/** 10 — Partner showcase: two counter-moving logo tracks (CSS), colour in the middle and black-and-white towards the edges, pause on hover/focus, static grid when motion is reduced. */
 export function LogoWall() {
   const half = Math.ceil(allClientNames.length / 2)
   const rows = [allClientNames.slice(0, half), allClientNames.slice(half)]
   return (
     <section className="relative overflow-hidden bg-white py-16 lg:py-20" aria-label="Clients and partners">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <p className="mono-label flex items-center gap-3 text-blue"><span className="h-px w-10 bg-blue" /> 10 — Clients &amp; partners</p>
+        <p className="mono-label flex items-center gap-3 text-blue">Clients &amp; partners</p>
         <SplitReveal as="h2" className="display-lg mt-5 max-w-[18ch]">Organizations we have supported.</SplitReveal>
       </div>
-      <div className="logo-wall mt-12 space-y-4">
+      <div className="logo-wall relative mt-12 space-y-4">
         {rows.map((r, ri) => (
           <div key={ri} className="logo-track-wrap overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
             <ul className={`logo-track flex w-max gap-4 ${ri ? 'logo-track--rev' : ''}`}>
               {[...r, ...r].map((c, i) => (
-                <li key={`${c}-${i}`} aria-hidden={i >= r.length} className="grayscale transition duration-300 hover:grayscale-0 focus-within:grayscale-0"><ClientLogo name={c} /></li>
+                <li key={`${c}-${i}`} aria-hidden={i >= r.length}><ClientLogo name={c} /></li>
               ))}
             </ul>
           </div>
         ))}
+        <div aria-hidden="true" className="logo-mono logo-mono--l" />
+        <div aria-hidden="true" className="logo-mono logo-mono--r" />
       </div>
     </section>
   )
@@ -45,7 +47,7 @@ export function TestimonialStage() {
     <section className="relative overflow-hidden bg-slate-bg py-20 lg:py-28" aria-label="Client feedback">
       <div aria-hidden="true" className="pointer-events-none absolute -left-4 top-0 font-display text-[22rem] font-extrabold leading-none text-blue/[.06]">“</div>
       <div className="relative mx-auto max-w-[1100px] px-5 sm:px-8">
-        <p className="mono-label flex items-center gap-3 text-blue"><span className="h-px w-10 bg-blue" /> 11 — Client feedback</p>
+        <p className="mono-label flex items-center gap-3 text-blue">Client feedback</p>
         <div className="mt-8 min-h-[260px]" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.figure key={i} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.5 }}>
@@ -65,7 +67,7 @@ export function TestimonialStage() {
 }
 
 /** 12 — Conversion band */
-export function ConversionBand({ title = 'Tell us what you are building.', text = 'Share your engineering, workforce or training requirement and our team will get back to you.' }: { title?: string; text?: string }) {
+export function ConversionBand({ title = 'Tell us what you are building.', text = 'Tell us your engineering, hiring or training need. Our team will reply.' }: { title?: string; text?: string }) {
   const ref = useRef<HTMLElement>(null)
   return (
     <section ref={ref} className="on-navy noise relative isolate overflow-hidden bg-[linear-gradient(135deg,#071426,#0b2242_60%,#0057b8)] py-24 text-white lg:py-36" aria-label="Contact">
@@ -78,7 +80,7 @@ export function ConversionBand({ title = 'Tell us what you are building.', text 
           <MagneticCTA to={primaryCta.to}>Discuss your project</MagneticCTA>
           <a href={`mailto:${company.email}`} className="cta cta--ghost"><Mail className="h-4 w-4" aria-hidden="true" />{company.email}</a>
         </div>
-        <p className="mono-label mt-8 text-white/50">Perundurai · Coimbatore · {company.hours}</p>
+        <p className="mono-label mt-8 text-white/80">Perundurai · Coimbatore · {company.hours}</p>
         <Link to="/careers" className="mono-label mt-6 inline-flex items-center gap-2 text-cyan hover:text-amber">Looking for a role? See careers <ArrowRight className="h-3.5 w-3.5" /></Link>
       </div>
     </section>

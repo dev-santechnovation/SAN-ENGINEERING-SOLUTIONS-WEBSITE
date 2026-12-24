@@ -2,6 +2,11 @@
 @import './motion/v2.css';
 
 @theme {
+  /* readable small text: nothing below 14px from the utility scale */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
   --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Sora Variable', 'Sora', 'Inter Variable', system-ui, sans-serif;
 
@@ -33,7 +38,7 @@
   --color-danger: #b42318;
   --color-info: #0057b8;
 
-  --breakpoint-nav: 68.75rem;
+  --breakpoint-nav: 75rem;
 }
 
 @layer base {
@@ -101,7 +106,7 @@
     max-width: 65ch;
   }
   .eyebrow {
-    @apply text-[12px] font-bold uppercase tracking-[0.14em] text-blue;
+    @apply text-base font-semibold text-blue;
   }
   .on-navy .eyebrow {
     color: var(--color-cyan);
@@ -109,23 +114,16 @@
   .num {
     font-variant-numeric: tabular-nums;
   }
+  /* Soft colour washes behind sections (no grid lines) */
   .draft-grid {
     background-image:
-      linear-gradient(to right, rgba(0, 87, 184, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 87, 184, 0.055) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-  .draft-grid-dark {
-    background-image:
-      linear-gradient(to right, rgba(0, 212, 255, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
+      radial-gradient(55% 70% at 0% 0%, rgba(22, 139, 255, 0.08), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgba(124, 140, 255, 0.08), transparent 70%);
   }
   .blueprint-overlay {
     background-image:
-      linear-gradient(to right, rgba(0, 212, 255, 0.075) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 212, 255, 0.075) 1px, transparent 1px);
-    background-size: 72px 72px;
+      radial-gradient(55% 70% at 10% 0%, rgba(22, 139, 255, 0.35), transparent 70%),
+      radial-gradient(50% 60% at 100% 100%, rgba(0, 212, 255, 0.22), transparent 70%);
   }
   .caption {
     @apply text-sm text-steel;

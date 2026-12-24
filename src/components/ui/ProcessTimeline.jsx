@@ -75,7 +75,7 @@ export function ProcessTimeline({
                   {num}
                 </span>
                 <span
-                  className={`font-mono text-[11px] font-bold uppercase tracking-wider ${
+                  className={`font-mono text-[13px] font-bold uppercase tracking-wider ${
                     dark ? 'text-cyan' : 'text-steel'
                   }`}
                 >
@@ -104,7 +104,7 @@ export function ProcessTimeline({
                   {step.title}
                 </p>
                 {!hasRichDetails && step.summary && (
-                  <p className={`mt-1.5 text-[13px] leading-relaxed ${dark ? 'text-white/75' : 'text-steel'}`}>
+                  <p className={`mt-1.5 text-[15px] leading-relaxed ${dark ? 'text-white/75' : 'text-steel'}`}>
                     {step.summary}
                   </p>
                 )}
@@ -141,7 +141,7 @@ export function ProcessTimeline({
       {interactive && hasRichDetails && current && (
         <div
           className={`mt-5 rounded-[6px] border ${
-            dark ? 'border-white/15 bg-white/[0.06]' : 'border-rule border-t-4 border-t-blue bg-white'
+            dark ? 'border-white/15 bg-white/[0.06]' : 'border-rule bg-white'
           } p-6 sm:p-7`}
         >
           <AnimatePresence mode="wait">
@@ -168,7 +168,7 @@ export function ProcessTimeline({
                   {current.items.map((item) => (
                     <li
                       key={item}
-                      className={`flex items-start gap-2.5 rounded-[4px] border px-4 py-3 text-[14.5px] font-medium ${
+                      className={`flex items-start gap-2.5 rounded-[4px] border px-4 py-3 text-[15px] font-medium ${
                         dark
                           ? 'border-white/15 bg-midnight/60 text-white/90'
                           : 'border-rule bg-slate-bg text-ink'

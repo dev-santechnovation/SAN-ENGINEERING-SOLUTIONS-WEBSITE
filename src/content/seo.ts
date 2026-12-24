@@ -1,6 +1,6 @@
 export type PageKey =
   | 'home' | 'engineering' | 'productDevelopment' | 'designSupport' | 'dataConversion'
-  | 'staffing' | 'training' | 'industries' | 'heavyMachinery' | 'about' | 'contact' | 'careers'
+  | 'staffing' | 'training' | 'industries' | 'heavyMachinery' | 'odc' | 'about' | 'contact' | 'careers' | 'projects' | 'products' | 'blogs'
 
 export const seo: Record<PageKey, { title: string; description: string; path: string }> = {
   home: {
@@ -11,7 +11,7 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
   engineering: {
     path: '/engineering-services',
     title: 'Engineering services: CAD, CAE, embedded, PLM / SAN',
-    description: 'Product design, structural and CFD analysis, embedded, manufacturing and PLM services from concept to production.',
+    description: 'Product design, strength and flow analysis, embedded, manufacturing and PLM services from idea to production.',
   },
   productDevelopment: {
     path: '/product-development',
@@ -26,7 +26,7 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
   dataConversion: {
     path: '/data-conversion',
     title: 'Data Conversion: 2D to 3D CAD, Legacy Migration / SAN',
-    description: 'Convert 2D legacy prints to 3D parametric models, cross-platform CAD migration and engineering data clean-up.',
+    description: 'Turn old 2D drawings into 3D models, move CAD files between software and clean up engineering data.',
   },
   staffing: {
     path: '/staffing-solutions',
@@ -43,6 +43,11 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
     title: 'Industries we serve / SAN Engineering Solutions',
     description: 'Engineering support for automotive, aerospace, agriculture, mining, rail, oil and gas, energy and defence.',
   },
+  odc: {
+    path: '/odc',
+    title: 'Offshore Development Centre (ODC) / SAN Engineering Solutions',
+    description: 'Dedicated offshore engineering teams for software, mechanical design, wiring harness, hydraulics and technical publication.',
+  },
   heavyMachinery: {
     path: '/heavy-machinery',
     title: 'Heavy Machinery Engineering: Mining & Construction / SAN',
@@ -57,6 +62,21 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
     path: '/contact-us',
     title: 'Contact SAN Engineering Solutions',
     description: 'Discuss an engineering project, staffing need or training program with our Coimbatore and Erode offices.',
+  },
+  products: {
+    path: '/products',
+    title: 'Products / SAN Engineering Solutions',
+    description: 'SAN HRMS, CareerConnect AI, CareerConnect ATS and SAN LMS.',
+  },
+  projects: {
+    path: '/projects',
+    title: 'Projects / SAN Engineering Solutions',
+    description: 'Engineering projects delivered by SAN Engineering Solutions.',
+  },
+  blogs: {
+    path: '/blogs',
+    title: 'Blogs / SAN Engineering Solutions',
+    description: 'Engineering, hiring and training articles from SAN Engineering Solutions.',
   },
   careers: {
     path: '/careers',

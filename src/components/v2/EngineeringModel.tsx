@@ -15,13 +15,13 @@ import { Maximize2, Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react'
 
 interface PartInfo { id: string; name: string; text: string }
 export const PARTS: PartInfo[] = [
-  { id: 'input', name: 'Input shaft & pinion', text: 'Drives the train. A small pinion meshes with the large compound gear to reduce speed and raise torque.' },
+  { id: 'input', name: 'Input shaft & pinion', text: 'This starts the movement. A small gear turns a larger gear, which lowers the speed and increases the force.' },
   { id: 'compound', name: 'Compound idler gear', text: 'Two gears on one shaft: a large gear receives from the input, a small one passes motion to the output stage.' },
   { id: 'output', name: 'Output gear & shaft', text: 'Final stage. Its tooth count sets the overall ratio; the shaft carries the load to the machine.' },
-  { id: 'bearings', name: 'Bearing set', text: 'Support each shaft in the side plates so the gears rotate with low friction and stay aligned.' },
-  { id: 'cover', name: 'Housing cover', text: 'Closes the casing, keeps lubricant in and contamination out. Ribs add stiffness.' },
-  { id: 'base', name: 'Base casing', text: 'Carries the assembly and the oil sump. In real programmes this is a cast or fabricated part.' },
-  { id: 'plates', name: 'Side plates', text: 'Locate the bearings and tie the casing together. Bolted, so the stack can be serviced.' },
+  { id: 'bearings', name: 'Bearing set', text: 'Holds each shaft in the side plates so the gears turn smoothly and stay in line.' },
+  { id: 'cover', name: 'Housing cover', text: 'Closes the box, keeps oil in and dirt out. The ribs make it stiffer.' },
+  { id: 'base', name: 'Base casing', text: 'Holds all the parts and the oil. In real products this part is cast or built.' },
+  { id: 'plates', name: 'Side plates', text: 'These hold the bearings and join the box together. They are bolted, so it can be opened for repair.' },
 ]
 
 const M = 0.08 // gear module
@@ -366,7 +366,7 @@ export default function EngineeringModel() {
 
   if (failed) return <ModelFallback reason="Your browser could not start WebGL, so the interactive model is shown as a still image." />
 
-  const btn = 'inline-flex items-center gap-2 border px-3.5 py-2 text-[12.5px] font-bold uppercase tracking-[.08em] transition-colors focus-visible:outline-2 focus-visible:outline-cyan'
+  const btn = 'inline-flex items-center gap-2 border px-3.5 py-2 text-[14px] font-bold uppercase tracking-[.08em] transition-colors focus-visible:outline-2 focus-visible:outline-cyan'
   const on = 'border-cyan bg-cyan/15 text-cyan'
   const off = 'border-white/20 text-white/80 hover:border-white/50 hover:text-white'
 
@@ -385,13 +385,13 @@ export default function EngineeringModel() {
           >
             <span className={`relative grid h-5 w-5 place-items-center rounded-full border ${active === p.id ? 'border-amber bg-amber' : 'border-cyan bg-navy'}`}>
               <i className="absolute inset-0 animate-ping rounded-full bg-cyan/40" />
-              <i className="text-[8px] font-bold not-italic leading-none text-white">{PARTS.indexOf(p) + 1}</i>
+              <i className="text-[12px] font-bold not-italic leading-none text-white">{PARTS.indexOf(p) + 1}</i>
             </span>
-            <span className={`mono-label whitespace-nowrap border-l bg-midnight/85 px-2 py-0.5 text-[10px] transition-opacity ${active === p.id ? 'border-amber text-amber opacity-100' : 'border-cyan/50 text-cyan/90 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>{p.name}</span>
+            <span className={`mono-label whitespace-nowrap border-l bg-midnight/85 px-2 py-0.5 text-[12px] transition-opacity ${active === p.id ? 'border-amber text-amber opacity-100' : 'border-cyan/50 text-cyan/90 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>{p.name}</span>
           </button>
         ))}
-        <div className="pointer-events-none absolute left-4 top-4 z-10 mono-label text-[10px] text-cyan/80">Illustrative model · not a SAN product</div>
-        <div className="pointer-events-none absolute right-4 top-4 z-10 mono-label text-[10px] text-white/60">Mode: {mode}</div>
+        <div className="pointer-events-none absolute left-4 top-4 z-10 mono-label text-[12px] text-cyan/80">Illustrative model · not a SAN product</div>
+        <div className="pointer-events-none absolute right-4 top-4 z-10 mono-label text-[12px] text-white/80">Mode: {mode}</div>
       </div>
 
       {info && (

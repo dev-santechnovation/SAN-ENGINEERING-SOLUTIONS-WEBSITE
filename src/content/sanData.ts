@@ -11,25 +11,25 @@ export const sanGroupTimeline = [
     year: '2017',
     name: 'SAN Engineering Solutions',
     summary: 'Partnered with Caresoft Global to establish an Offshore Development Centre for CNHi product design.',
-    detail: 'Scaled rapidly across 20+ MNCs offering Permanent, Contract, and Contract-to-Hire staffing plus engineering services.',
+    detail: 'Grew quickly to serve 20+ global companies with permanent, contract and contract-to-hire staffing, plus engineering services.',
   },
   {
     year: '2022',
     name: 'SAN Technovation Pvt Ltd',
     summary: 'Expanded into Embedded Systems, PCB Design, VLSI, Full Stack IT, and Data Science.',
-    detail: 'Delivering hands-on college programs and transitioning toward product-based engineering solutions.',
+    detail: 'Running practical college courses and moving towards our own products.',
   },
   {
     year: '2024',
     name: 'SAN Planners & Building Designs',
-    summary: 'Entered civil and urban infrastructure engineering services.',
-    detail: '100+ projects delivered spanning plan approvals, architectural 3D design, structural analysis, and Single Window Portal approvals.',
+    summary: 'Started civil and city infrastructure engineering services.',
+    detail: '100+ projects completed, including plan approvals, 3D building design, structure analysis and Single Window Portal approvals.',
   },
 ] as const
 
 export const keyMetrics = [
   { value: '2017', label: 'Established in' },
-  { value: '150+', label: 'Recruiters PAN India' },
+  { value: '50+', label: 'Recruiters PAN India' },
   { value: '3.2L+', label: 'Career Connect AI profiles' },
   { value: '257', label: 'Company strength (2023*)' },
   { value: '2 hrs', label: 'Basic skillset TAT' },
@@ -89,7 +89,7 @@ export const allClientNames = [
 export const engineeringValueChain = [
   { name: 'Mechanical Engineering', phase: 'Design', detail: 'Concept design, 3D CAD modelling, detailing, sheet metal, castings, plastics & GD&T.' },
   { name: 'Embedded SW & HW', phase: 'Design', detail: 'Firmware, hardware engineering, PCB design, AUTOSAR, ADAS & application software.' },
-  { name: 'Digitization & Automation', phase: 'Development', detail: 'Design automation, IoT analytics, AI, advanced analytics & legacy digitization.' },
+  { name: 'Digitization & Automation', phase: 'Development', detail: 'Design automation, IoT data, AI, advanced data study and turning old records digital.' },
   { name: 'System Integration', phase: 'Development', detail: 'Harness layout, mechanical & electrical routing, plumbing, tubing & validation.' },
   { name: 'Test Solutions', phase: 'Development', detail: 'Linear/non-linear FEA, CFD, thermal coupled analysis, MBD & simulators.' },
   { name: 'Manufacturing Engineering', phase: 'Lifecycle', detail: 'Virtual manufacturing, facility layout, tool & mold design, NC/CNC & SCM.' },
@@ -101,31 +101,31 @@ export const milestonesByYear = [
     year: '2017',
     title: 'Early Client Partnerships',
     clients: ['HCL Technologies', 'Caresoft Global'],
-    note: 'Established our CNHi Offshore Delivery Centre engagement and began long-term technical staffing delivery.',
+    note: 'Started our offshore work for CNHi and long-term technical staffing.',
   },
   {
     year: '2022',
     title: 'Expanding Our Client Network',
     clients: ['Tech Mahindra', 'Axiscades Technologies Pvt. Ltd.'],
-    note: 'Scaled IT, engineering, and permanent/third-party hiring across tier-1 technology providers.',
+    note: 'Grew IT, engineering and permanent or third-party hiring for leading technology companies.',
   },
   {
     year: '2023',
     title: 'Strengthening Industry Partnerships',
     clients: ['Cyient Limited', 'Quest Global Engineering Service', 'TATA Technologies', 'Hinduja Groups'],
-    note: 'Deepened footprint across aerospace, automotive, embedded, and enterprise technology hiring.',
+    note: 'Hired more in aerospace, automotive, embedded and business technology.',
   },
   {
     year: '2024',
     title: 'Extending Deployment Support',
     clients: ['LTTS', 'Bull Machines (OEM)'],
-    note: 'Direct OEM and engineering R&D expansion alongside construction and heavy-machinery programs.',
+    note: 'Grew direct engineering work for manufacturers, along with construction and heavy machine projects.',
   },
   {
     year: '2025',
     title: 'Continuing Our Growth',
     clients: ['TATA Autocomp System Limited', 'EPCOGEN Private Limited'],
-    note: 'New strategic partnerships across automotive systems and industrial energy engineering.',
+    note: 'New partnerships in vehicle systems and industrial energy engineering.',
   },
 ] as const
 
@@ -133,131 +133,120 @@ export const staffingModels = [
   {
     id: 'permanent',
     name: 'Permanent Staffing',
-    subtitle: 'The right talent for long-term growth',
+    subtitle: 'The right people for long-term growth',
     description:
-      'We recruit qualified professionals for permanent positions across engineering, technology, and specialized business functions — aligned with role requirements, competencies, and organizational fit.',
+      'We hire qualified people for permanent jobs in engineering, technology and special business roles, matched to your needs and company culture.',
     bestFor: 'Building core long-term engineering and IT teams',
   },
   {
     id: 'contract',
     name: 'Contract Staffing',
-    subtitle: 'Flexible workforce support for project demands',
+    subtitle: 'Flexible staff for project needs',
     description:
-      'Deploy skilled professionals for temporary, project-based, and defined-duration engagements so teams hit delivery schedules without fixed headcount overhead.',
-    bestFor: 'Short-term ramps, peak loads, and defined project windows',
+      'Skilled people for short-term or project work, so your team meets deadlines without adding permanent staff.',
+    bestFor: 'Short projects, busy periods and fixed time frames',
   },
   {
     id: 'c2h',
     name: 'Contract-to-Hire',
-    subtitle: 'Evaluate talent before committing long-term',
+    subtitle: 'Try people before hiring them for good',
     description:
-      'Engage professionals on a contractual basis with the option to transition into permanent employment after verifying performance, technical fit, and collaboration.',
-    bestFor: 'Critical hires where hands-on evaluation reduces risk',
+      'Take people on contract first, and make them permanent after you see their work, skills and teamwork.',
+    bestFor: 'Important roles where seeing real work lowers risk',
   },
   {
     id: 'odc',
     name: 'Offshore Development Teams',
-    subtitle: 'Dedicated technical resources for project execution',
+    subtitle: 'Dedicated technical people for your projects',
     description:
-      'Build dedicated offshore teams across software, mechanical design, wiring harness, hydraulics, and technical publication aligned directly with project scope and delivery milestones.',
-    bestFor: 'Ongoing R&D, CAD/CAE production, and extended engineering centres',
+      'Build your own offshore team for software, mechanical design, wiring harness, hydraulics and technical manuals, matched to your project plan.',
+    bestFor: 'Long-running R&D, CAD/CAE work and extra engineering teams',
   },
   {
     id: 'rpo',
     name: 'Recruitment Process Outsourcing (RPO)',
-    subtitle: 'Structured hiring operations at scale',
+    subtitle: 'Organised hiring in large numbers',
     description:
-      'Dedicated talent acquisition specialists manage sourcing, preliminary screening, technical coordination, and onboarding workflows aligned with your hiring priorities.',
-    bestFor: 'High-volume, recurring multi-domain technical hiring',
+      'Our hiring experts find, screen, coordinate and onboard people based on your priorities.',
+    bestFor: 'Regular hiring of many technical people in many areas',
   },
   {
     id: 'htd',
     name: 'Hire – Train – Deploy',
-    subtitle: 'Ready-to-deploy resources through training programs',
+    subtitle: 'Job-ready people from our training programmes',
     description:
-      'We hire, train and certify candidates on the exact tools your project needs, so qualified engineers join your team ready to deliver from day one.',
+      'We hire, train and certify people on the exact tools your project needs, so they can work from day one.',
     bestFor: 'Projects that need job-ready engineers on specific tools and skills',
   },
 ] as const
 
 export const deliveryCapabilities = [
-  { value: '150+', label: 'Recruiters PAN India' },
+  { value: '50+', label: 'Recruiters PAN India' },
   { value: '3–10 days', label: 'Turnaround time' },
   { value: '100+', label: 'Skills hired for' },
 ] as const
 
-export const itSkills = [
-  'Full stack / DevOps', '.NET / Java', 'MEAN stack', 'Analytics (Azure, AWS)', 'UI/UX design', 'Manual & automation testing',
-  'Data science', 'Python', 'C / C++', 'SAP ABAP', 'SAP MM/SD/FICO/BW', 'SAP Admin / Basis / NetWeaver',
-  'Oracle E-Business Suite', 'Oracle BPM/ESB/SOA/Fusion', 'Physical design engineer', 'Analog layout engineer',
-  'Analog mixed-signal engineer', 'RTL / ASIC design engineer', 'SoC & IP verification', 'PCB design engineer',
-  'Memory layout engineer', 'Product validation engineer', 'Technical writer', 'Mobile technologies',
-  'Unix / Linux / Solaris / AIX / Windows admin', 'Database & storage admin', 'Selenium / Cramer / Silk testing',
-  'Perl / Shell / Python scripting', 'Cyber security, cloud & networking', 'Mainframe', 'Service desk / desktop support',
-  'WebLogic / WebSphere / Tomcat / Apache', 'Tibco', 'Pega',
-] as const
-
 export const deliveryNote =
-  'Strong presence in IT services, tech products, BFSI, retail, healthcare and mechanical domains, with sourcing teams across Tamil Nadu reaching talent in Tier II and Tier III towns.'
+  'Strong in IT services, technology products, banking and finance, retail, healthcare and mechanical fields, with hiring teams across Tamil Nadu that also reach smaller towns.'
 
 export const recruitmentInfrastructure = [
   {
-    title: '150+ Recruiters PAN India',
-    detail: 'Dedicated recruiters operating across Perundurai and Coimbatore, including 15+ specialists focused purely on Automotive, Mechanical, and Oil & Gas demands.',
+    title: '50+ Recruiters PAN India',
+    detail: 'Recruiters working from Perundurai and Coimbatore, including 15+ experts only for automotive, mechanical and oil and gas roles.',
   },
   {
     title: 'In-House Training Division',
-    detail: 'Pulls graduates from NAAC-accredited institutions and moulds bench resources on exact client CAD, CAE, embedded, and software tools before deployment.',
+    detail: 'We select graduates from NAAC-accredited colleges and train them on your CAD, CAE, embedded and software tools before they join.',
   },
   {
     title: 'Career Connect AI Database',
-    detail: 'Proprietary candidate database holding over 3.2 lakh profiles across Mechanical Engineering, IT, Embedded Systems, SAP, and Infrastructure domains.',
+    detail: 'Our own database of over 3.2 lakh candidate profiles in mechanical, IT, embedded systems, SAP and infrastructure.',
   },
   {
     title: 'In-House ATS & TAG Network',
-    detail: 'Structured Applicant Tracking System for real-time status tracking, paired with our Talent Acquisition Group referral network and LinkedIn, Naukri, Shine, and Indeed.',
+    detail: 'A system to track each application status live, supported by our referral network and LinkedIn, Naukri, Shine and Indeed.',
   },
 ] as const
 
 export const recruitmentPhases = [
   {
     phase: 'Phase I',
-    title: 'Requirement Gathering & Job Understanding',
-    summary: 'Deep alignment on job description, qualifications, tools, location, and CTC before sourcing starts.',
+    title: 'Understanding the Job',
+    summary: 'We agree on the job details, qualifications, tools, location and salary before we start searching.',
     items: [
-      'Comprehensive JD review (education, experience, tools, skill sets, location, budget)',
-      'Internal stand-up call led by TA Lead to align sourcing specialists',
-      'Direct coordination with client SPOC to resolve technical clarifications',
+      'Full review of the job description (education, experience, tools, skills, location, budget)',
+      'Short team meeting led by the hiring lead to guide the recruiters',
+      'Direct contact with your point of contact to clear technical doubts',
     ],
   },
   {
     phase: 'Phase II',
     title: 'Candidate Sourcing',
-    summary: 'Multi-channel identification blending ready bench resources, proprietary data, and external portals.',
+    summary: 'We search our ready candidates, our own database and job websites.',
     items: [
-      'Internal bench resource evaluation & short-term tool upskilling where needed',
+      'Check our ready candidates and give short tool training where needed',
       'Targeted search across 3.2 lakh+ Career Connect AI candidate profiles',
-      'Parallel sourcing via Naukri, LinkedIn, Indeed, Shine.com, and referral networks',
+      'Search at the same time on Naukri, LinkedIn, Indeed, Shine.com and referrals',
     ],
   },
   {
     phase: 'Phase III',
-    title: 'Candidate Evaluation & Technical Assessment',
-    summary: 'Three-tier screening combining HR validation, TA Lead verification, and SME technical evaluation.',
+    title: 'Checking the Candidates',
+    summary: 'Three rounds of checks by HR, the hiring lead and a technical expert.',
     items: [
-      'Preliminary screening call by internal recruitment specialists',
-      'TA Lead validation: education, experience, gaps, relocation, CTC, and notice period',
-      'Domain Subject Matter Expert (SME) technical screening and skill assessment',
+      'First phone check by our recruiters',
+      'Hiring lead check: education, experience, gaps, moving, salary and notice period',
+      'Technical check and skill test by a subject expert',
     ],
   },
   {
     phase: 'Phase IV',
-    title: 'Client Interview & Onboarding',
-    summary: 'Seamless interview coordination, status communication, verification, and joining support.',
+    title: 'Client Interview and Joining',
+    summary: 'We arrange interviews, share updates, verify details and help with joining.',
     items: [
-      'Shortlisted profiles submitted to client SPOC for final interview rounds',
-      'Continuous interview status tracking and candidate warm-up communication',
-      'Background Verification (BGV) and smooth onboarding completion',
+      'Selected profiles are sent to your contact person for final interviews',
+      'Regular interview updates and keeping candidates interested',
+      'Background check and smooth joining',
     ],
   },
 ] as const
@@ -266,17 +255,17 @@ export const slaAndTerms = {
   tat: [
     { level: 'Basic', time: 'Within 2 Hours', note: 'Standard engineering, drafting, and IT support roles' },
     { level: 'Advanced', time: 'Within 1 Business Day', note: 'Mid-level domain specialists across CAD, CAE, IT & SAP' },
-    { level: 'Pro Advanced', time: 'Within 2 Business Days', note: 'Niche architects, leads, embedded & specialized modules' },
+    { level: 'Pro Advanced', time: 'Within 2 Business Days', note: 'Rare skills, system designers, team leads and embedded roles' },
   ],
   replacement: [
-    'Free replacement within 10 days if a placed candidate leaves within 90 days of joining due to personal reasons, performance, misconduct, or skill mismatch.',
-    'Zero service charge applies to replacement hiring inside the 90-day guarantee window.',
-    'Excludes terminations caused by project pre-closure, ramp-down, or reduced project visibility.',
+    'Free replacement within 10 days if a person we placed leaves within 90 days of joining for personal reasons, poor work, bad conduct or wrong skills.',
+    'No service charge for a replacement within the 90-day guarantee.',
+    'Does not apply if the person leaves because the project was closed, reduced or cut.',
   ],
   payment: [
-    'Service charge payout applies when the candidate joins within 30 days (not exceeding 45 days) of offer.',
-    'Invoice settlement within 30 days of receipt after applicable TDS deduction as per tax laws.',
-    'GST-compliant debit/credit notes are issued for any service adjustments.',
+    'The service charge is due when the candidate joins within 30 days (not more than 45 days) of the offer.',
+    'Pay the invoice within 30 days of receiving it, after TDS as per tax law.',
+    'GST debit or credit notes are given for any changes.',
   ],
 } as const
 
@@ -348,7 +337,7 @@ export const technicalDomains = [
   {
     id: 'infra',
     name: 'IT Infrastructure',
-    intro: 'Systems administrators and infrastructure specialists keeping enterprise environments resilient.',
+    intro: 'System and infrastructure experts who keep your business systems running well.',
     sectors: ['Data Centres', 'Enterprise Networking', 'Cloud Ops'],
     skills: [
       'Networking & Connectivity',
@@ -363,22 +352,22 @@ export const technicalDomains = [
 export const odcCaseStudy = {
   client: 'CNH Industrial (via Caresoft Global)',
   summary:
-    'Dedicated Offshore Delivery Centre supporting global agricultural and construction equipment brands including Case IH and New Holland across North America (NAFTA) and Europe/India (EMEA).',
+    'A dedicated offshore centre supporting farm and construction equipment brands such as Case IH and New Holland in North America and in Europe and India.',
   totalResources: 90,
   regions: [
     { region: 'North America (NAFTA)', sites: ['New Holland', 'Fargo', 'Burge', 'Burlington', 'Liche'] },
     { region: 'Europe & India (EMEA)', sites: ['Zedelgem', 'New Delhi', 'Coex', 'Mount Joy'] },
   ],
   teams: [
-    { name: 'IP Scrub (Fluid Conveyance)', count: 30, scope: 'Hydraulic tubes, hose materials, and end-fitting data collection for new model creation.' },
-    { name: 'BESS Team', count: 20, scope: 'Large assembly modelling & detailing for agricultural, harvesting, heavy industrial, castings, sheetmetal, and hydraulics.' },
-    { name: 'K-Line Team', count: 10, scope: 'Tool design, manufacturing fixtures, and component transport feasibility.' },
-    { name: 'Tech Publication Team', count: 10, scope: 'Component publishing across multi-view manuals using macro automation.' },
-    { name: 'Labelling Team', count: 10, scope: 'AI image annotation separating grains and waste for smart harvesting machine integration.' },
+    { name: 'IP Scrub (Fluid Conveyance)', count: 30, scope: 'Collecting data on hydraulic tubes, hoses and end fittings to create new models.' },
+    { name: 'BESS Team', count: 20, scope: 'Large 3D models and drawings for farm, harvesting and heavy machines, including castings, sheet metal and hydraulics.' },
+    { name: 'K-Line Team', count: 10, scope: 'Tool design, manufacturing fixtures and part transport checks.' },
+    { name: 'Tech Publication Team', count: 10, scope: 'Publishing part manuals using automation.' },
+    { name: 'Labelling Team', count: 10, scope: 'Labelling images so smart harvesting machines can separate grain from waste.' },
     { name: 'Electrical Wiring Harness', count: 5, scope: 'Electrical assemblies, harness routing, networking, flattening, and detailing for cabins & harvesters.' },
-    { name: 'DFA Lite Team', count: 5, scope: 'Customer-end model modifications, engineering updates, and rejection corrections.' },
+    { name: 'DFA Lite Team', count: 5, scope: 'Model changes, engineering updates and fixes for customers.' },
   ],
-  npdNote: 'NPD & R&D support covers Maxi Cabin, Tele Handler, Smart Skid, and aesthetics of bumpers, canopies, and bonnets from concept to end-product design.',
+  npdNote: 'New product and research work covers the Maxi Cabin, Tele Handler, Smart Skid and the look of bumpers, canopies and bonnets, from idea to final design.',
 } as const
 
 export interface ExpandedIndustry {
@@ -398,7 +387,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Automotive',
     group: 'mobility',
     capabilities: 'Design, analysis, NPD, telematics, ADAS, AUTOSAR, HMI',
-    summary: 'Engineering and recruitment support spanning body-in-white, interiors/exteriors, EV systems, wiring harnesses, and embedded vehicle software.',
+    summary: 'Engineering and hiring support for vehicle bodies, interiors and exteriors, electric vehicle systems, wiring and vehicle software.',
     skills: ['Mechanical Engineering', 'Design & Development', 'Modelling & Detailing', 'Wiring Harness', 'CAE Engineering', 'ADAS / AUTOSAR / HMI'],
     image: 'industry-automotive.webp',
   },
@@ -407,7 +396,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Aerospace',
     group: 'mobility',
     capabilities: 'Concept design, structures & interior engineering, avionics, manufacturing support',
-    summary: 'Precision talent and engineering support across airframe structures, engines, cabin interiors, stress engineering, and avionics.',
+    summary: 'Engineering and hiring support for aircraft frames, engines, cabin interiors, strength analysis and aircraft electronics.',
     skills: ['Design & Development', 'Modelling & Detailing', 'Wiring Harness', 'CAE Engineering', 'Structural / Stress Analysis', 'Cabin Design'],
     image: 'industry-aerospace.webp',
   },
@@ -416,7 +405,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Agriculture Machinery',
     group: 'mobility',
     capabilities: 'Design, analysis, system integration, hydraulics, pneumatics, attachments',
-    summary: 'Supporting tractors, combine harvesters, hydraulic attachments, cabins, and smart agri-equipment through CAD/CAE and dedicated ODC teams.',
+    summary: 'Supporting tractors, combine harvesters, hydraulic attachments, cabins, and smart agri-equipment through CAD/CAE and dedicated teams.',
     skills: ['Engineering & Technical Design', 'Hydraulics & Pneumatics', 'Cabin & Sheetmetal Assemblies', 'Manufacturing Support'],
     image: 'industry-agriculture-machinery.webp',
   },
@@ -425,7 +414,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Locomotives',
     group: 'mobility',
     capabilities: 'Tool design, concept design, analysis, jigs & fixtures, structures & interiors',
-    summary: 'Railway engineering and workforce support spanning rolling-stock structures, interiors, tooling, and project execution.',
+    summary: 'Railway engineering and hiring support for train structures, interiors, tools and projects.',
     skills: ['Concept & Tool Design', 'Jigs & Fixtures', 'Structural Analysis', 'Interior Engineering'],
     image: 'industry-locomotives.webp',
   },
@@ -434,7 +423,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Mining & Construction',
     group: 'heavy-energy',
     capabilities: 'Design, analysis, NPD, CPD, vehicle engineering, telematics, fleet management',
-    summary: 'Heavy earthmoving, excavation, and autonomous haulage machinery engineering paired with specialized staffing support.',
+    summary: 'Engineering and staffing for earth-moving, digging and self-driving haul machines.',
     skills: ['Subsystem Design', 'Hydraulic Routing', 'Harness Routing', 'CAE & Reverse Engineering'],
     image: 'industry-mining-and-construction.webp',
     detailLink: '/heavy-machinery',
@@ -444,7 +433,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Heavy Engineering',
     group: 'heavy-energy',
     capabilities: 'Design, analysis, NPD, CPD, tool design, SPM & industrial machines',
-    summary: 'Large-scale industrial equipment, castings, forgings, weldments, special-purpose machines, jigs, and fixtures.',
+    summary: 'Large industrial machines, cast, forged and welded parts, special machines, jigs and fixtures.',
     skills: ['Design & Development', 'Modelling & Detailing', 'Wiring Harness', 'CAE Engineering', 'Tool Design', 'Jigs & Fixtures', 'SPM / Industrial Machines'],
     image: 'industry-heavy-engineering.webp',
     detailLink: '/heavy-machinery',
@@ -454,7 +443,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Oil & Gas',
     group: 'heavy-energy',
     capabilities: 'Structural engineering, design analysis, stress engineering, piping, test solutions',
-    summary: 'Specialized engineering and staffing for upstream/downstream piping design, plant maintenance, stress analysis, and instrumentation.',
+    summary: 'Engineering and staffing for oil and gas piping design, plant upkeep, strength analysis and instruments.',
     skills: ['Piping E3D Design', 'Process Engineering', 'Plant Maintenance', 'SP3D / FEA', 'Administration', 'Instrumentation'],
     image: 'industry-oil-and-gas.webp',
   },
@@ -472,7 +461,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Defence',
     group: 'heavy-energy',
     capabilities: 'Electronic warfare systems, system integration, simulators, test solutions, SCM',
-    summary: 'High-reliability specialized engineering, system integration, test rigs, and supply chain roles for defence programs.',
+    summary: 'Reliable engineering, system setup, test equipment and supply chain roles for defence projects.',
     skills: ['Electronic Warfare Systems', 'System Integration', 'Simulators & Test Solutions', 'Supply Chain Management'],
     image: 'industry-defence.webp',
   },
@@ -481,16 +470,16 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Industrial & Manufacturing',
     group: 'heavy-energy',
     capabilities: 'Production engineering, manufacturing operations, automation, quality, PLM',
-    summary: 'Operational and engineering talent keeping modern production floors efficient, compliant, and digitally connected.',
+    summary: 'People who keep modern factories efficient, safe and digitally connected.',
     skills: ['Production Engineer', 'Manufacturing Engineer', 'Quality Controller', 'PLM'],
-    image: 'staffing-shop-floor.webp',
+    image: 'industry-manufacturing.webp',
   },
   {
     slug: 'it-networking',
     name: 'IT & Networking',
     group: 'tech-infra',
     capabilities: 'Software development, cloud technologies, data analytics, data science, networking',
-    summary: 'Connecting enterprises with skilled full-stack developers, cloud engineers, data specialists, and network architects.',
+    summary: 'We connect companies with skilled full-stack developers, cloud engineers, data experts and network designers.',
     skills: ['Full Stack Developer', 'Cloud Technologies', 'Data Analytics', 'Data Science', 'Networking & Testing'],
     image: 'home-cad-workstation.webp',
   },
@@ -499,16 +488,16 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     name: 'Civil & Construction',
     group: 'tech-infra',
     capabilities: 'Structural engineering, interior & exterior design, inspection, infrastructure',
-    summary: 'Supported through both SAN staffing and SAN Planners & Building Designs across structural and urban infrastructure projects.',
+    summary: 'Handled by SAN staffing and SAN Planners & Building Designs for building and city infrastructure projects.',
     skills: ['Structural Engineer', 'Interior & Exterior', 'Inspection Engineer', 'Infrastructure'],
-    image: 'office-coimbatore.webp',
+    image: 'industry-mining-and-construction.webp',
   },
   {
     slug: 'electrical-embedded',
     name: 'Electrical & Embedded Systems',
     group: 'tech-infra',
     capabilities: 'Harness & routing, design architecture, electrical schematics, embedded firmware',
-    summary: 'Cross-sector specialists bridging mechanical CAD packaging with electrical schematics, harnesses, and embedded firmware.',
+    summary: 'Experts who work across mechanical CAD, electrical drawings, wiring and embedded software.',
     skills: ['Harness & Routing', 'Design Architect', 'Electrical Schematic', 'Electrical Drawing'],
     image: 'training-workstations.webp',
   },
@@ -516,7 +505,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
 
 export const careerFaqs = [
   {
-    q: 'What types of job opportunities are available through SAN Engineering Solutions?',
+    q: 'What kinds of jobs can I find through SAN Engineering Solutions?',
     a: 'We recruit across Mechanical Engineering, Information Technology, Embedded Engineering, SAP, IT Infrastructure, Electrical Engineering, Manufacturing & Industrial functions, and Civil & Construction. Openings depend on active client requirements.',
   },
   {
@@ -529,11 +518,11 @@ export const careerFaqs = [
   },
   {
     q: 'Can I submit my resume even if no specific opening is listed?',
-    a: 'Yes. We hire year-round for upcoming OEM and onsite programs. Submitting your resume puts your profile in front of our recruiters for matching roles as they open.',
+    a: 'Yes. We hire all year for upcoming client projects. Send your resume and our recruiters will match you when roles open.',
   },
   {
     q: 'Can fresh graduates apply for opportunities?',
-    a: 'Yes, opportunities for fresh graduates depend on client requirements and eligibility criteria. Freshers can also upskill through our certified training division for CAD, VLSI, embedded, and full-stack readiness.',
+    a: 'Yes, it depends on client needs and eligibility. Freshers can also learn CAD, VLSI, embedded and full-stack skills through our certified training.',
   },
   {
     q: 'What information should I include in my resume?',
@@ -541,15 +530,15 @@ export const careerFaqs = [
   },
   {
     q: 'What is the selection process?',
-    a: 'Typically four phases: initial profile screening, TA Lead evaluation, technical SME assessment, and client interview rounds — followed by background verification (BGV) and onboarding.',
+    a: 'Usually four steps: profile check, hiring lead review, technical test and client interviews, followed by a background check and joining.',
   },
   {
     q: 'Can I apply for more than one technical domain?',
-    a: 'Yes. Let our recruitment team know your overlapping strengths in your resume or submission; we evaluate fit across every relevant active position.',
+    a: 'Yes. Mention your other skills in your resume. We check you against every suitable open role.',
   },
   {
     q: 'How will I know if my profile has been shortlisted?',
-    a: 'Our recruitment team contacts shortlisted candidates directly by phone or email with interview schedules and next-step details.',
+    a: 'Our hiring team calls or emails selected candidates with interview times and next steps.',
   },
   {
     q: 'How can I contact the recruitment team?',

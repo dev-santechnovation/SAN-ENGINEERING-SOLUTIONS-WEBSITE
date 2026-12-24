@@ -10,22 +10,21 @@ import { primaryCta } from '../content/site'
 import { Button, TextLink } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
 import { AssemblyScene3D } from '../components/three/AssemblyScene3D'
-import { BeforeAfterSlider } from '../components/fx/BeforeAfterSlider'
 
 const OFFERINGS = [
   {
     title: 'Engineering Data Conversions',
-    desc: 'Convert 2D legacy prints, scans, PDFs, and neutral files into editable, constrained 3D parametric models and associative drawings.',
+    desc: 'Turn old 2D drawings, scans, PDFs and common file types into editable 3D models and linked drawings.',
     items: ['2D-to-3D parametric rebuild', 'Paper / TIFF / PDF digitization', 'Associative BOM & drawing updates'],
   },
   {
     title: 'Legacy Migration',
-    desc: 'Move complete assemblies, design trees, and historical CAD libraries cleanly from one CAD/PLM platform to another without losing design intent.',
-    items: ['Cross-CAD platform migration', 'Feature history & constraint retention', 'PLM vault ingestion readiness'],
+    desc: 'Move full assemblies and old CAD libraries from one CAD/PLM software to another without losing the design logic.',
+    items: ['Cross-CAD platform migration', 'Design history and rules are kept', 'Ready to load into PLM'],
   },
   {
     title: 'Data Clean-up',
-    desc: 'Resolve duplicates, broken links, missing metadata, non-standard layers, and geometry errors so teams work from one clean source of truth.',
+    desc: 'Fix duplicates, broken links, missing details and shape errors so your team works from one clean set of files.',
     items: ['Geometry healing & standardization', 'Layer, title-block & BOM cleanup', 'Duplicate & revision deduplication'],
   },
 ] as const
@@ -34,10 +33,10 @@ const SOURCES = ['2D Paper / PDF / TIFF', 'AutoCAD DWG / DXF', 'Legacy IGES / ST
 const TARGETS = ['CATIA V5 / 3DEXPERIENCE', 'Siemens NX', 'PTC Creo', 'SolidWorks', 'Teamcenter PLM'] as const
 
 const WORKFLOW = [
-  { label: 'Stage 01', title: 'Audit & Indexing', summary: 'Catalog legacy prints, part counts, CAD versions, tolerances, and target standards.' },
-  { label: 'Stage 02', title: 'Parametric Rebuild', summary: 'Reconstruct clean, editable 3D solid/surface models with proper design intent.' },
-  { label: 'Stage 03', title: 'Validation & QA', summary: 'Overlay checks, mass-property comparison, GD&T audit, and interference validation.' },
-  { label: 'Stage 04', title: 'Clean Delivery', summary: 'Deliver validated native CAD models, 2D drawings, STEP files, and BOM metadata.' },
+  { label: 'Stage 01', title: 'Audit & Indexing', summary: 'List old drawings, part counts, CAD versions, size limits and target standards.' },
+  { label: 'Stage 02', title: 'Parametric Rebuild', summary: 'Rebuild clean, editable 3D models that keep the design logic.' },
+  { label: 'Stage 03', title: 'Validation & QA', summary: 'Compare, check weight and size, review GD&T and find parts that clash.' },
+  { label: 'Stage 04', title: 'Clean Delivery', summary: 'Give you checked CAD models, 2D drawings, STEP files and parts list data.' },
 ] as const
 
 export default function DataConversion() {
@@ -50,21 +49,13 @@ export default function DataConversion() {
       <PageHero
         variant="wire" accent="#00d4ff"
         crumb="Data Conversion"
-        trail={{ label: 'Services', to: '/engineering-services' }}
         eyebrow="Engineering Services"
         title={<>Data Conversion</>}
-        text={<>To streamline internal operations and communications, SAN Engineering Solutions converts 2D legacy prints into 3D parametric models and migrates assemblies across major CAD platforms.</>}
+        text={<>We turn old 2D drawings into 3D models and move assemblies between major CAD software, to make your work and communication easier.</>}
         image="industry-aerospace.webp"
         aside={
           <div className="overflow-hidden rounded-[6px] border border-white/15 bg-white/[0.06] p-2">
-            <BeforeAfterSlider
-              src="/images/hero-drawing-to-machine.webp"
-              beforeSrc="/images/hero-drawing-to-machine-wireframe.webp"
-              alt="Legacy 2D CAD drawing converting to a parametric 3D assembly"
-              leftLabel="Legacy 2D Print"
-              rightLabel="3D Parametric Model"
-              className="!rounded-[6px]"
-            />
+            <img src="/images/office-coimbatore-hall.webp" alt="Workstations at the SAN Coimbatore office" loading="lazy" className="aspect-video w-full object-cover rounded-[6px]" />
           </div>
         }
       >
@@ -75,8 +66,8 @@ export default function DataConversion() {
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="01 / Offerings"
-            title="Modernize legacy engineering archives"
+            eyebrow="Offerings"
+            title="Update old engineering records"
           />
           <MotionList className="mt-10 grid gap-6 lg:grid-cols-3">
             {OFFERINGS.map((o, i) => (
@@ -101,9 +92,9 @@ export default function DataConversion() {
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="02 / Migration Matrix"
-            title="Cross-platform CAD conversion path"
-            text="Select your source format and target CAD/PLM system to preview a migration path."
+            eyebrow="Migration Matrix"
+            title="Moving files between CAD software"
+            text="Select your current file type and target CAD/PLM system to see how the move works."
           />
           <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-2 lg:col-span-4">
@@ -128,7 +119,7 @@ export default function DataConversion() {
                 <ArrowRight className="h-4 w-4 text-blue" />
                 <span className="text-blue">{TARGETS[tgtIdx]}</span>
               </p>
-              <p className="mt-3 text-xs text-steel">Full feature intent, GD&amp;T &amp; BOM validation included.</p>
+              <p className="mt-3 text-xs text-steel">Design features, GD&T and parts list checks included.</p>
             </div>
             <div className="space-y-2 lg:col-span-4">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-steel">Target Platform</p>
@@ -152,7 +143,7 @@ export default function DataConversion() {
       <section className="draft-grid border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap">
           <SectionHeading
-            eyebrow="03 / Quality Assurance"
+            eyebrow="Quality Assurance"
             title="Accurate conversion workflow"
           />
           <div className="mt-10">
@@ -164,7 +155,7 @@ export default function DataConversion() {
               <p className="eyebrow">Validation Preview</p>
               <h3 className="mt-2 text-2xl font-bold text-ink">Inspect migrated 3D assemblies</h3>
               <p className="mt-3 text-sm text-steel">
-                Orbit, explode, and verify wireframe topology inside our live CAD assembly viewport before release.
+                Turn, pull apart and check the 3D model in our viewer before release.
               </p>
               <p className="mt-6"><TextLink to="/heavy-machinery">Explore Heavy Machinery</TextLink></p>
             </div>
@@ -177,8 +168,8 @@ export default function DataConversion() {
 
       <CTABand
         eyebrow="Legacy Migration"
-        title="Ready to digitize legacy CAD archives?"
-        text="Send a sample drawing count and target CAD platform for a structured migration quote."
+        title="Ready to turn old CAD files into digital models?"
+        text="Tell us the number of drawings and the target CAD software to get a price."
         primaryLabel="Discuss a project"
         primaryTo={primaryCta.to}
         secondaryLabel="Heavy Machinery"

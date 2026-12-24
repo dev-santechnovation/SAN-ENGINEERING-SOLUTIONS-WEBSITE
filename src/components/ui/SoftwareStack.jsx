@@ -10,7 +10,7 @@ const STACK_CATEGORIES = [
     label: 'CAD & Modelling',
     heading: 'Multi-CAD design, routing & legacy conversion platforms',
     summary:
-      'Engineering delivery and candidate deployment across the primary mechanical and electrical CAD systems used by automotive, aerospace, and heavy machinery OEMs.',
+      'We do design work and place engineers on the main mechanical and electrical CAD software used by car, aircraft and heavy machine makers.',
     tools: [
       { name: 'PTC Creo', scope: 'Casting, sheetmetal, hydraulics routing & wiring harness' },
       { name: 'CATIA V5 / 3DEXPERIENCE', scope: 'Interior/exterior trims, surfacing & harness' },
@@ -27,7 +27,7 @@ const STACK_CATEGORIES = [
     label: 'CAE & Simulation',
     heading: 'Virtual validation, optimization & testing workflows',
     summary:
-      'Analytical engineering that validates structural integrity, thermal behavior, and kinematics before physical prototyping.',
+      'Engineering analysis that checks strength, heat and movement before a real sample is made.',
     tools: [
       { name: 'Linear & Non-Linear FEA', scope: 'Structural stress, load & fatigue validation' },
       { name: 'CFD & Fluid Flow', scope: 'Thermal management & fluid conveyance analysis' },
@@ -44,7 +44,7 @@ const STACK_CATEGORIES = [
     label: 'Embedded & Controls',
     heading: 'Firmware, automotive software & hardware engineering',
     summary:
-      'Technical engineering and recruitment specialists covering embedded systems, vehicle electronics, PCB design, and connected IoT analytics.',
+      'Engineering and hiring experts for embedded systems, vehicle electronics, PCB design and IoT data.',
     tools: [
       { name: 'Embedded C / C++', scope: 'Firmware & microcontroller software development' },
       { name: 'AUTOSAR', scope: 'Automotive software architecture & integration' },
@@ -61,7 +61,7 @@ const STACK_CATEGORIES = [
     label: 'PLM, SAP & IT',
     heading: 'Enterprise engineering data, ERP & software stacks',
     summary:
-      'End-to-end PLM migration, SAP functional/technical talent, and enterprise software engineering across client delivery centres.',
+      'Moving to new PLM systems, SAP experts and business software development for our clients.',
     tools: [
       { name: 'Teamcenter PLM', scope: 'Implementation, migration & vault readiness' },
       { name: 'Legacy Data Migration', scope: '2D-to-3D rebuild, CATIA V4 & IGES/STEP' },
@@ -87,11 +87,11 @@ export function SoftwareStack({ bg = 'bg-white' }) {
   return (
     <section className={`border-b border-rule ${bg} py-12 lg:py-16`}>
       <div className="wrap">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col items-center gap-6">
           <SectionHeading
             eyebrow="Software &amp; Platform Matrix"
             title="Tools, simulation &amp; enterprise platforms we work on"
-            text="Multi-CAD, CAE, embedded, PLM, SAP, and IT capabilities reflected across our engineering delivery and technical recruitment teams."
+            text="The CAD, CAE, embedded, PLM, SAP and IT tools our engineering and hiring teams know."
           />
 
           <div className="inline-flex flex-wrap rounded-[5px] border border-rule bg-slate-bg p-1" role="tablist" aria-label="Technical platform categories">
@@ -104,7 +104,7 @@ export function SoftwareStack({ bg = 'bg-white' }) {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setActiveId(cat.id)}
-                  className={`relative rounded-[4px] px-4 py-2 text-[13.5px] font-bold transition-colors ${
+                  className={`relative rounded-[4px] px-4 py-2 text-[15px] font-bold transition-colors ${
                     on ? 'text-white' : 'text-steel hover:text-ink'
                   }`}
                 >
@@ -142,7 +142,7 @@ export function SoftwareStack({ bg = 'bg-white' }) {
                 </div>
                 <Link
                   to={current.ctaTo}
-                  className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-bold text-blue transition-colors hover:text-navy"
+                  className="mt-6 inline-flex items-center gap-2 text-[15px] font-bold text-blue transition-colors hover:text-navy"
                 >
                   {current.ctaLabel}
                   <ArrowRight className="h-4 w-4" />
@@ -159,7 +159,7 @@ export function SoftwareStack({ bg = 'bg-white' }) {
                       <Check className="h-4 w-4 shrink-0 text-blue" />
                       {tool.name}
                     </p>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-steel">{tool.scope}</p>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-steel">{tool.scope}</p>
                   </li>
                 ))}
               </ul>
@@ -168,7 +168,7 @@ export function SoftwareStack({ bg = 'bg-white' }) {
         </div>
 
         <p className="mt-3 text-xs text-steel">
-          Note: Platforms listed reflect SAN Engineering Solutions&apos; engineering delivery, conversion, training, and staffing skill coverage (not vendor reseller endorsements).
+          Note: these are tools we work with and train on. We do not sell them and are not endorsed by their makers.
         </p>
       </div>
     </section>

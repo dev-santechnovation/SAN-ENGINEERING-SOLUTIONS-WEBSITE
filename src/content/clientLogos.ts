@@ -32,7 +32,7 @@ export const clientLogoEntries: Record<string, ClientLogoEntry> = {
   Motherson: { src: '/logos/motherson.png', withLabel: true, label: 'Motherson' },
   'Hinduja Tech': { src: '/logos/hinduja-tech.png', withLabel: true, label: 'Hinduja Tech' },
   AXISCADES: { src: '/logos/axiscades.png', withLabel: true, label: 'AXISCADES' },
-  TAFE: { src: '/logos/tafe.webp' },
+  TAFE: { src: '/logos/tafe.png' },
   'Onward Technologies': { src: '/logos/onward-technologies.png' },
   'Quest Global': { src: '/logos/quest-global.png' },
   GGS: { src: '/logos/ggs.png' },

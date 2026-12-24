@@ -14,10 +14,14 @@ import Staffing from './pages/Staffing'
 import Training from './pages/Training'
 import Industries from './pages/Industries'
 import HeavyMachinery from './pages/HeavyMachinery'
+import Odc from './pages/Odc'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Careers from './pages/Careers'
+import Projects from './pages/Projects'
 import NotFound from './pages/NotFound'
+import Blogs from './pages/Blogs'
+import BlogPost from './pages/BlogPost'
 const Admin = lazy(() => import('./pages/Admin'))
 
 export default function App() {
@@ -37,10 +41,15 @@ export default function App() {
             <Route path="staffing-solutions" element={<Staffing />} />
             <Route path="training-services" element={<Training />} />
             <Route path="industries" element={<Industries />} />
+            <Route path="odc" element={<Odc />} />
             <Route path="heavy-machinery" element={<HeavyMachinery />} />
             <Route path="about-us" element={<About />} />
             <Route path="contact-us" element={<Contact />} />
             <Route path="careers" element={<Careers />} />
+            <Route path="products" element={<Projects type="Product" />} />
+            <Route path="projects" element={<Projects type="Project" />} />
+            <Route path="blogs" element={<Blogs />} />
+            <Route path="blogs/:slug" element={<BlogPost />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

@@ -341,7 +341,7 @@ export function AssemblyScene3D({ className = '' }: Props) {
 
   return (
     <div className={`relative flex flex-col overflow-hidden border border-rule bg-[#10203a] ${className}`}>
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#0d1c33] px-4 py-2.5 text-[11px] font-medium uppercase tracking-wider text-white/75">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#0d1c33] px-4 py-2.5 text-[13px] font-medium uppercase tracking-wider text-white/75">
         <span className="font-mono">3D Assembly Viewer · Drag to Orbit</span>
         <span className="text-[#7cc4ec]">Interactive CAD</span>
       </div>
@@ -352,7 +352,7 @@ export function AssemblyScene3D({ className = '' }: Props) {
       />
 
       <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0d1c33] px-4 py-3 text-white">
-        <label className="flex min-w-[160px] flex-1 items-center gap-3 text-[11px] font-semibold uppercase tracking-wider text-white/80">
+        <label className="flex min-w-[160px] flex-1 items-center gap-3 text-[13px] font-semibold uppercase tracking-wider text-white/80">
           <Layers className="h-3.5 w-3.5 shrink-0 text-[#7cc4ec]" />
           <span className="shrink-0">Explode</span>
           <input
@@ -370,7 +370,7 @@ export function AssemblyScene3D({ className = '' }: Props) {
           <button
             type="button"
             onClick={() => setWireframe((w) => !w)}
-            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide transition ${
+            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[13px] font-semibold uppercase tracking-wide transition ${
               wireframe ? 'border-[#007ac3] bg-[#007ac3] text-white' : 'border-white/20 text-white/80 hover:bg-white/10'
             }`}
           >
@@ -380,7 +380,7 @@ export function AssemblyScene3D({ className = '' }: Props) {
           <button
             type="button"
             onClick={() => setAutoSpin((s) => !s)}
-            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide transition ${
+            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-[13px] font-semibold uppercase tracking-wide transition ${
               autoSpin ? 'border-[#007ac3] bg-[#007ac3] text-white' : 'border-white/20 text-white/80 hover:bg-white/10'
             }`}
           >

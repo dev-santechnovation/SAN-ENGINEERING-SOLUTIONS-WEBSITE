@@ -20,10 +20,10 @@ export class ErrorBoundary extends Component {
         <section className="on-navy flex min-h-[60vh] flex-col items-center justify-center bg-navy px-6 py-20 text-center text-white">
           <p className="eyebrow">Something went wrong</p>
           <h1 className="mt-3 !text-3xl font-extrabold !text-white">
-            We hit an unexpected display error
+            Something went wrong on this page
           </h1>
           <p className="mt-3 max-w-md text-[15px] text-white/80">
-            Reload the page or return to the homepage to continue exploring SAN Engineering Solutions.
+            Reload the page or go back to the home page.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <button
