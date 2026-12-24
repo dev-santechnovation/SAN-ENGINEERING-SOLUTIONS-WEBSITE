@@ -1,50 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, FileSearch, Package, ShieldCheck, FolderInput } from 'lucide-react'
+import { ConversionModels } from './ConversionModels'
 import { SOURCES, TARGETS, WORKFLOW } from '../../content/engineeringDetails'
 
 const ICONS = [FileSearch, Package, ShieldCheck, FolderInput]
-const HOLES = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ((i * 45 + 22.5) * Math.PI) / 180)
-
-/** The old 2D drawing of a flange. */
-function Drawing() {
-  return (
-    <svg viewBox="0 0 250 250" className="h-auto w-[46%] max-w-[240px]" fill="none" stroke="#7cc7ff" strokeWidth="1.5" aria-hidden="true">
-      {[91, 50, 30].map((r) => <circle key={r} cx="115" cy="115" r={r} />)}
-      <circle cx="115" cy="115" r="69" strokeDasharray="7 5" strokeWidth="1" />
-      {HOLES.map((a) => <circle key={a} cx={115 + 69 * Math.cos(a)} cy={115 + 69 * Math.sin(a)} r="10" />)}
-      <path d="M3 115H227M115 3V227" strokeDasharray="16 4 3 4" strokeWidth="1" />
-      <path d="M150 80L200 14H234" />
-      <path d="M24 115V226M206 115V226M24 220H206M32 216L24 220L32 224M198 216L206 220L198 224" strokeWidth="1.2" />
-    </svg>
-  )
-}
-
-/** The same flange as a 3D part. */
-function Part() {
-  return (
-    <svg viewBox="0 0 230 190" className="h-auto w-[46%] max-w-[240px]" aria-hidden="true">
-      <defs>
-        <linearGradient id="dc-side" x1="0" x2="1">
-          <stop offset="0" stopColor="#3f7fb8" /><stop offset=".3" stopColor="#d4efff" /><stop offset=".65" stopColor="#5f9bd0" /><stop offset="1" stopColor="#1f5a94" />
-        </linearGradient>
-        <linearGradient id="dc-top" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e6f6ff" /><stop offset="1" stopColor="#6fa8da" />
-        </linearGradient>
-      </defs>
-      <g transform="rotate(-12 115 95)" stroke="#d9f1ff" strokeWidth="1.2">
-        <path d="M10 92V118A105 62 0 0 0 220 118V92Z" fill="url(#dc-side)" />
-        <ellipse cx="115" cy="92" rx="105" ry="62" fill="url(#dc-top)" />
-        {[[45, 76], [46, 117], [88, 140], [146, 140], [188, 117], [188, 70]].map(([x, y]) => (
-          <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="11" ry="7" fill="#10365f" />
-        ))}
-        <path d="M58 58V90A57 34 0 0 0 172 90V58Z" fill="url(#dc-side)" />
-        <ellipse cx="115" cy="58" rx="57" ry="34" fill="url(#dc-top)" />
-        <ellipse cx="115" cy="58" rx="34" ry="20" fill="#10365f" />
-      </g>
-    </svg>
-  )
-}
-
 function Formats({ tag, title, items }: { tag: string; title: string; items: readonly string[] }) {
   return (
     <div className="text-center lg:text-left">
@@ -75,13 +34,7 @@ export function DataConversionPanel() {
         <div aria-hidden="true" className="absolute inset-0 opacity-[.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(55%_80%_at_50%_50%,#000,transparent)]" />
         <div className="relative grid items-center gap-10 px-6 py-10 lg:grid-cols-[1fr_2.3fr_1fr] lg:px-14">
           <Formats tag="From" title="Source formats" items={SOURCES} />
-          <div className="flex items-center justify-center gap-3 lg:order-none">
-            <Drawing />
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber text-ink">
-              <ArrowRight className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <Part />
-          </div>
+          <ConversionModels />
           <Formats tag="To" title="Target platforms" items={TARGETS} />
         </div>
       </motion.div>
