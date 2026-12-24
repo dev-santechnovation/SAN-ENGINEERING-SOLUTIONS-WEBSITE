@@ -1,6 +1,6 @@
 # Deploying the SAN Engineering Solutions website
 
-Ubuntu VPS, Nginx in front, PM2 running the Node/Express API (which also serves the build), MongoDB for data, Certbot for SSL.
+Ubuntu server (your own physical machine or a VPS), Nginx in front, PM2 running the Node/Express API (which also serves the build), MongoDB for data, Certbot for SSL.
 
 MongoDB: use a free MongoDB Atlas cluster (allow the server's IP) or install MongoDB on the VPS. Put the connection string in `MONGODB_URI`.
 
@@ -8,7 +8,7 @@ MongoDB: use a free MongoDB Atlas cluster (allow the server's IP) or install Mon
 
 ```bash
 sudo apt update && sudo apt install -y nginx certbot python3-certbot-nginx git
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash - && sudo apt install -y nodejs
 sudo npm i -g pm2
 ```
 
@@ -19,7 +19,7 @@ sudo mkdir -p /var/www/san && sudo chown $USER /var/www/san
 git clone <your-repo-url> /var/www/san && cd /var/www/san
 npm ci
 cp .env.example .env && nano .env      # MONGODB_URI, ADMIN_TOKEN, optional SMTP_* and MAIL_TO
-npm run build                           # type check, build, prerender the eight pages into dist/
+npm run build                           # type check, build, prerender all pages into dist/
 ```
 
 `.env` stays on the server. It is git-ignored and never goes into frontend code.
@@ -54,15 +54,33 @@ sudo certbot --nginx -d sanengineeringsolutions.com -d www.sanengineeringsolutio
 sudo certbot renew --dry-run
 ```
 
-## 6. Releasing an update
+## 6. Releasing an update by hand
 
 ```bash
-cd /var/www/san && git pull && npm ci && npm run build && pm2 restart san-api
+bash /var/www/san/deploy/deploy.sh
 ```
+
+## 7. Automatic deployment (CI/CD)
+
+Every push to `main` runs lint, build and API tests on GitHub. When automatic deployment is on, the server then releases that code itself. The server connects out to GitHub, so no SSH port has to be opened.
+
+Do sections 1 to 5 first, then on the server:
+
+1. Run everything as one normal user (not root): the app folder, PM2 and the runner.
+2. The repository is private. Give the server read access with a deploy key: `ssh-keygen -t ed25519 -f ~/.ssh/san_deploy -N ""`, add `~/.ssh/san_deploy.pub` under GitHub > Settings > Deploy keys (read only), add it to `~/.ssh/config` for github.com, and clone with the SSH URL.
+3. GitHub > Settings > Actions > Runners > New self-hosted runner (Linux). Run the commands shown there, add the label `san-web`, then `sudo ./svc.sh install $USER && sudo ./svc.sh start`.
+4. GitHub > Settings > Secrets and variables > Actions > Variables: add `DEPLOY_ENABLED` = `true`.
+
+## Physical server notes
+
+- Ask the internet provider for a static public IP and point the DNS A records to it.
+- On the router, forward ports 80 and 443 to the server, and give the server a fixed local IP.
+- Firewall: `sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable`. Do not open ports 3001 or 27017.
+- Keep the server on a UPS and back up MongoDB regularly (`mongodump`).
 
 ## Checks after launch
 
-- Each of the eight routes loads, with and without a trailing slash; a made-up URL shows the 404 page.
+- Every page in the menu and footer loads, with and without a trailing slash; a made-up URL shows the 404 page.
 - Send a test message from each of the three forms; confirm it appears at `/admin` and (if SMTP is set) the email arrives with Reply-To set to the sender.
 - Sign in at `/admin`, add a job opening, and confirm it shows on `/careers`.
 - `https://www.sanengineeringsolutions.com/sitemap.xml` and `/robots.txt` load.

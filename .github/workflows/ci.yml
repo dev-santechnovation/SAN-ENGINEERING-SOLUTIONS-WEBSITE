@@ -21,3 +21,14 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run test:api
+
+  # Runs on the company server (self-hosted runner). Off until the repository
+  # variable DEPLOY_ENABLED is set to "true". See DEPLOYMENT.md.
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, san-web]
+    concurrency:
+      group: deploy-production
+    steps:
+      - run: bash /var/www/san/deploy/deploy.sh
