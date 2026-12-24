@@ -4,17 +4,9 @@ import { useMotionProfile } from '../../motion/MotionProvider'
 import { SplitReveal } from '../../motion/components/SplitReveal'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 import { MagneticCTA } from '../../motion/components/MagneticCTA'
-import { AnimatedCounter } from '../ui/AnimatedCounter'
 import { MarqueeStrip } from '../ui/MarqueeStrip'
 import { SHOWREEL_TRACKS } from '../../content/showreelTracks'
 
-const STATS = [
-  { value: 2017, grouping: false, label: 'Established in' },
-  { value: 50, suffix: '+', label: 'Recruiters PAN India' },
-  { value: 3.2, decimals: 1, suffix: 'L+', label: 'Candidate profiles' },
-  { value: 257, label: 'Company strength (2023*)' },
-  { value: 2, suffix: ' hrs', label: 'Basic skillset TAT' },
-]
 const TICKER = [
   'Product Development', 'CAD / CAM / CAE', 'Design & Checking', 'Data Conversion', 'Permanent & Contract Staffing',
   'Offshore Delivery Centres', 'Heavy Machinery', 'Automotive & EV', 'Aerospace & Defence', 'Embedded & VLSI Training',
@@ -22,7 +14,7 @@ const TICKER = [
 
 /**
  * Flagship hero. Entrance (GSAP timeline): grid + light → mask-revealed video → masked headline →
- * copy + CTAs → annotations/stats. On scroll the layers separate in depth and the headline exits through a mask.
+ * copy + CTAs → annotations. On scroll the layers separate in depth and the headline exits through a mask.
  */
 export function CinematicHero() {
   const root = useRef<HTMLElement>(null)
@@ -52,7 +44,6 @@ export function CinematicHero() {
       .from(q('copy'), { opacity: 0, y: 28, duration: 0.8 }, 0.75)
       .from(q('cta'), { opacity: 0, y: 24, duration: 0.8, stagger: 0.09 }, 0.85)
       .from(q('note'), { opacity: 0, x: 24, duration: 0.8, stagger: 0.12 }, 0.95)
-      .from(q('stat'), { opacity: 0, y: 30, duration: 0.8, stagger: 0.08 }, 1.0)
       .from(q('scroll'), { opacity: 0, duration: 0.8 }, 1.4)
 
     if (!full) return
@@ -64,7 +55,6 @@ export function CinematicHero() {
     gsap.to(q('headline'), { yPercent: -16, clipPath: 'inset(0 0 62% 0)', ease: 'none', scrollTrigger: { ...st, end: '70% top' } })
     gsap.to(q('copyWrap'), { yPercent: -28, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '60% top' } })
     gsap.to(q('notes'), { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '55% top' } })
-    gsap.to(q('stats'), { yPercent: 40, ease: 'none', scrollTrigger: st })
 
     // ---- pointer depth ----
     const el = root.current!
@@ -144,20 +134,8 @@ export function CinematicHero() {
           ))}
         </ul>
 
-        {/* stats + scroll cue */}
-        <div data-h="stats" className="relative z-10 border-t border-white/12 bg-midnight/55 backdrop-blur-sm">
-          <div className="mx-auto grid max-w-[1320px] grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-            {STATS.map((s, i) => (
-              <div key={s.label} data-h="stat" className={`px-5 py-5 sm:px-8 ${i > 0 ? 'lg:border-l lg:border-white/10' : ''}`}>
-                <div className="font-display text-3xl font-extrabold text-white sm:text-4xl">
-                  <AnimatedCounter {...s} />
-                </div>
-                <div className="mono-label mt-1 text-[12px] text-cyan">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div data-h="scroll" aria-hidden="true" className="absolute bottom-[132px] left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
+        {/* scroll cue */}
+        <div data-h="scroll" aria-hidden="true" className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
           <span className="mono-label text-[12px] text-white/80">Scroll</span>
           <span className="relative h-10 w-px overflow-hidden bg-white/20"><i className="absolute inset-x-0 top-0 h-4 animate-[scrollcue_1.8s_ease-in-out_infinite] bg-cyan" /></span>
         </div>
