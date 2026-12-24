@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown, Menu, X, Search, Compass, Layers, ShieldCheck, ArrowLeftRight, ArrowRight, Users } from 'lucide-react'
+import { ChevronDown, Menu, X, Search } from 'lucide-react'
 import { primaryCta } from '../content/site'
 import { Button } from './Button'
 import { MagneticButton } from './ui/MagneticButton'
@@ -9,17 +9,9 @@ import { CommandSearch } from './ui/CommandSearch'
 import { useSiteContent } from '../lib/siteContent'
 import { getLenis } from '../motion/MotionProvider'
 
-const ENGINEERING_MENU = [
-  { icon: Compass, label: 'Engineering Services', desc: 'CAD, CAM, CAE, embedded & PLM', to: '/engineering-services', img: 'home-cad-workstation.webp' },
-  { icon: Layers, label: 'Product Development', desc: 'Concept, CAD, CAE, VAVE & GD&T', to: '/product-development', img: 'office-coimbatore-hall.webp' },
-  { icon: ShieldCheck, label: 'Design & Support', desc: 'Castings, sheetmetal, harness & QA', to: '/design-support', img: 'home-cad-workstation.webp' },
-  { icon: ArrowLeftRight, label: 'Data Conversion', desc: '2D-to-3D migration & data clean-up', to: '/data-conversion', img: 'industry-aerospace.webp' },
-  { icon: Users, label: 'Offshore Development Centre (ODC)', desc: 'Dedicated engineering teams for your projects', to: '/odc', img: 'workforce.webp' },
-] as const
-
 const TOP_NAV = [
   { label: 'About', to: '/about-us' },
-  { label: 'Engineering', to: '/engineering-services', kind: 'eng' as const },
+  { label: 'Engineering', to: '/engineering-services' },
   { label: 'Workforce', to: '/staffing-solutions' },
   { label: 'Training', to: '/training-services' },
   { label: 'Industries', to: '/industries' },
@@ -41,8 +33,7 @@ export function Header() {
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
-  const [menu, setMenu] = useState<'eng' | 'work' | null>(null)
-  const [prev, setPrev] = useState(0)
+  const [menu, setMenu] = useState<'work' | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
@@ -84,7 +75,7 @@ export function Header() {
     return () => { getLenis()?.start(); document.body.style.overflow = prevOv }
   }, [open])
 
-  const openMenu = (m: 'eng' | 'work') => { window.clearTimeout(closeTimer.current); setMenu(m); setPrev(0) }
+  const openMenu = (m: 'work') => { window.clearTimeout(closeTimer.current); setMenu(m) }
   const scheduleClose = () => { window.clearTimeout(closeTimer.current); closeTimer.current = window.setTimeout(() => setMenu(null), 140) }
 
   const linkCls = 'relative inline-flex items-center gap-1 py-2 text-[15px] font-semibold tracking-[.005em] text-ink transition-colors duration-200 hover:text-blue'
@@ -162,36 +153,12 @@ export function Header() {
               className="absolute inset-x-0 top-full hidden border-t border-rule bg-white shadow-[0_24px_40px_rgba(5,14,28,.14)] nav:block"
             >
               <div className="wrap grid grid-cols-12 gap-8 py-8">
-                {menu === 'eng' ? (
-                  <>
-                    <ul className="col-span-5 space-y-1">
-                      {ENGINEERING_MENU.map((s, i) => (
-                        <li key={s.to}>
-                          <Link to={s.to} onMouseEnter={() => setPrev(i)} onFocus={() => setPrev(i)} className={`group flex items-start gap-4 border-l-2 px-4 py-3 transition ${prev === i ? 'border-amber bg-tint-blue' : 'border-transparent hover:bg-tint-blue'}`}>
-                            <s.icon className="mt-1 h-5 w-5 text-blue" aria-hidden="true" />
-                            <span><span className="block font-display text-lg font-bold text-ink">{s.label}</span><span className="block text-sm text-steel">{s.desc}</span></span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="relative col-span-7 aspect-[16/6.2] overflow-hidden border border-rule">
-                      <AnimatePresence initial={false}>
-                        <motion.img key={prev} src={`/images/${ENGINEERING_MENU[prev].img}`} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" initial={{ clipPath: 'inset(0 0 0 100%)' }} animate={{ clipPath: 'inset(0 0 0 0%)' }} exit={{ opacity: 1 }} transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }} />
-                      </AnimatePresence>
-                      <div className="absolute inset-0 bg-gradient-to-t from-midnight/85 to-transparent" />
-                      <Link to={ENGINEERING_MENU[prev].to} className="absolute bottom-4 left-5 inline-flex items-center gap-2 font-display text-xl font-bold text-white hover:text-amber">{ENGINEERING_MENU[prev].label}<ArrowRight className="h-5 w-5" /></Link>
-                    </div>
-                  </>
-                ) : (
-                  <>
                     {WORK_MENU.map((w) => (
                       <Link key={w.to} to={w.to} className="group col-span-6 flex items-center gap-5 rounded-[14px] border border-rule p-4 transition hover:border-blue hover:bg-tint-blue">
                         <img src={`/images/${w.img}`} alt="" className="h-24 w-40 shrink-0 rounded-[8px] object-cover" />
                         <span><span className="block font-display text-xl font-bold text-ink group-hover:text-blue">{w.label}</span><span className="block text-sm text-steel">{w.desc}</span></span>
                       </Link>
                     ))}
-                  </>
-                )}
               </div>
             </motion.div>
           )}
@@ -217,9 +184,6 @@ export function Header() {
                   <NavLink to={item.to} className={({ isActive }) => `flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold tracking-tight ${isActive ? 'text-blue' : 'text-ink'}`}>
                     <span className="mono-label text-[12px] text-blue">{String(idx + 1).padStart(2, '0')}</span>{item.label}
                   </NavLink>
-                  {'kind' in item && item.kind === 'eng' && (
-                    <div className="mb-3 ml-9 flex flex-col">{ENGINEERING_MENU.slice(1).map((s) => <Link key={s.to} to={s.to} className="flex min-h-10 items-center text-[15px] text-steel">{s.label}</Link>)}</div>
-                  )}
                   {'kind' in item && item.kind === 'work' && (
                     <div className="mb-3 ml-9 flex flex-col">{WORK_MENU.map((w) => <Link key={w.to} to={w.to} className="flex min-h-10 items-center text-[15px] text-steel">{w.label}</Link>)}</div>
                   )}

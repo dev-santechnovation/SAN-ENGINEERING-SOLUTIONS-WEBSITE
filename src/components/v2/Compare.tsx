@@ -8,7 +8,7 @@ import { useGsap } from '../../motion/useGsap'
 import { SplitReveal } from '../../motion/components/SplitReveal'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
-// the offshore centre model has its own page (/odc)
+// the offshore centre model is described on the Engineering page
 const MODELS = staffingModels.filter((m) => m.id !== 'odc')
 
 /** Interactive staffing model comparison: choose up to three of the five models and read them side by side. */

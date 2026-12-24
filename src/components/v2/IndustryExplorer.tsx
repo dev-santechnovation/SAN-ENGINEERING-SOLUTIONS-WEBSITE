@@ -8,9 +8,9 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 const STEP_MS = 3500
 
 const GROUP = {
-  mobility: { accent: '#ff961b', label: 'Mobility & Aero', related: [['Product development', '/product-development'], ['Design & support', '/design-support']] },
+  mobility: { accent: '#ff961b', label: 'Mobility & Aero', related: [['Product development', '/engineering-services#product-development'], ['Design & support', '/engineering-services#design-support']] },
   'heavy-energy': { accent: '#00d4ff', label: 'Heavy, Energy & Defence', related: [['Heavy machinery', '/heavy-machinery'], ['Engineering services', '/engineering-services']] },
-  'tech-infra': { accent: '#7c8cff', label: 'IT, Civil & Embedded', related: [['Engineering services', '/engineering-services'], ['Data conversion', '/data-conversion']] },
+  'tech-infra': { accent: '#7c8cff', label: 'IT, Civil & Embedded', related: [['Engineering services', '/engineering-services'], ['Data conversion', '/engineering-services#data-conversion']] },
 } as const
 
 /**

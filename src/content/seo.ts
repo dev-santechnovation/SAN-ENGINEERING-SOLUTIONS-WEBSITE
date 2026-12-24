@@ -1,6 +1,6 @@
 export type PageKey =
-  | 'home' | 'engineering' | 'productDevelopment' | 'designSupport' | 'dataConversion'
-  | 'staffing' | 'training' | 'industries' | 'heavyMachinery' | 'odc' | 'about' | 'contact' | 'careers' | 'projects' | 'products' | 'blogs'
+  | 'home' | 'engineering'
+  | 'staffing' | 'training' | 'industries' | 'heavyMachinery' | 'about' | 'contact' | 'careers' | 'projects' | 'products' | 'blogs'
 
 export const seo: Record<PageKey, { title: string; description: string; path: string }> = {
   home: {
@@ -12,21 +12,6 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
     path: '/engineering-services',
     title: 'Engineering services: CAD, CAE, embedded, PLM / SAN',
     description: 'Product design, strength and flow analysis, embedded, manufacturing and PLM services from idea to production.',
-  },
-  productDevelopment: {
-    path: '/product-development',
-    title: 'Product Development: Concept, CAD, CAE, GD&T / SAN',
-    description: 'Concept development, reverse engineering, detail engineering, CAD, CAE, VAVE, drawings and dimensional management.',
-  },
-  designSupport: {
-    path: '/design-support',
-    title: 'Design & Support: CAD, Sheetmetal, Harness, Checking / SAN',
-    description: 'Castings, forgings, mechanical structures, electrical schematics, sheetmetal, harnesses, tooling, hydraulics, plastics and design checking.',
-  },
-  dataConversion: {
-    path: '/data-conversion',
-    title: 'Data Conversion: 2D to 3D CAD, Legacy Migration / SAN',
-    description: 'Turn old 2D drawings into 3D models, move CAD files between software and clean up engineering data.',
   },
   staffing: {
     path: '/staffing-solutions',
@@ -42,11 +27,6 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
     path: '/industries',
     title: 'Industries we serve / SAN Engineering Solutions',
     description: 'Engineering support for automotive, aerospace, agriculture, mining, rail, oil and gas, energy and defence.',
-  },
-  odc: {
-    path: '/odc',
-    title: 'Offshore Development Centre (ODC) / SAN Engineering Solutions',
-    description: 'Dedicated offshore engineering teams for software, mechanical design, wiring harness, hydraulics and technical publication.',
   },
   heavyMachinery: {
     path: '/heavy-machinery',

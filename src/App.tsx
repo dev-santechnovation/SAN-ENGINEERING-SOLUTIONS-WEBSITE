@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import { Layout } from './components/Layout'
 import { ErrorBoundary } from './components/ui/ErrorBoundary'
@@ -7,14 +7,10 @@ import { Preloader } from './components/ui/Preloader'
 import { MotionProvider } from './motion/MotionProvider'
 import Home from './pages/Home'
 import Engineering from './pages/Engineering'
-import ProductDevelopment from './pages/ProductDevelopment'
-import DesignSupport from './pages/DesignSupport'
-import DataConversion from './pages/DataConversion'
 import Staffing from './pages/Staffing'
 import Training from './pages/Training'
 import Industries from './pages/Industries'
 import HeavyMachinery from './pages/HeavyMachinery'
-import Odc from './pages/Odc'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Careers from './pages/Careers'
@@ -35,13 +31,13 @@ export default function App() {
           <Route element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="engineering-services" element={<Engineering />} />
-            <Route path="product-development" element={<ProductDevelopment />} />
-            <Route path="design-support" element={<DesignSupport />} />
-            <Route path="data-conversion" element={<DataConversion />} />
+            <Route path="product-development" element={<Navigate to="/engineering-services#product-development" replace />} />
+            <Route path="design-support" element={<Navigate to="/engineering-services#design-support" replace />} />
+            <Route path="data-conversion" element={<Navigate to="/engineering-services#data-conversion" replace />} />
             <Route path="staffing-solutions" element={<Staffing />} />
             <Route path="training-services" element={<Training />} />
             <Route path="industries" element={<Industries />} />
-            <Route path="odc" element={<Odc />} />
+            <Route path="odc" element={<Navigate to="/engineering-services#odc" replace />} />
             <Route path="heavy-machinery" element={<HeavyMachinery />} />
             <Route path="about-us" element={<About />} />
             <Route path="contact-us" element={<Contact />} />

@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { PageHero } from '../components/ui/PageHero'
 import { EngineeringStory } from '../components/v2/EngineeringStory'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -7,32 +5,29 @@ import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { SoftwareStack } from '../components/ui/SoftwareStack'
+import { ProcessTimeline } from '../components/ui/ProcessTimeline'
+import { CHECKING_ITEMS, CONVERSION, DESIGN_ITEMS, DISCIPLINES, PRODUCT, SOURCES, TARGETS, WORKFLOW } from '../content/engineeringDetails'
 import { engineering as e } from '../content/engineering'
 import { primaryCta } from '../content/site'
+import { odcCaseStudy, staffingModels } from '../content/sanData'
 import { Button } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
 import { AssemblyScene3D } from '../components/three/AssemblyScene3D'
 
-const SUB_PAGES = [
-  {
-    num: '01',
-    title: 'Product Development',
-    desc: 'Theme development, criteria definition, CAD, CAE, reverse engineering, VAVE, drawings, and GD&T.',
-    to: '/product-development',
-  },
-  {
-    num: '02',
-    title: 'Design & Support',
-    desc: 'Castings, forgings, structures, sheetmetal, harnesses, tooling, hydraulics, plastics, and design checking.',
-    to: '/design-support',
-  },
-  {
-    num: '03',
-    title: 'Data Conversion',
-    desc: '2D legacy prints to 3D parametric models, cross-CAD migration, and engineering data clean-up.',
-    to: '/data-conversion',
-  },
-] as const
+function Cards({ items }: { items: ReadonlyArray<{ title: string; desc: string }> }) {
+  return (
+    <MotionList className="mt-8 flex flex-wrap justify-center gap-4">
+      {items.map((o) => (
+        <MotionItem key={o.title} className="w-full rounded-[10px] border border-rule bg-white p-5 sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)]">
+          <h3 className="!text-base font-bold text-ink">{o.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-steel">{o.desc}</p>
+        </MotionItem>
+      ))}
+    </MotionList>
+  )
+}
+
+const odc = staffingModels.find((m) => m.id === 'odc')!
 
 export default function Engineering() {
   usePageMeta('engineering')
@@ -48,31 +43,8 @@ export default function Engineering() {
         aside={<AssemblyScene3D className="w-full !rounded-[6px]" />}
       >
         <Button to="/contact-us?type=engineering" variant="primary">Discuss a project</Button>
-        <Button to="/product-development" variant="glass">Product Development</Button>
+        <Button to="/engineering-services#product-development" variant="glass">Product Development</Button>
       </PageHero>
-
-      <section className="border-b border-rule bg-white/68 py-16">
-        <MotionList className="wrap grid gap-6 md:grid-cols-3">
-          {SUB_PAGES.map((s) => (
-            <MotionItem key={s.to}>
-              <Link
-                to={s.to}
-                className="group card-lift flex h-full flex-col rounded-[6px] border border-rule bg-slate-bg p-5 transition-colors hover:bg-white"
-              >
-                <span className="font-mono text-xs font-semibold text-blue">{s.num}</span>
-                <h2 className="mt-2 !text-xl font-bold text-ink transition-colors group-hover:text-blue">
-                  {s.title}
-                </h2>
-                <p className="mt-2 flex-1 text-sm text-steel">{s.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-blue group-hover:text-blue">
-                  Explore page
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            </MotionItem>
-          ))}
-        </MotionList>
-      </section>
 
       <EngineeringStory />
 
@@ -103,6 +75,89 @@ export default function Engineering() {
         </div>
       </section>
 
+      <section id="product-development" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
+        <div className="wrap">
+          <SectionHeading title="Product Development" text="From the first design idea, study and packaging, to final design release and launch support." />
+          <Cards items={PRODUCT} />
+        </div>
+      </section>
+
+      <section id="design-support" className="border-b border-rule bg-white py-12 lg:py-16">
+        <div className="wrap">
+          <SectionHeading title="Design &amp; Support" text="Design and checking support for automotive, aerospace, heavy machinery and industry." />
+          <Cards items={DISCIPLINES} />
+          <dl className="mx-auto mt-10 max-w-4xl space-y-4 text-[17px] leading-relaxed">
+            <div>
+              <dt className="inline font-bold text-blue">Design: </dt>
+              <dd className="inline text-ink">{DESIGN_ITEMS.join(', ')}.</dd>
+            </div>
+            <div>
+              <dt className="inline font-bold text-blue">Checking: </dt>
+              <dd className="inline text-ink">{CHECKING_ITEMS.join(', ')}.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="data-conversion" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
+        <div className="wrap">
+          <SectionHeading title="Data Conversion" text="We turn old 2D drawings into 3D models and move assemblies between major CAD software." />
+          <MotionList className="mt-8 grid gap-4 lg:grid-cols-3">
+            {CONVERSION.map((o) => (
+              <MotionItem key={o.title} className="rounded-[10px] border border-rule bg-white p-5">
+                <h3 className="!text-base font-bold text-ink">{o.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-steel">{o.desc}</p>
+                <ul className="mt-4 space-y-1.5 border-t border-rule pt-3 text-sm text-ink">
+                  {o.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </MotionItem>
+            ))}
+          </MotionList>
+          <dl className="mx-auto mt-10 max-w-4xl space-y-2 text-center text-[17px] leading-relaxed">
+            <div>
+              <dt className="inline font-bold text-blue">From: </dt>
+              <dd className="inline text-ink">{SOURCES.join(', ')}</dd>
+            </div>
+            <div>
+              <dt className="inline font-bold text-blue">To: </dt>
+              <dd className="inline text-ink">{TARGETS.join(', ')}</dd>
+            </div>
+          </dl>
+          <div className="mt-10">
+            <ProcessTimeline interactive={false} columns={4} steps={WORKFLOW} />
+          </div>
+        </div>
+      </section>
+
+      <section id="odc" className="border-b border-rule bg-white py-12 lg:py-16">
+        <div className="wrap">
+          <SectionHeading title="Offshore Development Centre" text={odc.description} />
+          <p className="mt-4 text-center text-[17px] text-ink">
+            <span className="font-bold text-blue">Best for: </span>{odc.bestFor}.
+          </p>
+          <h3 className="mt-10 text-center">{odcCaseStudy.client}: {odcCaseStudy.totalResources} dedicated resources</h3>
+          <p className="mx-auto mt-3 max-w-3xl text-center text-steel">{odcCaseStudy.summary}</p>
+          <MotionList className="mt-8 flex flex-wrap justify-center gap-4">
+            {odcCaseStudy.teams.map((t) => (
+              <MotionItem key={t.name} className="w-full rounded-[10px] border border-rule bg-slate-bg p-5 sm:w-[340px]">
+                <p className="num font-display text-3xl font-extrabold text-blue">{t.count}</p>
+                <h4 className="mt-1 text-lg font-bold text-ink">{t.name}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-steel">{t.scope}</p>
+              </MotionItem>
+            ))}
+          </MotionList>
+          <p className="mx-auto mt-10 max-w-3xl text-center text-steel">{odcCaseStudy.npdNote}</p>
+          <dl className="mx-auto mt-5 max-w-4xl space-y-2 text-center text-[17px] leading-relaxed">
+            {odcCaseStudy.regions.map((r) => (
+              <div key={r.region}>
+                <dt className="inline font-bold text-blue">{r.region}: </dt>
+                <dd className="inline text-ink">{r.sites.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* Software & Technical Platform Matrix */}
       <SoftwareStack bg="bg-white/68" />
 
@@ -124,8 +179,8 @@ export default function Engineering() {
         text="Share your CAD software, work needed or deadline and talk directly to our engineering leads."
         primaryLabel={e.closing.cta}
         primaryTo={primaryCta.to}
-        secondaryLabel="Product Development"
-        secondaryTo="/product-development"
+        secondaryLabel="Workforce solutions"
+        secondaryTo="/staffing-solutions"
       />
     </>
   )

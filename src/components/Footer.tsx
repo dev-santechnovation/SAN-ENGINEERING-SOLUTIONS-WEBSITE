@@ -7,9 +7,9 @@ import { scrollToTarget } from '../motion/MotionProvider'
 
 const FOOTER_SERVICES = [
   { label: 'Engineering Services', to: '/engineering-services' },
-  { label: 'Product Development', to: '/product-development' },
-  { label: 'Design & Support', to: '/design-support' },
-  { label: 'Data Conversion', to: '/data-conversion' },
+  { label: 'Product Development', to: '/engineering-services#product-development' },
+  { label: 'Design & Support', to: '/engineering-services#design-support' },
+  { label: 'Data Conversion', to: '/engineering-services#data-conversion' },
   { label: 'Workforce Solutions', to: '/staffing-solutions' },
   { label: 'Training & Development', to: '/training-services' },
 ]

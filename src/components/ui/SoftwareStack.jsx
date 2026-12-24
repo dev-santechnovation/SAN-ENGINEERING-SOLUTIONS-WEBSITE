@@ -20,7 +20,7 @@ const STACK_CATEGORIES = [
       { name: 'GD&T & MBD', scope: 'Model Based Definition, BOM & tolerance stack-up' },
     ],
     ctaLabel: 'Explore Product Development',
-    ctaTo: '/product-development',
+    ctaTo: '/engineering-services#product-development',
   },
   {
     id: 'cae',

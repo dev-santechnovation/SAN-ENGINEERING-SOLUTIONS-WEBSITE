@@ -16,6 +16,10 @@ export function serveWebsite(app: Express) {
   // Blog articles are written after the build: serve the empty app shell and let the browser load the article.
   const post = path.join(dist, 'blog-post.html')
   app.get('/blogs/:slug', (_req, res, next) => (fs.existsSync(post) ? res.sendFile(post) : next()))
+  // These pages are now sections of the Engineering page.
+  for (const old of ['product-development', 'design-support', 'data-conversion', 'odc']) {
+    app.get(`/${old}`, (_req, res) => res.redirect(301, `/engineering-services#${old}`))
+  }
   app.use((_req, res) => {
     res.status(404)
     if (fs.existsSync(notFound)) res.sendFile(notFound)

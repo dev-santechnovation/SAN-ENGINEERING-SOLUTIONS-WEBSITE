@@ -18,7 +18,7 @@ const SERVICES: Record<Need, string[]> = {
   training: ['CAD / CAE', 'Embedded systems', 'VLSI', 'Full-stack software', 'Corporate training', 'Not sure yet'],
 }
 const RELATED: Record<Need, [string, string][]> = {
-  engineering: [['Engineering services', '/engineering-services'], ['Product development', '/product-development'], ['Design & support', '/design-support']],
+  engineering: [['Engineering services', '/engineering-services'], ['Product development', '/engineering-services#product-development'], ['Design & support', '/engineering-services#design-support']],
   staffing: [['Workforce solutions', '/staffing-solutions'], ['Careers (employers)', '/careers?track=client']],
   training: [['Training services', '/training-services']],
 }
