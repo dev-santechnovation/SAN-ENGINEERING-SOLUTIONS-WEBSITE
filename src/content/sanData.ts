@@ -481,7 +481,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     capabilities: 'Software development, cloud technologies, data analytics, data science, networking',
     summary: 'We connect companies with skilled full-stack developers, cloud engineers, data experts and network designers.',
     skills: ['Full Stack Developer', 'Cloud Technologies', 'Data Analytics', 'Data Science', 'Networking & Testing'],
-    image: 'home-cad-workstation.webp',
+    image: 'industry-it-networking.webp',
   },
   {
     slug: 'civil-construction',
@@ -490,7 +490,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     capabilities: 'Structural engineering, interior & exterior design, inspection, infrastructure',
     summary: 'Handled by SAN staffing and SAN Planners & Building Designs for building and city infrastructure projects.',
     skills: ['Structural Engineer', 'Interior & Exterior', 'Inspection Engineer', 'Infrastructure'],
-    image: 'industry-mining-and-construction.webp',
+    image: 'industry-civil-construction.webp',
   },
   {
     slug: 'electrical-embedded',
@@ -499,7 +499,7 @@ export const allIndustries: readonly ExpandedIndustry[] = [
     capabilities: 'Harness & routing, design architecture, electrical schematics, embedded firmware',
     summary: 'Experts who work across mechanical CAD, electrical drawings, wiring and embedded software.',
     skills: ['Harness & Routing', 'Design Architect', 'Electrical Schematic', 'Electrical Drawing'],
-    image: 'training-workstations.webp',
+    image: 'industry-electrical-embedded.webp',
   },
 ]
 

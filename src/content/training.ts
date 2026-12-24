@@ -1,56 +1,51 @@
-export interface Program {
-  slug: string
-  name: string
-  description: string
-  covers: readonly string[]
-}
-
 export const training = {
   title: 'Training that gets engineers ready for the job',
   intro: 'Certified courses that teach industry skills along with the people skills employers want.',
-  cta: 'Ask about a program',
+  cta: 'Ask about a course',
   image: { src: 'training-workstations.webp', alt: 'A computer training lab with rows of workstations' },
-  programsHeading: 'Programs',
-  programs: [
+  coursesHeading: 'Explore all our courses',
+  groups: [
     {
-      slug: 'mechanical-engineering',
-      name: 'Mechanical engineering',
-      description: 'Current design engineering practice and CAD tools.',
-      covers: ['3D modelling and detailing', 'CAE, CFD and MBD', 'Interior and exterior design', 'Piping and routing', 'Stack-up analysis and GD&T', 'Wiring harness'],
+      name: 'Information Technology',
+      courses: [
+        { slug: 'frontend-development', name: 'FrontEnd Development' },
+        { slug: 'backend-development', name: 'BackEnd Development' },
+        { slug: 'fullstack-development-mern', name: 'FullStack Development - MERN' },
+        { slug: 'ui-ux-design', name: 'UI/UX Design' },
+        { slug: 'data-science', name: 'Data Science' },
+        { slug: 'artificial-intelligence-machine-learning', name: 'Artificial Intelligence / Machine Learning' },
+        { slug: 'data-analytics-data-visualization', name: 'Data Analytics / Data Visualization' },
+        { slug: 'hr-business-analytics', name: 'HR - Business Analytics' },
+      ],
     },
     {
-      slug: 'vlsi-design-and-verification',
-      name: 'VLSI design and verification',
-      description: 'Deep practice in VLSI design and checking.',
-      covers: ['Analog and digital circuit design', 'RTL design', 'IP design and SoC integration', 'Verilog, SystemVerilog and VHDL', 'AMBA SoC bus protocols', 'UVM'],
+      name: 'Embedded',
+      courses: [
+        { slug: 'industrial-and-digital-electronics', name: 'Industrial and Digital Electronics' },
+        { slug: 'advanced-c-programming', name: 'Advanced C Programming' },
+        { slug: 'embedded-and-iot-projects', name: 'Embedded and IoT Projects' },
+        { slug: '8-bit-controller-driver-development', name: '8-Bit Controller Driver Development' },
+        { slug: 'bare-metal-arm-cortex', name: 'Bare Metal ARM Cortex' },
+        { slug: 'embedded-linux-freertos', name: 'Embedded Linux / FreeRTOS' },
+        { slug: 'iot-protocols-aws', name: 'IoT Protocols / AWS' },
+        { slug: 'pcb-design', name: 'PCB Design' },
+      ],
     },
     {
-      slug: 'embedded-and-automotive-systems',
-      name: 'Embedded and automotive systems',
-      description: 'Core concepts and practical work in embedded and automotive systems.',
-      covers: ['Electronics applications', 'Advanced C and embedded C', 'PIC and ARM STM microcontrollers', 'UART, SPI, I2C, CAN and UDS'],
+      name: 'Mechanical',
+      courses: [
+        { slug: 'catia', name: 'CATIA' },
+        { slug: 'nx-cad', name: 'NX-CAD' },
+        { slug: 'plastic-product-design', name: 'Plastic Product Design' },
+        { slug: 'lighting-systems', name: 'Lighting Systems' },
+        { slug: 'biw-structure-design', name: 'BIW Structure Design' },
+        { slug: 'brakes-system-design', name: 'Brakes System Design' },
+        { slug: 'chassis-frame-and-pt-mountings', name: 'Chassis Frame and PT Mountings' },
+        { slug: 'steering-and-suspension-design', name: 'Steering and Suspension Design' },
+        { slug: 'engine-peripherals', name: 'Engine Peripherals' },
+      ],
     },
-    {
-      slug: 'full-stack-web-development',
-      name: 'Full stack web development',
-      description: 'Build complete, strong web applications.',
-      covers: ['HTML, CSS, JavaScript', 'React', 'Node.js', 'MongoDB', 'SQL'],
-    },
-    {
-      slug: 'programming-languages',
-      name: 'Programming languages',
-      description: 'Core concepts, modern methods and practical use for software development.',
-      covers: ['C', 'C++', 'Java', 'Python'],
-    },
-    {
-      slug: 'internet-of-things',
-      name: 'Internet of Things',
-      description: 'Apply IoT to real-world problems.',
-      covers: ['MQTT', 'ESP8266, ESP32 and NodeMCU', 'IFTTT, Blynk, Node-RED and AWS'],
-    },
-  ] as readonly Program[],
-  covers: 'What you will cover',
-  ask: 'Ask about this program',
+  ],
   custom: {
     image: { src: 'training-team.webp', alt: 'A trainer presenting to a small group' },
     heading: 'Built around your team',
@@ -58,7 +53,7 @@ export const training = {
     cta: 'Plan a custom program',
   },
   enquiry: {
-    heading: 'Ask about a program',
+    heading: 'Ask about a course',
     audiences: ['Student', 'Working engineer', 'Company'],
     customOption: 'Custom program for my team',
   },

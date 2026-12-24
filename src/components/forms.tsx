@@ -138,14 +138,18 @@ export function TrainingForm({ program, onNavy }: { program?: string; onNavy?: b
         <FormField label="Name" name="name" required autoComplete="name" error={f.errors.name} />
         <FormField label="Email" name="email" type="email" inputMode="email" required autoComplete="email" error={f.errors.email} />
         <FormField label="Phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={f.errors.phone} />
-        <FormField label="Program" name="program" as="select" required defaultValue={program ?? ''} error={f.errors.program}>
+        <FormField label="Course" name="program" as="select" required defaultValue={program ?? ''} error={f.errors.program}>
           <option value="" disabled>
-            Choose a program
+            Choose a course
           </option>
-          {t.programs.map((p) => (
-            <option key={p.slug} value={p.name}>
-              {p.name}
-            </option>
+          {t.groups.map((g) => (
+            <optgroup key={g.name} label={g.name}>
+              {g.courses.map((c) => (
+                <option key={c.slug} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </optgroup>
           ))}
           <option value={t.enquiry.customOption}>{t.enquiry.customOption}</option>
         </FormField>

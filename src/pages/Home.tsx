@@ -3,7 +3,7 @@ import { CinematicHero } from '../components/v2/CinematicHero'
 import { IntroStory } from '../components/v2/IntroStory'
 import { DivisionPanels } from '../components/v2/DivisionPanels'
 import { ModelSection } from '../components/v2/ModelSection'
-import { IndustryExplorer } from '../components/v2/IndustryExplorer'
+import { IndustryCards } from '../components/v2/IndustryCards'
 import { LogoWall, TestimonialStage, ConversionBand } from '../components/v2/Closing'
 import { HomeBlogs } from '../components/ui/HomeBlogs'
 import { FeaturedWork } from '../components/ui/FeaturedWork'
@@ -17,7 +17,7 @@ export default function Home() {
       <IntroStory />
       <DivisionPanels />
       <ModelSection />
-      <IndustryExplorer />
+      <IndustryCards />
       <FeaturedWork />
       <HomeBlogs />
       <LogoWall />

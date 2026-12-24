@@ -8,12 +8,12 @@ import { ScrollTrigger } from '../../motion/gsap'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
 const VISUALS = [
-  { img: 'home-cad-workstation.webp', accent: '#168bff', tag: 'CAD · PACKAGING · DFM', alt: 'Engineer modelling assemblies at a CAD workstation' },
-  { img: 'industry-automotive.webp', accent: '#00d4ff', tag: 'FEA · CFD · MBD', alt: 'Automotive graphic' },
-  { img: 'office-coimbatore-hall.webp', accent: '#7c8cff', tag: 'FIRMWARE · HARDWARE · IOT', alt: 'Workstations at the SAN Coimbatore office' },
-  { img: 'office-coimbatore-hall.webp', accent: '#ff961b', tag: 'TOOLING · NC / CNC · SCM', alt: 'Workstations at the SAN Coimbatore office' },
-  { img: 'engineering-excavator.webp', accent: '#2fd0a0', tag: 'HARNESS · ROUTING · VALIDATION', alt: 'Construction machinery graphic' },
-  { img: 'office-coimbatore-hall.webp', accent: '#ffc24a', tag: 'PLM · LEGACY CONVERSION', alt: 'Workstations at the SAN Coimbatore office' },
+  { img: 'svc-design.webp', accent: '#168bff', tag: 'CAD · PACKAGING · DFM', alt: 'Machined flange parts on engineering drawings' },
+  { img: 'svc-analysis.webp', accent: '#00d4ff', tag: 'FEA · CFD · MBD', alt: 'Suspension springs and linkages on a race car' },
+  { img: 'svc-embedded.webp', accent: '#7c8cff', tag: 'FIRMWARE · HARDWARE · IOT', alt: 'Chip and components on a circuit board' },
+  { img: 'svc-manufacturing.webp', accent: '#ff961b', tag: 'TOOLING · NC / CNC · SCM', alt: 'Orange robot arms building a car body' },
+  { img: 'svc-installation.webp', accent: '#2fd0a0', tag: 'HARNESS · ROUTING · VALIDATION', alt: 'Automated production line with hoses and cabling' },
+  { img: 'svc-plm.webp', accent: '#ffc24a', tag: 'PLM · LEGACY CONVERSION', alt: 'Precision machined aluminium housing' },
 ] as const
 
 /** A distinct line-art glyph per service (drawn, not stock) so each panel has its own technical atmosphere. */

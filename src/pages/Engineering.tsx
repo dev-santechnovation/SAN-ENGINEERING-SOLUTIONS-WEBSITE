@@ -4,8 +4,8 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { CTABand } from '../components/ui/CTABand'
 import { SoftwareStack } from '../components/ui/SoftwareStack'
-import { ProcessTimeline } from '../components/ui/ProcessTimeline'
-import { CHECKING_ITEMS, CONVERSION, DESIGN_ITEMS, DISCIPLINES, PRODUCT, SOURCES, TARGETS, WORKFLOW } from '../content/engineeringDetails'
+import { CHECKING_ITEMS, DESIGN_ITEMS, DISCIPLINES, PRODUCT } from '../content/engineeringDetails'
+import { DataConversionPanel } from '../components/v2/DataConversionPanel'
 import { engineering as e } from '../content/engineering'
 import { primaryCta } from '../content/site'
 import { odcCaseStudy, staffingModels } from '../content/sanData'
@@ -98,31 +98,8 @@ export default function Engineering() {
 
       <section id="data-conversion" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
-          <SectionHeading title="Data Conversion" text="We turn old 2D drawings into 3D models and move assemblies between major CAD software." />
-          <MotionList className="mt-8 grid gap-4 lg:grid-cols-3">
-            {CONVERSION.map((o) => (
-              <MotionItem key={o.title} className="rounded-[10px] border border-rule bg-white p-5 text-center">
-                <h3 className="!text-base font-bold text-ink">{o.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-steel">{o.desc}</p>
-                <ul className="mt-4 space-y-1.5 border-t border-rule pt-3 text-sm text-ink">
-                  {o.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </MotionItem>
-            ))}
-          </MotionList>
-          <dl className="mx-auto mt-10 max-w-4xl space-y-2 text-center text-[17px] leading-relaxed">
-            <div>
-              <dt className="inline font-bold text-blue">From: </dt>
-              <dd className="inline text-ink">{SOURCES.join(', ')}</dd>
-            </div>
-            <div>
-              <dt className="inline font-bold text-blue">To: </dt>
-              <dd className="inline text-ink">{TARGETS.join(', ')}</dd>
-            </div>
-          </dl>
-          <div className="mt-10">
-            <ProcessTimeline interactive={false} columns={4} steps={WORKFLOW} />
-          </div>
+          <SectionHeading title="CAD data conversion" />
+          <DataConversionPanel />
         </div>
       </section>
 

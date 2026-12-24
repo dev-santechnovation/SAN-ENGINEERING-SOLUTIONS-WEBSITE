@@ -1,6 +1,6 @@
 import { useSiteContent } from '../lib/siteContent'
 import { Link } from 'react-router-dom'
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { company } from '../content/site'
 import { facilityCities } from '../content/sanData'
 import { scrollToTarget } from '../motion/MotionProvider'
@@ -10,6 +10,7 @@ const FOOTER_SERVICES = [
   { label: 'Product Development', to: '/engineering-services#product-development' },
   { label: 'Design & Support', to: '/engineering-services#design-support' },
   { label: 'Data Conversion', to: '/engineering-services#data-conversion' },
+  { label: 'Offshore Development Centre', to: '/engineering-services#odc' },
   { label: 'Workforce Solutions', to: '/staffing-solutions' },
   { label: 'Training & Development', to: '/training-services' },
 ]
@@ -20,16 +21,15 @@ const FOOTER_COMPANY = [
   { label: 'Products', to: '/products' },
   { label: 'Projects', to: '/projects' },
   { label: 'Blogs', to: '/blogs' },
-  { label: 'Heavy Machinery', to: '/heavy-machinery' },
   { label: 'Careers — Job Seekers', to: '/careers' },
   { label: 'Careers — Employers', to: '/careers?track=client' },
   { label: 'Contact Us', to: '/contact-us' },
 ]
 
 const GROUP_COMPANIES = [
-  'SAN Engineering Solutions (2017)',
-  'SAN Technovation Pvt Ltd (2022)',
-  'SAN Planners & Building Designs (2024)',
+  { name: 'SAN Engineering Solutions', since: 2017, url: 'https://www.sanengineeringsolutions.com/' },
+  { name: 'SAN Technovation Pvt Ltd', since: 2022, url: 'https://www.santechnovation.com/' },
+  { name: 'SAN Planners & Building Designs', since: 2024, url: 'https://www.sanplanners.com/' },
 ]
 
 export function Footer() {
@@ -95,7 +95,12 @@ export function Footer() {
             <p className="mono-label text-blue">SAN Group</p>
             <ul className="mt-4 space-y-2 text-sm text-steel">
               {GROUP_COMPANIES.map((g) => (
-                <li key={g}>{g}</li>
+                <li key={g.url}>
+                  <a href={g.url} target="_blank" rel="noopener noreferrer" className="transition hover:text-blue hover:underline">
+                    {g.name} ({g.since})
+                    <ArrowUpRight className="ml-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
               ))}
             </ul>
           </div>

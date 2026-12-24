@@ -302,3 +302,9 @@
     transition-delay: 0ms !important;
   }
 }
+
+/* SplitText masks each heading line; leave room below the baseline so g, y and p are not cut */
+.split-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}

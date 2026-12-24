@@ -1,6 +1,3 @@
-industry-energy.webp | Roscoe Wind Farm in West Texas.jpg | Matthew T Rader | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Roscoe_Wind_Farm_in_West_Texas.jpg
-industry-heavy-engineering.webp | 13 Industry of Australia - Steelworks of BlueScope Steel Limited company in Port Kembla, Australia.jpg | Marek Ślusarczyk (Tupungato) Photo gallery | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:13_Industry_of_Australia_-_Steelworks_of_BlueScope_Steel_Limited_company_in_Port_Kembla,_Australia.jpg
-industry-oil-and-gas.webp | Anacortes Refinery 31911.JPG | Walter Siegmund (talk) | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Anacortes_Refinery_31911.JPG
 office-coimbatore.webp, office-coimbatore-entrance.webp, office-coimbatore-door.webp | Photos of the Coimbatore office, supplied by SAN Engineering Solutions
 office-erode.webp | Open Plan Office of Editors in Seznam cz.jpg | Mojmir Churavy | CC0 | https://commons.wikimedia.org/wiki/File:Open_Plan_Office_of_Editors_in_Seznam_cz.jpg
 training-team.webp | Moheen, Wikimedia Training Workshop 2025, Kushtia — Day 1 (053221353).jpg | ROCKY | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Moheen,_Wikimedia_Training_Workshop_2025,_Kushtia_%E2%80%94_Day_1_(053221353).jpg
@@ -8,7 +5,8 @@ training-workstations.webp | Computer Laboratory.jpg | Kiruthikapalani | CC BY-S
 careers-team.webp, office-coimbatore-team.webp, office-coimbatore-room.webp | Photos of the Coimbatore office, supplied by SAN Engineering Solutions
 
 product-*.webp | Pictures from the product pages on santechnovation.com (SAN Technovation)
-engineering-excavator.webp, industry-automotive.webp, industry-agriculture-machinery.webp, industry-mining-and-construction.webp, industry-aerospace.webp, industry-defence.webp, industry-locomotives.webp | Graphics drawn for this site (icons: Lucide, ISC licence)
+engineering-excavator.webp | Graphic drawn for this site (icon: Lucide, ISC licence)
 workforce.webp | Graphic drawn for this site (icon: Lucide, ISC licence)
 office-coimbatore-hall.webp | Coimbatore office image supplied by SAN Engineering Solutions
-industry-manufacturing.webp | Graphic drawn for this site (icon: Lucide, ISC licence)
+svc-*.webp | Photos for the six engineering services, supplied by SAN Engineering Solutions
+industry-*.webp | Photos for the thirteen industries, supplied by SAN Engineering Solutions

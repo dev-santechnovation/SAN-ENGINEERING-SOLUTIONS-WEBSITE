@@ -43,24 +43,6 @@ export const CHECKING_ITEMS = [
   'Product view validation',
 ] as const
 
-export const CONVERSION = [
-  {
-    title: 'Engineering Data Conversions',
-    desc: 'Turn old 2D drawings, scans, PDFs and common file types into editable 3D models and linked drawings.',
-    items: ['2D-to-3D parametric rebuild', 'Paper / TIFF / PDF digitization', 'Associative BOM & drawing updates'],
-  },
-  {
-    title: 'Legacy Migration',
-    desc: 'Move full assemblies and old CAD libraries from one CAD/PLM software to another without losing the design logic.',
-    items: ['Cross-CAD platform migration', 'Design history and rules are kept', 'Ready to load into PLM'],
-  },
-  {
-    title: 'Data Clean-up',
-    desc: 'Fix duplicates, broken links, missing details and shape errors so your team works from one clean set of files.',
-    items: ['Geometry healing & standardization', 'Layer, title-block & BOM cleanup', 'Duplicate & revision deduplication'],
-  },
-] as const
-
 export const SOURCES = ['2D Paper / PDF / TIFF', 'AutoCAD DWG / DXF', 'Legacy IGES / STEP', 'CATIA V4', 'Older CAD Versions'] as const
 export const TARGETS = ['CATIA V5 / 3DEXPERIENCE', 'Siemens NX', 'PTC Creo', 'SolidWorks', 'Teamcenter PLM'] as const
 

@@ -1,2 +1,16 @@
-// Generated: flat India outline and nine location pins (no labels on the map).
-export const indiaMap = {"viewBox":"0 0 412 405","path":"M94.5 6.8 L128.3 25.6 L155.3 39.1 L149.8 66.1 L171.5 93.1 L183.6 99.9 L222.8 120.1 L276.8 130.9 L279.5 147.1 L301 145.8 L330.8 141.8 L371.3 124.2 L398.3 128.3 L379.3 152.6 L365.8 179.6 L347 201.1 L334.8 187.6 L325.3 179.6 L306.5 168.8 L290.3 163.4 L282.2 174.1 L288.9 203.9 L268.7 214.6 L260.5 233.6 L236.3 244.4 L201.2 282.1 L172.8 297 L170.1 330.8 L166 363.1 L155.3 367.2 L144.5 386.1 L135 396.9 L122.8 386.1 L109.3 346.9 L95.8 310.5 L79.7 276.8 L71.5 241.6 L70.2 220.1 L41.8 225.4 L20.3 205.2 L41.8 194.4 L9.5 186.3 L17.5 176.9 L47.3 176.9 L36.5 159.3 L44.5 130.9 L64.8 114.8 L94.5 87.8 L95.8 66.1 L85 41.9 Z","pins":[{"x":68.8,"y":195.8},{"x":133.7,"y":191.7},{"x":240.3,"y":190.4},{"x":148.5,"y":271.4},{"x":225.5,"y":232.2},{"x":136.3,"y":330.8},{"x":172.8,"y":329.4},{"x":127.6,"y":357.8},{"x":143.1,"y":372.6}]} as const
+// Outline: /india-map.svg. Pins: client site locations, placed by city latitude and longitude.
+export const indiaMap = {
+  viewBox: '0 0 612 696',
+  src: '/india-map.svg',
+  pins: [
+    { city: 'Ahmedabad', x: 93, y: 338 },
+    { city: 'Indore', x: 161, y: 345 },
+    { city: 'Jamshedpur', x: 375, y: 343 },
+    { city: 'Pune', x: 119, y: 437 },
+    { city: 'Nagpur', x: 227, y: 380 },
+    { city: 'Hyderabad', x: 215, y: 462 },
+    { city: 'Bengaluru', x: 196, y: 557 },
+    { city: 'Chennai', x: 252, y: 554 },
+    { city: 'Coimbatore', x: 183, y: 598 },
+  ],
+} as const

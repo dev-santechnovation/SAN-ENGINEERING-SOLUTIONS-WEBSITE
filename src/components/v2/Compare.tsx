@@ -1,12 +1,7 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import { staffingModels } from '../../content/sanData'
-import { training } from '../../content/training'
-import { useGsap } from '../../motion/useGsap'
-import { SplitReveal } from '../../motion/components/SplitReveal'
-import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 
 // the offshore centre model is described on the Engineering page
 const MODELS = staffingModels.filter((m) => m.id !== 'odc')
@@ -43,64 +38,5 @@ export function StaffingCompare() {
         </AnimatePresence>
       </div>
     </div>
-  )
-}
-
-const TRACKS: { label: string; slugs: string[] }[] = [
-  { label: 'Mechanical', slugs: ['mechanical-engineering'] },
-  { label: 'Electronics & embedded', slugs: ['embedded-and-automotive-systems', 'internet-of-things', 'vlsi-design-and-verification'] },
-  { label: 'Software', slugs: ['programming-languages', 'full-stack-web-development', 'internet-of-things'] },
-]
-
-/** Training roadmap: three tracks, programs as connected nodes on scroll-drawn lines. Filter by track. */
-export function TrainingRoadmap() {
-  const root = useRef<HTMLElement>(null)
-  const [f, setF] = useState<string>('All')
-  useGsap(root, ({ gsap, reduced }) => {
-    if (reduced || !root.current) return
-    gsap.utils.toArray<SVGLineElement>('[data-rline]', root.current).forEach((l) => {
-      const len = 1000
-      gsap.set(l, { strokeDasharray: len, strokeDashoffset: len })
-      gsap.to(l, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: l, start: 'top 85%', end: 'top 45%', scrub: true } })
-    })
-  }, [f])
-  const progs = training.programs
-  return (
-    <section ref={root} className="on-navy relative isolate overflow-hidden bg-navy py-20 text-white lg:py-28" aria-label="Learning roadmap">
-      <TechnicalGrid />
-      <div className="wrap relative">
-        <p className="mono-label flex items-center gap-3 text-cyan">Learning roadmap</p>
-        <SplitReveal as="h2" className="display-md mt-4 max-w-[20ch] !text-white">Pick a track. See how the courses connect.</SplitReveal>
-        <p className="mt-4 max-w-xl text-white/80">Suggested learning paths across our six courses. Select a course to ask about it.</p>
-        <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter tracks">
-          {['All', ...TRACKS.map((t) => t.label)].map((x) => (
-            <button key={x} type="button" aria-pressed={f === x} onClick={() => setF(x)} className={`border px-4 py-2 text-sm font-bold transition-colors ${f === x ? 'border-cyan bg-cyan/15 text-cyan' : 'border-white/20 text-white/75 hover:border-white/50'}`}>{x}</button>
-          ))}
-        </div>
-        <div className="mt-12 space-y-12">
-          {TRACKS.filter((t) => f === 'All' || f === t.label).map((t) => (
-            <div key={t.label}>
-              <p className="mono-label mb-4 text-amber">{t.label}</p>
-              <div className="relative">
-                <svg aria-hidden="true" className="absolute left-0 top-[19px] hidden h-1 w-full sm:block" preserveAspectRatio="none" viewBox="0 0 100 1"><line data-rline x1="0" y1="0.5" x2="100" y2="0.5" stroke="#00d4ff" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
-                <ol className="relative grid gap-6 sm:grid-flow-col sm:auto-cols-fr">
-                  {t.slugs.map((s, i) => {
-                    const p = progs.find((x) => x.slug === s)!
-                    return (
-                      <li key={s} className="relative">
-                        <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border-2 border-cyan bg-navy font-display text-sm font-bold text-cyan">{i + 1}</span>
-                        <h3 className="mt-3 font-display text-lg font-bold !text-white">{p.name}</h3>
-                        <p className="mt-1 text-sm text-white/80">{p.covers.slice(0, 3).join(' · ')}</p>
-                        <Link to={`/training-services?program=${p.slug}#enquiry`} className="mono-label mt-2 inline-block text-[12px] text-amber hover:text-white">Ask about this program →</Link>
-                      </li>
-                    )
-                  })}
-                </ol>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   )
 }

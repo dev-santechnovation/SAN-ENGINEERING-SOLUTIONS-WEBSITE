@@ -21,7 +21,7 @@ const TOP_NAV = [
 
 const WORK_MENU = [
   { label: 'Products', desc: 'Software we have built: HRMS, job portal, ATS and LMS', to: '/products', img: 'product-ccai-ats.webp' },
-  { label: 'Projects', desc: 'Engineering work delivered for clients', to: '/projects', img: 'industry-agriculture-machinery.webp' },
+  { label: 'Projects', desc: 'Engineering work delivered for clients', to: '/projects', img: 'home-cad-workstation.webp' },
 ] as const
 
 export function Header() {
@@ -29,7 +29,6 @@ export function Header() {
   const { blog } = useSiteContent()
   const nav = blog.enabled ? [...TOP_NAV.slice(0, -1), { label: 'Blogs', to: '/blogs' } as const, ...TOP_NAV.slice(-1)] : TOP_NAV
   const { pathname } = useLocation()
-  const onContactPage = pathname.replace(/\/$/, '') === '/contact-us'
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -105,19 +104,18 @@ export function Header() {
           <nav aria-label="Main" className="hidden items-center gap-5 nav:flex 2xl:gap-7">
             {nav.map((item) =>
               'kind' in item ? (
-                <div key={item.to} className="relative flex items-center" onMouseEnter={() => openMenu(item.kind)}>
-                  <NavLink to={item.to} className={linkCls}>{({ isActive }) => navLabel(item.label)({ isActive: isActive || (item.kind === 'work' && pathname.startsWith('/projects')) })}</NavLink>
-                  <button
-                    type="button"
-                    aria-label={`${item.label} menu`}
-                    aria-expanded={menu === item.kind}
-                    aria-controls={`mega-${item.kind}`}
-                    onClick={() => (menu === item.kind ? setMenu(null) : openMenu(item.kind))}
-                    className="ml-0.5 p-1 text-steel hover:text-blue"
-                  >
-                    <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${menu === item.kind ? 'rotate-180 text-amber' : ''}`} />
-                  </button>
-                </div>
+                <button
+                  key={item.to}
+                  type="button"
+                  aria-expanded={menu === item.kind}
+                  aria-controls={`mega-${item.kind}`}
+                  onMouseEnter={() => openMenu(item.kind)}
+                  onClick={() => openMenu(item.kind)}
+                  className={linkCls}
+                >
+                  {navLabel(item.label)({ isActive: WORK_MENU.some((w) => pathname.startsWith(w.to)) })}
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${menu === item.kind ? 'rotate-180 text-amber' : 'text-steel'}`} />
+                </button>
               ) : (
                 <NavLink key={item.to} to={item.to} className={linkCls} onMouseEnter={() => setMenu(null)}>{navLabel(item.label)}</NavLink>
               ),
@@ -125,11 +123,9 @@ export function Header() {
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search site (Ctrl+K)" title="Search (Ctrl+K)" className="flex h-10 items-center gap-2 border border-rule px-3 text-steel transition hover:border-blue hover:text-blue">
               <Search className="h-4 w-4" /><span className="mono-label hidden text-[12px] 2xl:inline">Ctrl K</span>
             </button>
-            {!onContactPage && (
-              <MagneticButton strength={0.18}>
-                <Button to={primaryCta.to} variant="amber" className="!min-h-[44px] !px-5 !text-[15px]">Discuss Your Project</Button>
-              </MagneticButton>
-            )}
+            <MagneticButton strength={0.18}>
+              <Button to={primaryCta.to} variant="amber" className="!min-h-[44px] !px-5 !text-[15px]">Discuss Your Project</Button>
+            </MagneticButton>
           </nav>
 
           <div className="flex items-center gap-2 nav:hidden">
@@ -181,15 +177,21 @@ export function Header() {
             <div className="wrap pb-12">
               {nav.map((item, idx) => (
                 <motion.div key={item.to} initial={reduce ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + idx * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="border-b border-rule">
+                  {'kind' in item ? (
+                    <p className="flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold tracking-tight text-ink">
+                      <span className="mono-label text-[12px] text-blue">{String(idx + 1).padStart(2, '0')}</span>{item.label}
+                    </p>
+                  ) : (
                   <NavLink to={item.to} className={({ isActive }) => `flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold tracking-tight ${isActive ? 'text-blue' : 'text-ink'}`}>
                     <span className="mono-label text-[12px] text-blue">{String(idx + 1).padStart(2, '0')}</span>{item.label}
                   </NavLink>
+                  )}
                   {'kind' in item && item.kind === 'work' && (
                     <div className="mb-3 ml-9 flex flex-col">{WORK_MENU.map((w) => <Link key={w.to} to={w.to} className="flex min-h-10 items-center text-[15px] text-steel">{w.label}</Link>)}</div>
                   )}
                 </motion.div>
               ))}
-              {!onContactPage && <Button to={primaryCta.to} variant="amber" className="mt-8 w-full">Discuss Your Project</Button>}
+              <Button to={primaryCta.to} variant="amber" className="mt-8 w-full">Discuss Your Project</Button>
             </div>
           </motion.nav>
         )}
