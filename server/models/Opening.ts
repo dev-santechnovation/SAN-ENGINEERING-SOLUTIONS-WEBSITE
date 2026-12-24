@@ -13,6 +13,8 @@ const openingSchema = new Schema(
     // Optional closing date: the job disappears from the site after this day.
     closesAt: { type: Date, default: null },
     active: { type: Boolean, default: true, index: true },
+    // Set for jobs sent by another system through /api/integration.
+    externalId: { type: String, index: { unique: true, sparse: true } },
   },
   { timestamps: true },
 )

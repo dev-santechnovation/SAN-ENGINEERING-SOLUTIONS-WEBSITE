@@ -8,6 +8,8 @@ export const env = {
   get host() { return process.env.HOST ?? '127.0.0.1' },
   get mongoUri() { return process.env.MONGODB_URI },
 
+  get integrationKey() { return process.env.INTEGRATION_API_KEY ?? '' },
+
   smtp: {
     get host() { return process.env.SMTP_HOST },
     get port() { return num(process.env.SMTP_PORT, 587) },

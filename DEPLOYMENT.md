@@ -44,6 +44,30 @@ Port 80 already in use: add `HTTP_PORT=8080` to `.env`.
 2. On the router, forward ports 80 and 443 to the server. Do not forward 3001 or 27017.
 3. Set up HTTPS before using `/admin` over the internet. This setup serves plain HTTP only, so a password typed there can be read on the way.
 
+## Without Docker
+
+Needs Git, Node.js 24 and MongoDB Community Server (running on the same computer).
+
+```bash
+git clone https://github.com/dev-santechnovation/SAN-ENGINEERING-SOLUTIONS-WEBSITE.git
+cd SAN-ENGINEERING-SOLUTIONS-WEBSITE
+npm ci
+node scripts/setup-env.mjs
+```
+
+In `.env` set `HOST=0.0.0.0` so other computers can open the site. Then:
+
+```bash
+npm run build
+npm i -g pm2
+pm2 start ecosystem.config.cjs
+pm2 save
+```
+
+Open `http://<server-ip>:3001/`. To start the site again after a reboot, run `pm2 startup` (Linux) and the command it prints. On Windows, run `pm2 resurrect` from Task Scheduler at logon.
+
+Update later: `git pull`, `npm ci`, `npm run build`, `pm2 restart san-api`.
+
 ## Automatic deployment (optional, Linux server)
 
 Every push to `main` is built and tested on GitHub. To have the server release it too (only with a **private** repository: on a public one, outsiders can get their code to run on a self-hosted runner):

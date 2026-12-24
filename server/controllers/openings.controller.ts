@@ -14,7 +14,10 @@ export const listPublicOpenings = async (_req: Request, res: Response) => {
       : [],
     getFeedOpenings(),
   ])
-  const openings = [...own, ...feed]
+  // A job sent through the integration API may also be in the public feed: show it once
+  const key = (j: { title?: unknown; client?: unknown }) => `${j.title}|${j.client ?? ''}`.toLowerCase()
+  const mine = new Set(own.map(key))
+  const openings = [...own, ...feed.filter((j) => !mine.has(key(j)))]
   // Never let a browser or proxy keep an empty list: it may only mean a source was briefly down.
   res.set('Cache-Control', openings.length ? 'public, max-age=60' : 'no-store')
   res.json({ ok: true, openings })

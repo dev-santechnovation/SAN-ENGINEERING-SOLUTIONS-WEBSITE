@@ -7,7 +7,7 @@ export const formLimiter = rateLimit({
   ...common,
   windowMs: 15 * 60 * 1000,
   limit: 8,
-  skip: (req) => req.method !== 'POST' || req.path.startsWith('/admin'),
+  skip: (req) => req.method !== 'POST' || req.path.startsWith('/admin') || req.path.startsWith('/integration'),
 })
 
 /** Admin API: failed requests count, successful ones do not. */

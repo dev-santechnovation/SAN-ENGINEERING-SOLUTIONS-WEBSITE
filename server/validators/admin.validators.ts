@@ -17,6 +17,7 @@ export const openingBody = z.object({
   active: z.boolean().optional(),
 })
 export const openingPatch = openingBody.partial()
+export const integrationJobBody = openingBody.extend({ externalId: z.string().regex(/^[A-Za-z0-9_-]{1,80}$/) })
 
 export const submissionPatch = z
   .object({ status: z.enum(statuses).optional(), notes: str(2000).optional(), owner: str(80).optional() })

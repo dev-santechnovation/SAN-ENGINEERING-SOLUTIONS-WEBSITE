@@ -5,6 +5,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server'
 
 process.env.CAREER_FEED = 'off' // tests must not call the live feed
 process.env.ADMIN_TOKEN = 'test-token-0123456789abcdef'
+process.env.INTEGRATION_API_KEY = 'test-integration-key-0123456789'
 const { createApp } = await import('../server/app.ts')
 const { connectDb } = await import('../server/config/db.ts')
 const mongoose = (await import('mongoose')).default
@@ -96,6 +97,19 @@ try {
   assert.equal(shown.posts[0].status, 'published')
   await fetch(`${base}/api/admin/posts/${one.post._id}`, { method: 'DELETE', headers: auth })
   assert.equal((await fetch(`${base}/api/posts`).then(j)).posts.length, 1)
+
+  // integration API: key required, jobs upsert by externalId, applications readable
+  const key = { 'X-API-Key': process.env.INTEGRATION_API_KEY!, 'Content-Type': 'application/json' }
+  const api = `${base}/api/integration`
+  assert.equal((await fetch(`${api}/applications`)).status, 401)
+  assert.equal((await fetch(`${api}/applications`, { headers: { 'X-API-Key': 'wrong' } })).status, 401)
+  const job = (title: string) => fetch(`${api}/jobs`, { method: 'POST', headers: key, body: JSON.stringify({ externalId: 'ATS-1', title, field: 'Automotive' }) })
+  for (let i = 0; i < 10; i++) assert.equal((await job(`Job ${i}`)).status, 200, 'not limited like the public forms')
+  assert.deepEqual((await fetch(`${base}/api/openings`).then(j)).openings.map((o: any) => o.title), ['Job 9'])
+  assert.equal((await fetch(`${api}/jobs/ATS-1`, { method: 'DELETE', headers: key })).status, 200)
+  const apps = await fetch(`${api}/applications`, { headers: key }).then(j)
+  assert.ok(apps.ok && Array.isArray(apps.applications))
+  assert.equal((await fetch(`${api}/applications/000000000000000000000000/resume`, { headers: key })).status, 404)
 
   console.log('all API checks passed')
 } finally {

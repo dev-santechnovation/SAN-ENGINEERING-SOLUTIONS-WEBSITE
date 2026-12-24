@@ -39,6 +39,7 @@ const values = {
   ADMIN_PASS_HASH: `scrypt:${salt.toString('hex')}:${hash.toString('hex')}`,
   ADMIN_TOKEN: crypto.randomBytes(24).toString('hex'),
   ADMIN_JWT_SECRET: crypto.randomBytes(32).toString('hex'),
+  INTEGRATION_API_KEY: crypto.randomBytes(32).toString('hex'),
 }
 
 let text = fs.readFileSync(path.join(root, '.env.example'), 'utf8').replace(/\r\n/g, '\n')
