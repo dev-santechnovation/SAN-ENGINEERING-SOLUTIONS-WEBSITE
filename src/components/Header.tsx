@@ -108,7 +108,7 @@ export function Header() {
       >
         <div className={`wrap flex items-center justify-between gap-4 transition-[height] duration-300 ${scrolled ? 'h-[64px]' : 'h-[76px]'}`}>
           <Link to="/" aria-label="SAN Engineering Solutions, home" className="shrink-0">
-            <span className="inline-flex items-center py-1"><img src="/san-logo-color.webp" alt="SAN Engineering Solutions" width={720} height={295} className={`w-auto transition-all duration-300 ${scrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-9'}`} /></span>
+            <span className="inline-flex items-center py-1"><img src="/san-logo-color.webp" alt="SAN Engineering Solutions" width={720} height={295} className={`w-auto transition-all duration-300 ${scrolled ? 'h-11 sm:h-[52px]' : 'h-12 sm:h-[60px]'}`} /></span>
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-5 nav:flex 2xl:gap-7">
