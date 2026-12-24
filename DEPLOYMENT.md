@@ -5,11 +5,11 @@ The server needs only Docker (with Compose) and Git.
 
 ## Install (once)
 
-The repository is private, so sign in to a GitHub account that has access when `git clone` asks.
+If the repository is private, sign in to a GitHub account that has access when `git clone` asks.
 
 ```bash
-git clone https://github.com/prawinkumar2k/san-engineering-solutions.git
-cd san-engineering-solutions
+git clone https://github.com/dev-santechnovation/SAN-ENGINEERING-SOLUTIONS-WEBSITE.git
+cd SAN-ENGINEERING-SOLUTIONS-WEBSITE
 docker run --rm -it -v "${PWD}:/setup" node:24-alpine node /setup/scripts/setup-env.mjs
 docker compose up -d --build
 ```
@@ -46,7 +46,7 @@ Port 80 already in use: add `HTTP_PORT=8080` to `.env`.
 
 ## Automatic deployment (optional, Linux server)
 
-Every push to `main` is built and tested on GitHub. To have the server release it too:
+Every push to `main` is built and tested on GitHub. To have the server release it too (only with a **private** repository: on a public one, outsiders can get their code to run on a self-hosted runner):
 
 1. Clone the project to `/var/www/san` (instead of the folder above) as a normal user in the `docker` group.
 2. Add a read-only deploy key so `git fetch` works without a password (GitHub > Settings > Deploy keys), and use the SSH clone URL.
