@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+dist
+dist-server
+.env
+.env.*
+ADMIN-LOGIN.txt
+uploads
+qa
+screenshots
+*.log
