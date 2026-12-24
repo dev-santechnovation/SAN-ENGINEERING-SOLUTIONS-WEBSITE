@@ -7,10 +7,12 @@ export const engineering = {
   services: [
     {
       title: 'Product design and definition',
+      summary: 'We turn your idea into clear 3D models and drawings that can be made.',
       items: ['CAD modelling and detailing', 'Packaging in plastics and sheet metal', 'DFM, DFX and FMEA studies', 'Design automation'],
     },
     {
       title: 'Engineering analysis and certification',
+      summary: 'We test designs on the computer to find weak points before you build.',
       items: [
         'Linear and non-linear structural analysis',
         'Thermal and electromechanical coupled analysis',
@@ -20,10 +22,12 @@ export const engineering = {
     },
     {
       title: 'Embedded and electronics',
+      summary: 'We build the hardware and software that make your product work.',
       items: ['Firmware development', 'Hardware engineering', 'Application software and mobile apps', 'IoT analytics, AI and advanced analytics'],
     },
     {
       title: 'Manufacturing engineering',
+      summary: 'We plan tools, machines and factory layout so production runs smoothly.',
       items: [
         'Virtual manufacturing and facility layout',
         'Prototyping and manufacturing support',
@@ -34,6 +38,7 @@ export const engineering = {
     },
     {
       title: 'System installation',
+      summary: 'We design and fit wiring, pipes and systems so everything works together.',
       items: [
         'Harness layout design and installation',
         'System integration and validation',
@@ -44,6 +49,7 @@ export const engineering = {
     },
     {
       title: 'PLM services',
+      summary: 'We set up and support the software that manages your product data.',
       items: [
         'Implementation, integration and operations',
         'Enhancement and maintenance',

@@ -8,7 +8,6 @@ import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { SoftwareStack } from '../components/ui/SoftwareStack'
 import { engineering as e } from '../content/engineering'
-import { engineeringValueChain } from '../content/sanData'
 import { primaryCta } from '../content/site'
 import { Button } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
@@ -77,31 +76,30 @@ export default function Engineering() {
 
       <EngineeringStory />
 
-      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
+      {/* One simple view: the steps we handle in-house, then each service in a line or two */}
+      <section className="border-b border-rule bg-white py-12 lg:py-16">
         <div className="wrap">
-          <SectionHeading
-            eyebrow="Engineering Value Chain"
-            title="Design, development, and lifecycle support"
-            text="Full support: mechanical design, embedded, digital conversion, simulation, manufacturing and technical manuals."
-          />
-          <MotionList as="ol" className="mt-10 divide-y divide-rule border-y border-rule">
-            {engineeringValueChain.map((v, i) => (
-              <MotionItem
-                as="li"
-                key={v.name}
-                className="grid gap-3 py-5 transition-colors hover:bg-slate-bg/60 sm:grid-cols-[52px_1fr_auto] sm:items-start sm:px-3"
+          <h2 className="text-center">In-house expertise</h2>
+          <ol className="mt-8 grid gap-2 sm:grid-cols-2 lg:flex lg:gap-1">
+            {e.process.steps.map((step, i) => (
+              <li
+                key={step}
+                className={`flex min-h-[76px] flex-1 items-center justify-center rounded-[10px] px-4 py-3 text-center text-[15px] font-bold leading-snug text-white lg:rounded-none lg:px-5 lg:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%,16px_50%)] ${i % 2 ? 'bg-navy' : 'bg-blue'}`}
               >
-                <span className="font-mono text-xs font-semibold text-blue">0{i + 1}</span>
-                <div>
-                  <h3 className="text-lg font-semibold text-ink">{v.name}</h3>
-                  <p className="mt-1 text-sm text-steel">{v.detail}</p>
-                </div>
-                <span className="w-fit rounded-full border border-rule bg-slate-bg px-3 py-1 text-[13px] font-semibold uppercase tracking-wider text-navy">
-                  {v.phase}
-                </span>
-              </MotionItem>
+                {step}
+              </li>
             ))}
-          </MotionList>
+          </ol>
+
+          <h2 className="mt-14 text-center">Our services</h2>
+          <dl className="mx-auto mt-8 max-w-4xl space-y-4">
+            {e.services.map((service) => (
+              <div key={service.title} className="text-[17px] leading-relaxed">
+                <dt className="inline font-bold text-blue">{service.title}: </dt>
+                <dd className="inline text-ink">{service.summary}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
