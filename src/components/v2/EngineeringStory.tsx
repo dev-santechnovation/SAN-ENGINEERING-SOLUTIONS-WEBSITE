@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { engineering } from '../../content/engineering'
 import { useGsap } from '../../motion/useGsap'
@@ -31,6 +31,8 @@ function Glyph({ i, color }: { i: number; color: string }) {
 }
 
 export function EngineeringStory() {
+  // no link to the Engineering page while we are already on it
+  const onEngineering = useLocation().pathname.startsWith('/engineering-services')
   const { profile } = useMotionProfile()
   const pinned = profile === 'full'
   const root = useRef<HTMLElement>(null)
@@ -138,7 +140,7 @@ export function EngineeringStory() {
               </article>
             ))}
           </div>
-          <Link to="/engineering-services" className="cta cta--primary mt-12">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>
+          {!onEngineering && <Link to="/engineering-services" className="cta cta--primary mt-12">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>}
         </div>
       </section>
     )
@@ -177,7 +179,7 @@ export function EngineeringStory() {
               </div>
             ))}
           </div>
-          <Link to="/engineering-services" className="cta cta--primary mt-[clamp(8px,2vh,20px)] self-start !py-3">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>
+          {!onEngineering && <Link to="/engineering-services" className="cta cta--primary mt-[clamp(8px,2vh,20px)] self-start !py-3">Explore all engineering <ArrowRight className="cta-arrow h-4 w-4" /></Link>}
         </div>
 
         {/* RIGHT: imagery */}
