@@ -118,7 +118,6 @@ export function Footer() {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-5 text-xs text-steel">
           <p>© 2026 {company.name}. All rights reserved.</p>
           <div className="flex items-center gap-5">
-            <p>Perundurai · Coimbatore — Tamil Nadu, India</p>
             <button
               type="button"
               onClick={() => scrollToTarget(0)}

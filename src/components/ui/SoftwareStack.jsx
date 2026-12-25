@@ -167,9 +167,6 @@ export function SoftwareStack({ bg = 'bg-white' }) {
           </AnimatePresence>
         </div>
 
-        <p className="mt-3 text-xs text-steel">
-          Note: these are tools we work with and train on. We do not sell them and are not endorsed by their makers.
-        </p>
       </div>
     </section>
   )
