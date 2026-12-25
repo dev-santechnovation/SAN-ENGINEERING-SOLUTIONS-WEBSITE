@@ -5,6 +5,7 @@ import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
 import { FounderStory } from '../components/ui/FounderStory'
+import { GroupCompanies } from '../components/ui/GroupCompanies'
 import { CinematicTimeline } from '../components/v2/CinematicTimeline'
 import { about as a } from '../content/about'
 import {
@@ -96,6 +97,8 @@ export default function About() {
           </RevealBlock>
         </div>
       </section>
+
+      <GroupCompanies />
 
       <CTABand
         eyebrow="Work With SAN"

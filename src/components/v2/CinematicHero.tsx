@@ -14,7 +14,7 @@ const TICKER = [
 
 /**
  * Flagship hero. Entrance (GSAP timeline): grid + light → mask-revealed video → masked headline →
- * copy + CTAs → annotations. On scroll the layers separate in depth and the headline exits through a mask.
+ * copy + CTAs. On scroll the layers separate in depth and the headline exits through a mask.
  */
 export function CinematicHero() {
   const root = useRef<HTMLElement>(null)
@@ -43,7 +43,6 @@ export function CinematicHero() {
       .from(q('eyebrow'), { opacity: 0, y: 14, duration: 0.7 }, 0.45)
       .from(q('copy'), { opacity: 0, y: 28, duration: 0.8 }, 0.75)
       .from(q('cta'), { opacity: 0, y: 24, duration: 0.8, stagger: 0.09 }, 0.85)
-      .from(q('note'), { opacity: 0, x: 24, duration: 0.8, stagger: 0.12 }, 0.95)
       .from(q('scroll'), { opacity: 0, duration: 0.8 }, 1.4)
 
     if (!full) return
@@ -54,12 +53,11 @@ export function CinematicHero() {
     gsap.to(q('grid'), { yPercent: 10, ease: 'none', scrollTrigger: st })
     gsap.to(q('headline'), { yPercent: -16, clipPath: 'inset(0 0 62% 0)', ease: 'none', scrollTrigger: { ...st, end: '70% top' } })
     gsap.to(q('copyWrap'), { yPercent: -28, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '60% top' } })
-    gsap.to(q('notes'), { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '55% top' } })
 
     // ---- pointer depth ----
     const el = root.current!
     const layers = [
-      { n: 'mediaInner', k: 14 }, { n: 'notes', k: 18 }, { n: 'grid', k: -8 },
+      { n: 'mediaInner', k: 14 }, { n: 'grid', k: -8 },
     ].map(({ n, k }) => ({ k, x: gsap.quickTo(q(n), 'x', { duration: 1, ease: 'power3.out' }), y: gsap.quickTo(q(n), 'y', { duration: 1, ease: 'power3.out' }) }))
     const onMove = (e: PointerEvent) => {
       const r = el.getBoundingClientRect()
@@ -122,17 +120,6 @@ export function CinematicHero() {
             </div>
           </div>
         </div>
-
-        {/* technical annotations */}
-        <ul data-h="notes" aria-hidden="true" className="pointer-events-none absolute right-8 top-[47%] z-10 hidden space-y-10 xl:block">
-          {[['CAD', 'Parametric · Multi-CAD'], ['CAE', 'FEA · CFD · MBD'], ['CAM', 'NC / CNC · Tool & mold']].map(([a, b], i) => (
-            <li key={a} data-h="note" className="flex items-center gap-4" style={{ marginRight: `${i * 38}px` }}>
-              <span className="mono-label text-right text-white/80">{b}</span>
-              <span className="h-px w-16 bg-gradient-to-r from-transparent to-cyan" />
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-cyan/60 font-display text-[13px] font-bold tracking-wider text-cyan">{a}</span>
-            </li>
-          ))}
-        </ul>
 
         {/* scroll cue */}
         <div data-h="scroll" aria-hidden="true" className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
