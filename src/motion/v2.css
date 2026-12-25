@@ -114,3 +114,25 @@ html[data-motion='optimized'] [data-split]:not(.is-split) { animation: splitFall
 .skill-card:hover { transform: translateY(-3px); border-color: var(--color-blue); box-shadow: 0 16px 30px -16px rgba(0,87,184,.5); }
 @keyframes skillSlide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .skill-track { animation: none; } .skill-strip { overflow-x: auto; } }
+/* Home intro logo animation (components/v2/LogoMotion) */
+.logo-motion { position: relative; width: 100%; text-align: center; }
+.logo-motion svg { filter: drop-shadow(0 24px 40px rgba(0, 0, 0, .45)); }
+.logo-motion path { stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 1; animation: logoDraw 9s ease-in-out infinite; }
+.logo-motion__top { animation: logoTop 9s cubic-bezier(.22, 1, .36, 1) infinite; }
+.logo-motion__bottom { animation: logoBottom 9s cubic-bezier(.22, 1, .36, 1) infinite; }
+.logo-motion__ring { position: absolute; left: 50%; top: 40%; width: 118%; aspect-ratio: 1; border: 1px solid rgba(111, 227, 255, .35); border-radius: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0; animation: logoRing 4.5s ease-out infinite; }
+.logo-motion__ring--late { animation-delay: 2.25s; }
+.logo-motion__name { position: relative; margin-top: 1.25rem; font-family: var(--font-display); color: #fff; animation: logoName 9s ease-in-out infinite; }
+.logo-motion__name strong { display: block; font-size: 2.75rem; line-height: 1; letter-spacing: .14em; }
+.logo-motion__name span { display: block; margin-top: .5rem; font-size: .9rem; font-weight: 600; letter-spacing: .24em; color: rgba(255, 255, 255, .8); }
+@keyframes logoDraw { 0% { stroke-dashoffset: 1; fill-opacity: 0; } 22% { stroke-dashoffset: 0; fill-opacity: 0; } 34%, 92% { stroke-dashoffset: 0; fill-opacity: 1; } 100% { stroke-dashoffset: 1; fill-opacity: 0; } }
+@keyframes logoTop { 0% { transform: translate(70px, -70px); } 34%, 90% { transform: translate(0, 0); } 100% { transform: translate(70px, -70px); } }
+@keyframes logoBottom { 0% { transform: translate(-70px, 70px); } 34%, 90% { transform: translate(0, 0); } 100% { transform: translate(-70px, 70px); } }
+@keyframes logoRing { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0; } }
+@keyframes logoName { 0%, 24% { opacity: 0; transform: translateY(14px); } 40%, 92% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-motion *, .logo-motion path { animation: none; }
+  .logo-motion__ring { display: none; }
+}
+/* on small screens only the faint mark sits behind the words */
+@media (max-width: 1023px) { .logo-motion__name { display: none; } }

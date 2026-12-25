@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { useGsap } from '../../motion/useGsap'
-import { useMotionProfile } from '../../motion/MotionProvider'
 import { SplitReveal } from '../../motion/components/SplitReveal'
 import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 import { MagneticCTA } from '../../motion/components/MagneticCTA'
 import { MarqueeStrip } from '../ui/MarqueeStrip'
-import { SHOWREEL_TRACKS } from '../../content/showreelTracks'
+import { LogoMotion } from './LogoMotion'
 
 const TICKER = [
   'Product Development', 'CAD / CAM / CAE', 'Design & Checking', 'Data Conversion', 'Permanent & Contract Staffing',
@@ -13,25 +12,11 @@ const TICKER = [
 ]
 
 /**
- * Flagship hero. Entrance (GSAP timeline): grid + light → mask-revealed video → masked headline →
+ * Flagship hero. Entrance (GSAP timeline): grid + light → logo animation → masked headline →
  * copy + CTAs. On scroll the layers separate in depth and the headline exits through a mask.
  */
 export function CinematicHero() {
   const root = useRef<HTMLElement>(null)
-  const video = useRef<HTMLVideoElement>(null)
-  const { profile } = useMotionProfile()
-  const track = SHOWREEL_TRACKS[0]
-  const playVideo = profile === 'full' || profile === 'optimized'
-
-  // Pause the background video whenever the hero is off-screen
-  useEffect(() => {
-    const v = video.current
-    if (!v || !playVideo) return
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.05 })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [playVideo])
-
   useGsap(root, ({ gsap, full, reduced }) => {
     const q = (s: string) => gsap.utils.toArray<HTMLElement>(`[data-h="${s}"]`, root.current)
     if (reduced) return
@@ -74,27 +59,14 @@ export function CinematicHero() {
   return (
     <>
       <section ref={root} aria-label="SAN Engineering Solutions" className="on-navy noise relative isolate flex min-h-[640px] flex-col overflow-hidden bg-midnight text-white lg:h-[100svh] lg:max-h-[1100px] lg:min-h-[720px]">
-        {/* depth layer 0 — cinematic media, revealed through a mask */}
+        {/* depth layer 0 — deep blue backdrop */}
         <div data-h="media" className="absolute inset-0">
-          <div data-h="mediaInner" className="absolute -inset-[6%]">
-            <img src={track.poster} alt="" className="h-full w-full object-cover" fetchPriority="high" />
-            {playVideo && (
-              <video
-                ref={video}
-                className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000 data-[on=true]:opacity-100"
-                src={track.src}
-                poster={track.poster}
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-hidden="true"
-                onPlaying={(e) => (e.currentTarget.dataset.on = 'true')}
-              />
-            )}
-          </div>
-          <div className="absolute inset-0 bg-[linear-gradient(95deg,#050e1c_8%,rgba(5,14,28,.86)_42%,rgba(7,20,38,.35)_100%)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(0deg,#050e1c_0%,transparent_38%)]" />
+          <div data-h="mediaInner" className="absolute -inset-[6%] bg-[radial-gradient(60%_70%_at_78%_45%,#0d3a72_0%,#071a36_45%,#050e1c_100%)]" />
+        </div>
+
+        {/* the animated logo: beside the words on wide screens, faint behind them on small ones */}
+        <div aria-hidden="true" className="pointer-events-none absolute right-[-12%] top-[14%] w-[70%] max-w-[340px] opacity-20 lg:right-[6%] lg:top-1/2 lg:w-[28%] lg:max-w-[380px] lg:-translate-y-1/2 lg:opacity-100">
+          <div data-h="logo"><LogoMotion /></div>
         </div>
 
         {/* depth layer 1 — grid and light */}
@@ -105,8 +77,8 @@ export function CinematicHero() {
         <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 pb-8 pt-28 sm:px-8 lg:pb-10 lg:pt-28">
           <p data-h="eyebrow" className="mono-label mb-6 flex items-center gap-3 text-cyan">SAN Engineering in Motion
           </p>
-          <div data-h="headline" className="lg:max-w-[1100px]">
-            <SplitReveal as="h1" when="load" delay={0.45} className="hero-title !text-white">
+          <div data-h="headline" className="lg:max-w-[68%]">
+            <SplitReveal as="h1" when="load" delay={0.45} className="hero-title !text-white lg:!text-[clamp(2.6rem,4.7vw,4.6rem)]">
               Engineering Solutions. <span className="text-amber">Powered by People.</span>
             </SplitReveal>
           </div>
