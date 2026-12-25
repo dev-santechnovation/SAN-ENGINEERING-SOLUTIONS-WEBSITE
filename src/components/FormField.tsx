@@ -16,6 +16,24 @@ interface Props {
   children?: ReactNode
 }
 
+/** Red star for a mandatory field, read out as "(required)". */
+export function Req() {
+  return (
+    <>
+      <span aria-hidden="true" className="ml-1 text-danger [.on-navy_&]:text-[#ff8a80]">*</span>
+      <span className="sr-only"> (required)</span>
+    </>
+  )
+}
+
+export function RequiredNote() {
+  return (
+    <p className="caption">
+      <span aria-hidden="true" className="text-danger [.on-navy_&]:text-[#ff8a80]">*</span> Required field
+    </p>
+  )
+}
+
 const field =
   'w-full border border-rule bg-white px-4 text-ink transition-colors focus:border-2 focus:border-blue focus:outline-none aria-[invalid=true]:border-2 aria-[invalid=true]:border-navy'
 
@@ -34,7 +52,7 @@ export function FormField({ label, name, as = 'input', required, error, hint, ch
     <div>
       <label htmlFor={id} className="mb-1.5 block font-semibold">
         {label}
-        {required ? <span className="sr-only"> (required)</span> : null}
+        {required ? <Req /> : null}
       </label>
       {as === 'textarea' ? (
         <textarea {...common} defaultValue={rest.defaultValue} className={`${field} min-h-36 py-3`} />

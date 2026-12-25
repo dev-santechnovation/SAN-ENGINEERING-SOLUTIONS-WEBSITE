@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Loader2, Paperclip } from 'lucide-react'
 import { allIndustries } from '../../content/sanData'
 import { engineering } from '../../content/engineering'
 import { contactSchema, fileRules, checkFile } from '../../lib/schemas'
+import { Req, RequiredNote } from '../FormField'
 
 type Need = 'engineering' | 'staffing' | 'training'
 const NEEDS: { v: Need; label: string; hint: string }[] = [
@@ -121,6 +122,7 @@ export function ProjectWizard() {
   return (
     <form onSubmit={(e) => { e.preventDefault(); if (step === 5) void submit(); else next() }} noValidate aria-label="Project enquiry">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={d.website} onChange={(e) => set('website', e.target.value)} className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      <div className="mb-4"><RequiredNote /></div>
       {/* progress */}
       <div className="mb-8" aria-label={`Step ${step + 1} of ${STEPS.length}: ${STEPS[step]}`}>
         <div className="flex justify-between">
@@ -137,7 +139,7 @@ export function ProjectWizard() {
         <AnimatePresence mode="wait" custom={dir.current} initial={false}>
           <motion.div key={step} custom={dir.current} variants={variants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
             <h3 ref={head} tabIndex={-1} className="font-display text-2xl font-extrabold outline-none sm:text-3xl">
-              {['Which industry is this for?', 'What do you need?', 'Tell us about the requirement', 'Timeline and budget', 'How can we reach you?', 'Review and send'][step]}
+              {['Which industry is this for?', 'What do you need?', 'Tell us about the requirement', 'Timeline and budget', 'How can we reach you?', 'Review and send'][step]}{step < 2 && <Req />}
             </h3>
 
             {step === 0 && (
@@ -161,7 +163,7 @@ export function ProjectWizard() {
                   </div><Err k="need" />
                 </fieldset>
                 {d.need && (
-                  <fieldset><legend className="mb-2 font-semibold">Service</legend>
+                  <fieldset><legend className="mb-2 font-semibold">Service<Req /></legend>
                     <div className="grid gap-2 sm:grid-cols-2">
                       {SERVICES[d.need].map((s) => (
                         <label key={s} className="relative"><input type="radio" name="service" value={s} checked={d.serviceRequired === s} onChange={() => set('serviceRequired', s)} className="peer sr-only" /><span className={`block ${pill(d.serviceRequired === s)}`}>{s}</span></label>
@@ -175,7 +177,7 @@ export function ProjectWizard() {
 
             {step === 2 && (
               <div className="mt-6 space-y-5">
-                <div><label htmlFor="w-msg" className="mb-1.5 block font-semibold">Project requirements</label>
+                <div><label htmlFor="w-msg" className="mb-1.5 block font-semibold">Project requirements<Req /></label>
                   <textarea id="w-msg" rows={6} value={d.message} onChange={(e) => set('message', e.target.value)} aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-err' : undefined} placeholder="What are you building or hiring for? Roles, scope, tools, location…" className={`w-full border bg-white p-4 text-ink focus:border-blue focus:outline-none ${errors.message ? 'border-danger' : 'border-rule'}`} /><Err k="message" /></div>
                 <div><label htmlFor="w-file" className="mb-1.5 flex items-center gap-2 font-semibold"><Paperclip className="h-4 w-4" />Attachment <span className="font-normal text-steel">(optional · {fileRules.contact.label})</span></label>
                   <input id="w-file" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg,.step,.stp,.dwg" onChange={(e) => set('file', e.target.files?.[0] ?? null)} className="block w-full text-sm file:mr-4 file:border-0 file:bg-navy file:px-4 file:py-2.5 file:font-semibold file:text-white" /><Err k="file" /></div>
@@ -191,11 +193,11 @@ export function ProjectWizard() {
 
             {step === 4 && (
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                {([['name', 'Your name', 'text', 'name'], ['company', 'Company', 'text', 'organization'], ['email', 'Work email', 'email', 'email'], ['phone', 'Phone (optional)', 'tel', 'tel']] as const).map(([k, label, type, ac]) => (
-                  <div key={k}><label htmlFor={`w-${k}`} className="mb-1.5 block font-semibold">{label}</label>
+                {([['name', 'Your name', 'text', 'name'], ['company', 'Company (optional)', 'text', 'organization'], ['email', 'Work email', 'email', 'email'], ['phone', 'Phone (optional)', 'tel', 'tel']] as const).map(([k, label, type, ac]) => (
+                  <div key={k}><label htmlFor={`w-${k}`} className="mb-1.5 block font-semibold">{label}{(k === 'name' || k === 'email') && <Req />}</label>
                     <input id={`w-${k}`} type={type} autoComplete={ac} value={d[k]} onChange={(e) => set(k, e.target.value)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `${k}-err` : undefined} className={inp(k)} /><Err k={k} /></div>
                 ))}
-                <div className="sm:col-span-2"><label className="flex cursor-pointer items-start gap-3 text-sm text-steel"><input type="checkbox" checked={d.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} className="mt-1 h-4 w-4 accent-blue" /><span>I agree that SAN Engineering Solutions may contact me about this enquiry. Details are used only to respond and are not shared.</span></label><Err k="consent" /></div>
+                <div className="sm:col-span-2"><label className="flex cursor-pointer items-start gap-3 text-sm text-steel"><input type="checkbox" checked={d.consent} onChange={(e) => set('consent', e.target.checked)} aria-invalid={!!errors.consent} className="mt-1 h-4 w-4 accent-blue" /><span>I agree that SAN Engineering Solutions may contact me about this enquiry. Details are used only to respond and are not shared.<Req /></span></label><Err k="consent" /></div>
               </div>
             )}
 

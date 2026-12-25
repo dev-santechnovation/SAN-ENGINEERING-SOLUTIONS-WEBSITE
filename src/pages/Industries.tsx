@@ -59,7 +59,7 @@ export default function Industries() {
         eyebrow="Industry Explorer"
         title={<>Industries we serve</>}
         text={<>Engineering design, technical staffing and hiring for major industrial and technology sectors.</>}
-        image="industry-heavy-engineering.webp"
+        slides={allIndustries.map((i) => ({ image: i.image, label: i.name }))}
       >
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter industries">
           {FILTERS.map((f) => {

@@ -1,5 +1,5 @@
 import { useSiteContent } from '../lib/siteContent'
-import { PageHero } from '../components/ui/PageHero'
+import { AboutSlider } from '../components/v2/AboutSlider'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
@@ -13,7 +13,6 @@ import {
 } from '../content/sanData'
 import { primaryCta } from '../content/site'
 import { growth } from '../content/growth'
-import { Button } from '../components/Button'
 import { LineChart } from '../components/LineChart'
 import { usePageMeta } from '../components/usePageMeta'
 
@@ -22,16 +21,7 @@ export default function About() {
   usePageMeta('about')
   return (
     <>
-      <PageHero
-        crumb="About Us"
-        eyebrow="About SAN"
-        title={<>Engineering &amp; Technical Workforce Partner Since 2017</>}
-        text={<>{a.who.paragraphs[0]}</>}
-        image="office-coimbatore-hall.webp"
-      >
-        <Button to="/about-us#group" variant="primary">Our Group Story</Button>
-        <Button to={primaryCta.to} variant="glass">Contact us</Button>
-      </PageHero>
+      <AboutSlider />
 
       <section className="border-b border-rule bg-white/68 py-12 lg:py-16">
         <div className="wrap flex flex-col items-center gap-8 text-center">

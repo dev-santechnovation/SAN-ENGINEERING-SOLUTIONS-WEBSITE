@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { GraduationCap, Briefcase, Rocket, Building2, UsersRound } from 'lucide-react'
+import { Briefcase, Rocket, Building2, UsersRound } from 'lucide-react'
 import { AnimatedCounter } from './AnimatedCounter'
 import type { Leadership } from '../../lib/siteContent'
 
@@ -32,9 +32,9 @@ export function FounderStory({ leader }: { leader: Leadership }) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <motion.div {...fade} className="lg:col-span-4">
             <div className="mx-auto max-w-[340px] lg:sticky lg:top-28">
-              <img src={leader.photo} alt={`${leader.name}, ${leader.title} of SAN Engineering Solutions`} width={720} height={960} loading="lazy" className="aspect-[4/5] w-full rounded-[18px] object-cover object-top shadow-[0_24px_50px_-30px_rgba(7,25,51,.5)]" />
+              <img src={leader.photo} alt={`${leader.name}, ${leader.title}`} width={720} height={960} loading="lazy" className="aspect-[4/5] w-full rounded-[18px] object-cover object-top shadow-[0_24px_50px_-30px_rgba(7,25,51,.5)]" />
               <p className="mt-5 font-display text-2xl font-extrabold text-ink">{leader.name}</p>
-              <p className="font-semibold text-blue">{leader.title}, SAN Engineering Solutions</p>
+              <p className="font-semibold text-blue">{leader.title}</p>
               <blockquote className="mt-4  leading-relaxed text-steel">
                 Leading people, projects and technology to give engineering and staffing services for a better future.
               </blockquote>
@@ -47,8 +47,7 @@ export function FounderStory({ leader }: { leader: Leadership }) {
               <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-steel">From Mechanical Engineer to Business Leader, with 25+ years of experience in top global companies. SAN Engineering Solutions offers engineering, technology, training and staffing services that help industries build, run and grow well.</p>
             </motion.div>
 
-            <p className="mt-8 flex items-center gap-3 rounded-[16px] border border-rule bg-white p-4 font-semibold text-ink"><GraduationCap className="h-6 w-6 shrink-0 text-blue" aria-hidden="true" />Education: Mechanical Engineering</p>
-            <ol aria-label="Career journey" className="relative mt-4 space-y-4 before:absolute before:bottom-10 before:left-[43px] before:top-10 before:w-0.5 before:bg-gradient-to-b before:from-blue/15 before:to-blue sm:before:left-[59px]">
+            <ol aria-label="Career journey" className="relative mt-8 space-y-4 before:absolute before:bottom-10 before:left-[43px] before:top-10 before:w-0.5 before:bg-gradient-to-b before:from-blue/15 before:to-blue sm:before:left-[59px]">
               {CAREER.map((c, i) => (
                 <motion.li key={c.company} initial={{ opacity: 0, x: 28 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.08 }} className="group relative flex items-center gap-4 rounded-[16px] border border-rule bg-white p-3 shadow-[0_14px_30px_-24px_rgba(7,25,51,.45)] transition-colors hover:border-blue sm:gap-5 sm:p-4">
                   <span className={`relative flex h-16 w-16 shrink-0 items-center justify-center rounded-[14px] border-2 bg-white p-1.5 transition-transform duration-300 group-hover:scale-110 sm:h-24 sm:w-24 sm:p-2 ${c.now ? 'border-blue' : 'border-rule'}`}>

@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
-import { FormField, Honeypot } from './FormField'
+import { z } from 'zod'
+import { FormField, Honeypot, Req, RequiredNote } from './FormField'
 import { useEnquiryForm } from '../lib/useEnquiryForm'
 import type { Status } from '../lib/useEnquiryForm'
 import { contactSchema, trainingSchema, resumeSchema, fileRules } from '../lib/schemas'
@@ -46,8 +47,9 @@ export function ContactForm() {
   })
   return (
     <form ref={f.formRef} onSubmit={f.onSubmit} noValidate className="relative grid gap-6">
+      <RequiredNote />
       <fieldset aria-describedby={f.errors.need ? 'need-err' : undefined}>
-        <legend className="mb-2 font-semibold">I need help with</legend>
+        <legend className="mb-2 font-semibold">I need help with<Req /></legend>
         <div className="grid grid-cols-3 gap-0 border border-rule">
           {needs.map((n, i) => (
             <label key={n.value} className={`relative ${i ? 'border-l border-rule' : ''}`}>
@@ -134,6 +136,7 @@ export function TrainingForm({ program, onNavy }: { program?: string; onNavy?: b
       noValidate
       className={`relative grid gap-6 ${onNavy ? 'on-navy [&_label]:text-white' : ''}`}
     >
+      <RequiredNote />
       <div className="grid gap-6 sm:grid-cols-2">
         <FormField label="Name" name="name" required autoComplete="name" error={f.errors.name} />
         <FormField label="Email" name="email" type="email" inputMode="email" required autoComplete="email" error={f.errors.email} />
@@ -182,6 +185,7 @@ export function ResumeForm({ defaultField = '', job }: { defaultField?: string; 
   })
   return (
     <form key={`${defaultField}|${job?.id ?? ""}`} ref={f.formRef} onSubmit={f.onSubmit} noValidate className="relative grid gap-6">
+      <RequiredNote />
       <div className="grid gap-6 sm:grid-cols-2">
         <FormField label="Name" name="name" required autoComplete="name" error={f.errors.name} />
         <FormField label="Email" name="email" type="email" inputMode="email" required autoComplete="email" error={f.errors.email} />
@@ -244,12 +248,16 @@ export function ResumeForm({ defaultField = '', job }: { defaultField?: string; 
   )
 }
 
+// Hiring requests also need the company name; general enquiries do not.
+const hiringSchema = contactSchema.extend({ company: z.string().trim().min(1, 'Enter your company').max(200) })
+
 export function ClientHiringForm() {
-  const f = useEnquiryForm({ endpoint: '/api/contact', schema: contactSchema, fileField: 'attachment', fileRule: fileRules.contact })
+  const f = useEnquiryForm({ endpoint: '/api/contact', schema: hiringSchema, fileField: 'attachment', fileRule: fileRules.contact })
   return (
     <form ref={f.formRef} onSubmit={f.onSubmit} noValidate className="relative grid gap-6">
       <input type="hidden" name="need" value="staffing" />
       <input type="hidden" name="source" value="client-hiring" />
+      <RequiredNote />
       <div className="grid gap-6 sm:grid-cols-2">
         <FormField label="Your name" name="name" required autoComplete="name" error={f.errors.name} />
         <FormField label="Company" name="company" required autoComplete="organization" error={f.errors.company} />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { BlogBody } from '../ui/BlogBody'
 import { postDate, type Post } from '../../lib/usePosts'
+import { Req } from '../FormField'
 
 type Request = <T>(path: string, init?: RequestInit) => Promise<T>
 type Draft = Omit<Post, '_id' | 'publishedAt' | 'body'> & { _id?: string; body: string }
@@ -134,7 +135,7 @@ export function BlogAdmin({ request }: { request: Request }) {
           </div>
         ) : (
           <>
-            <label className="text-sm font-semibold text-ink">Title<input className={input} maxLength={160} value={draft.title} onChange={(e) => set('title', e.target.value)} /></label>
+            <label className="text-sm font-semibold text-ink">Title<Req /><input required className={input} maxLength={160} value={draft.title} onChange={(e) => set('title', e.target.value)} /></label>
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="text-sm font-semibold text-ink">Category<input className={input} maxLength={40} placeholder="e.g. Engineering" value={draft.category} onChange={(e) => set('category', e.target.value)} /></label>
               <label className="text-sm font-semibold text-ink">Author<input className={input} maxLength={80} value={draft.author} onChange={(e) => set('author', e.target.value)} /></label>

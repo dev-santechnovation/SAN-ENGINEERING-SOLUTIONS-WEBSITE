@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useGsap } from '../../motion/useGsap'
 import { useMotionProfile } from '../../motion/MotionProvider'
 import { SplitReveal } from '../../motion/components/SplitReveal'
@@ -27,9 +27,17 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
  *   position?: string,
  *   variant?: 'curtain' | 'wire' | 'center',
  *   accent?: string,
+ *   slides?: { image: string, label: string }[],
  * }} props
  */
-export function PageHero({ crumb = '', eyebrow = '', index = '', title, text = null, image = '', videoSrc = '', alt = '', children = null, aside = null, tall = false, position = 'center', variant = 'curtain', accent = '#ff961b' }) {
+export function PageHero({ crumb = '', eyebrow = '', index = '', title, text = null, image = '', videoSrc = '', alt = '', children = null, aside = null, tall = false, position = 'center', variant = 'curtain', accent = '#ff961b', slides = [] }) {
+  const [slide, setSlide] = useState(0)
+  const count = slides.length
+  useEffect(() => {
+    if (count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setSlide((i) => (i + 1) % count), 3500)
+    return () => clearInterval(t)
+  }, [count])
   const root = useRef(null)
   const { profile } = useMotionProfile()
   const playVideo = videoSrc && profile === 'full'
@@ -56,13 +64,20 @@ export function PageHero({ crumb = '', eyebrow = '', index = '', title, text = n
       {/* media */}
       <div data-p="media" className={`absolute inset-0 -z-30 ${variant === 'wire' ? 'lg:left-[46%]' : ''}`}>
         <div data-p="img" className="absolute -inset-[4%]">
-          {image && <img src={`/images/${image}`} alt={alt} loading="eager" fetchPriority="high" style={{ objectPosition: position }} className="h-full w-full object-cover" />}
+          {slides.map((s, i) => {
+            const prev = (slide - 1 + count) % count
+            // current sits in view, the last one leaves to the left, the rest wait on the right
+            const place = i === slide ? 'translate-x-0 transition-transform' : i === prev ? '-translate-x-full transition-transform' : 'translate-x-full'
+            return <img key={s.image} src={`/images/${s.image}`} alt="" loading={i < 2 ? 'eager' : 'lazy'} className={`absolute inset-0 h-full w-full object-cover duration-1000 ease-in-out ${place}`} />
+          })}
+          {image && !count && <img src={`/images/${image}`} alt={alt} loading="eager" fetchPriority="high" style={{ objectPosition: position }} className="h-full w-full object-cover" />}
           {playVideo && <video src={videoSrc} poster={image ? `/images/${image}` : undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />}
         </div>
       </div>
-      <div aria-hidden="true" className={`absolute inset-0 -z-20 ${variant === 'wire' ? 'bg-[linear-gradient(90deg,#050e1c_46%,rgba(5,14,28,.15)_70%,rgba(5,14,28,.55))]' : variant === 'center' ? 'bg-midnight/80' : 'bg-[linear-gradient(95deg,#050e1c_10%,rgba(5,14,28,.82)_45%,rgba(5,14,28,.4))]'}`} />
+      <div aria-hidden="true" className={`absolute inset-0 -z-20 ${variant === 'wire' ? 'bg-[linear-gradient(90deg,#050e1c_46%,rgba(5,14,28,.15)_70%,rgba(5,14,28,.55))]' : variant === 'center' ? (count ? 'bg-midnight/65' : 'bg-midnight/80') : 'bg-[linear-gradient(95deg,#050e1c_10%,rgba(5,14,28,.82)_45%,rgba(5,14,28,.4))]'}`} />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-20 h-1/3 bg-gradient-to-t from-midnight to-transparent" />
       <div className="absolute inset-0 -z-10"><TechnicalGrid /></div>
+      {count > 0 && <p aria-hidden="true" className="absolute bottom-4 right-5 rounded-full bg-midnight/80 px-4 py-1.5 text-sm font-semibold text-white">{slides[slide].label}</p>}
       {index && <span aria-hidden="true" className="sec-num pointer-events-none absolute -bottom-4 right-4 -z-10 text-white hidden lg:block">{index}</span>}
       <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan/60 to-transparent" />
       <span aria-hidden="true" className="absolute bottom-0 left-0 h-1 w-24" style={{ background: accent }} />

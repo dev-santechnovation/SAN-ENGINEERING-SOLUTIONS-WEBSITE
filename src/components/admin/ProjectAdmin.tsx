@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Req } from '../FormField'
 
 type Request = <T>(path: string, init?: RequestInit) => Promise<T>
 interface Item {
@@ -98,7 +99,7 @@ export function ProjectAdmin({ request }: { request: Request }) {
           <button className={btn} onClick={() => { setDraft(null); setError('') }}>Close</button>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className={label}>Project name<input className={input} maxLength={160} value={draft.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label className={label}>Project name<Req /><input required className={input} maxLength={160} value={draft.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label className={label}>Industry<input className={input} maxLength={60} placeholder="e.g. Automotive" value={draft.industry} onChange={(e) => set('industry', e.target.value)} /></label>
         </div>
         <label className={label}>Short description (shown on the card)<textarea className={input} rows={2} maxLength={400} value={draft.summary} onChange={(e) => set('summary', e.target.value)} /></label>

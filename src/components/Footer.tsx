@@ -21,8 +21,8 @@ const FOOTER_COMPANY = [
   { label: 'Products', to: '/products' },
   { label: 'Projects', to: '/projects' },
   { label: 'Blogs', to: '/blogs' },
-  { label: 'Careers — Job Seekers', to: '/careers' },
-  { label: 'Careers — Employers', to: '/careers?track=client' },
+  { label: 'Careers', to: '/careers' },
+  { label: 'Hire Employees', to: '/careers?track=client' },
   { label: 'Contact Us', to: '/contact-us' },
 ]
 

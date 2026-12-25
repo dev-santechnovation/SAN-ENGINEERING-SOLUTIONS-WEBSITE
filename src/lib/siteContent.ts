@@ -15,8 +15,8 @@ export interface Leadership {
 }
 
 export const defaultLeadership: Leadership = {
-  name: 'Senthilkumar V S',
-  title: 'Founder & CEO',
+  name: 'Senthilkumar V S, B.E.',
+  title: 'Founder and CEO of SAN Group of Companies',
   photo: '/images/founder-ceo.webp',
   bio: [
     'Senthilkumar V S is the founder and CEO of SAN Engineering Solutions. He looks after business operations, technology and overall planning. SAN provides engineering, technology, training and staffing services.',

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { BlogAdmin } from '../components/admin/BlogAdmin'
 import { ProjectAdmin } from '../components/admin/ProjectAdmin'
 import { careerFields } from '../content/forms'
+import { Req } from '../components/FormField'
 import { siteDefaults } from '../lib/siteContent'
 import type { ContactContent, Leadership, Testimonial } from '../lib/siteContent'
 
@@ -190,8 +191,8 @@ function Submissions({ token }: { token: string }) {
                 }}
               >
                 <p className="text-xs text-steel">Sends to {s.email} from the support mailbox.</p>
-                <input name="subject" required className={input} placeholder="Subject" defaultValue={`Re: your enquiry to SAN Engineering Solutions`} />
-                <textarea name="body" required rows={5} className={input} placeholder={`Hi ${s.name},\n\n`} />
+                <input name="subject" required className={input} placeholder="Subject *" defaultValue={`Re: your enquiry to SAN Engineering Solutions`} />
+                <textarea name="body" required rows={5} className={input} placeholder={`Message *\n\nHi ${s.name},`} />
                 <button className="justify-self-start rounded-[4px] bg-navy px-5 py-2 font-semibold text-white hover:bg-blue">Send email</button>
               </form>
             )}
@@ -398,9 +399,9 @@ function Openings({ token }: { token: string }) {
   return (
     <div>
       <form onSubmit={add} className="grid gap-3 border border-rule bg-slate-bg p-5 sm:grid-cols-2">
-        <input name="title" required placeholder="Job title" className={input} />
+        <input name="title" required placeholder="Job title *" className={input} />
         <select name="field" required className={input} defaultValue="">
-          <option value="" disabled>Field</option>
+          <option value="" disabled>Field *</option>
           {careerFields.map((f) => <option key={f}>{f}</option>)}
         </select>
         <input name="client" placeholder="Client (e.g. HCL Technologies). Leave empty for SAN's own opening" className={`${input} sm:col-span-2`} />
@@ -432,7 +433,7 @@ function Openings({ token }: { token: string }) {
                 }
               }}
             >
-              <input name="title" required defaultValue={o.title} className={input} />
+              <input name="title" required aria-label="Job title" title="Job title (required)" defaultValue={o.title} className={input} />
               <select name="field" required defaultValue={o.field} className={input}>{careerFields.map((f) => <option key={f}>{f}</option>)}</select>
               <input name="client" defaultValue={o.client ?? ''} placeholder="Client (empty = SAN)" className={`${input} sm:col-span-2`} />
               <input name="location" defaultValue={o.location ?? ''} placeholder="Location" className={input} />
@@ -531,7 +532,7 @@ function SiteContent({ token }: { token: string }) {
         <h2 className="!text-xl">Contact details</h2>
         <p className="text-xs text-steel">Shown in the footer, the Contact page, the About page and the Home page call-to-action.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <label className="text-sm font-semibold text-ink">Email<input className={input} value={contact.email} onChange={(e) => set('email', e.target.value)} /></label>
+          <label className="text-sm font-semibold text-ink">Email<Req /><input className={input} required value={contact.email} onChange={(e) => set('email', e.target.value)} /></label>
           <label className="text-sm font-semibold text-ink">Working hours<input className={input} value={contact.hours} onChange={(e) => set('hours', e.target.value)} /></label>
           <label className="text-sm font-semibold text-ink">Phone numbers (one per line)
             <textarea className={input} rows={2} value={contact.phones.join('\n')} onChange={(e) => set('phones', e.target.value.split('\n').map((x) => x.trim()).filter(Boolean))} />
@@ -542,7 +543,7 @@ function SiteContent({ token }: { token: string }) {
         {contact.offices.map((o, i) => (
           <div key={i} className="mt-2 grid gap-2 border border-rule p-3 sm:grid-cols-4">
             {(['city', 'street', 'locality', 'postalCode'] as const).map((f) => (
-              <input key={f} className={`${input} ${f === 'street' ? 'sm:col-span-2' : ''}`} placeholder={f} value={o[f]}
+              <input key={f} className={`${input} ${f === 'street' ? 'sm:col-span-2' : ''}`} placeholder={f === 'city' || f === 'street' ? `${f} *` : f} required={f === 'city' || f === 'street'} value={o[f]}
                 onChange={(e) => set('offices', contact.offices.map((x, j) => (j === i ? { ...x, [f]: e.target.value } : x)))} />
             ))}
             <button className={btn} onClick={() => set('offices', contact.offices.filter((_, j) => j !== i))}>Remove office</button>
@@ -557,9 +558,9 @@ function SiteContent({ token }: { token: string }) {
         <p className="text-xs text-steel">Shown on the Home page. Untick "Show" to hide one without deleting it. Use real, approved client quotes only.</p>
         {tests.map((t, i) => (
           <div key={i} className="mt-3 grid gap-2 border border-rule p-3">
-            <textarea className={input} rows={2} placeholder="Quote" value={t.quote} onChange={(e) => setTests(tests.map((x, j) => (j === i ? { ...x, quote: e.target.value } : x)))} />
+            <textarea className={input} rows={2} placeholder="Quote *" required value={t.quote} onChange={(e) => setTests(tests.map((x, j) => (j === i ? { ...x, quote: e.target.value } : x)))} />
             <div className="flex flex-wrap items-center gap-3">
-              <input className={`${input} !w-auto min-w-64 flex-1`} placeholder="Credit, e.g. Engineering Manager, automotive client" value={t.by} onChange={(e) => setTests(tests.map((x, j) => (j === i ? { ...x, by: e.target.value } : x)))} />
+              <input className={`${input} !w-auto min-w-64 flex-1`} placeholder="Credit *, e.g. Engineering Manager, automotive client" required value={t.by} onChange={(e) => setTests(tests.map((x, j) => (j === i ? { ...x, by: e.target.value } : x)))} />
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={t.visible} onChange={(e) => setTests(tests.map((x, j) => (j === i ? { ...x, visible: e.target.checked } : x)))} /> Show</label>
               <button className={btn} onClick={() => setTests(tests.filter((_, j) => j !== i))}>Delete</button>
             </div>
@@ -582,7 +583,7 @@ function SiteContent({ token }: { token: string }) {
           </div>
           <div className="grid gap-3">
             <div className="grid gap-3 sm:grid-cols-2">
-              <input className={input} placeholder="Name" value={lead.name} onChange={(e) => setLead({ ...lead, name: e.target.value })} />
+              <input className={input} placeholder="Name *" required value={lead.name} onChange={(e) => setLead({ ...lead, name: e.target.value })} />
               <input className={input} placeholder="Title" value={lead.title} onChange={(e) => setLead({ ...lead, title: e.target.value })} />
             </div>
             <textarea className={input} rows={10} placeholder="Biography (blank line between paragraphs)" value={lead.bio} onChange={(e) => setLead({ ...lead, bio: e.target.value })} />
@@ -640,9 +641,9 @@ function Settings({ token }: { token: string }) {
       <section className="border border-rule bg-white p-5">
         <h2 className="!text-xl">Change password</h2>
         <form onSubmit={change} className="mt-3 grid gap-3">
-          <input name="current" type="password" required placeholder="Current password" autoComplete="current-password" className={input} />
-          <input name="next" type="password" required minLength={8} placeholder="New password (8+ characters)" autoComplete="new-password" className={input} />
-          <input name="again" type="password" required minLength={8} placeholder="Repeat new password" autoComplete="new-password" className={input} />
+          <input name="current" type="password" required placeholder="Current password *" autoComplete="current-password" className={input} />
+          <input name="next" type="password" required minLength={8} placeholder="New password * (8+ characters)" autoComplete="new-password" className={input} />
+          <input name="again" type="password" required minLength={8} placeholder="Repeat new password *" autoComplete="new-password" className={input} />
           <button className="justify-self-start rounded-[4px] bg-navy px-5 py-2 font-semibold text-white hover:bg-blue">Change password</button>
           {msg && <p className="text-sm font-semibold text-blue">{msg}</p>}
           {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
@@ -710,8 +711,8 @@ export default function Admin() {
           <h1 className="mt-5 text-center !text-2xl">Admin sign in</h1>
           <p className="mt-1 text-center text-sm text-steel">Manage submissions, jobs and site content</p>
           <form onSubmit={login} className="mt-6 grid gap-3">
-            <input name="username" placeholder="Username" autoComplete="username" className={input} />
-            <input name="password" type="password" placeholder="Password" autoComplete="current-password" className={input} />
+            <input name="username" required placeholder="Username *" autoComplete="username" className={input} />
+            <input name="password" type="password" required placeholder="Password *" autoComplete="current-password" className={input} />
             <button className="rounded-[4px] bg-amber px-5 py-2.5 font-bold text-white hover:bg-orange">Sign in</button>
             {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
           </form>
