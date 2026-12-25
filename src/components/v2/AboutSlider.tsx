@@ -22,6 +22,15 @@ export function AboutSlider() {
   const reduce = useReducedMotion()
   const show = (n: number, d: number) => setSlide([(n + slides.length) % slides.length, d])
 
+  // fetch and decode the pictures early, so a slide never arrives blank
+  useEffect(() => {
+    slides.forEach((item) => {
+      const img = new Image()
+      img.src = `/images/${item.image}`
+      img.decode().catch(() => {})
+    })
+  }, [])
+
   // runs on its own until the pause button is pressed
   useEffect(() => {
     if (paused) return
