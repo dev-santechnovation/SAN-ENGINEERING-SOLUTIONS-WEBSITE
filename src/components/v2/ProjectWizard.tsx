@@ -7,21 +7,18 @@ import { engineering } from '../../content/engineering'
 import { contactSchema, fileRules, checkFile } from '../../lib/schemas'
 import { Req, RequiredNote } from '../FormField'
 
-type Need = 'engineering' | 'staffing' | 'training'
+type Need = 'engineering' | 'staffing'
 const NEEDS: { v: Need; label: string; hint: string }[] = [
   { v: 'engineering', label: 'Engineering', hint: 'Design, analysis, data conversion, PLM' },
   { v: 'staffing', label: 'Workforce', hint: 'Contract, permanent, contract-to-hire, ODC' },
-  { v: 'training', label: 'Training', hint: 'Programs for engineers and institutions' },
 ]
 const SERVICES: Record<Need, string[]> = {
   engineering: [...engineering.services.map((s) => s.title), 'Data conversion', 'Not sure yet'],
   staffing: ['Permanent staffing', 'Contract staffing', 'Contract-to-hire', 'Offshore development centre (ODC)', 'Recruitment process outsourcing', 'Not sure yet'],
-  training: ['CAD / CAE', 'Embedded systems', 'VLSI', 'Full-stack software', 'Corporate training', 'Not sure yet'],
 }
 const RELATED: Record<Need, [string, string][]> = {
   engineering: [['Engineering services', '/engineering-services'], ['Product development', '/engineering-services#product-development'], ['Design & support', '/engineering-services#design-support']],
   staffing: [['Workforce solutions', '/staffing-solutions'], ['Careers (employers)', '/careers?track=client']],
-  training: [['Training services', '/training-services']],
 }
 const TIMELINES = ['Within 1 month', '1–3 months', '3–6 months', 'More than 6 months', 'Not decided']
 const BUDGETS = ['Prefer to discuss', 'Under ₹5 lakh', '₹5–25 lakh', '₹25 lakh – ₹1 crore', 'Above ₹1 crore']
@@ -47,7 +44,7 @@ export function ProjectWizard() {
   const [d, setD] = useState<Data>(() => {
     const t = params.get('type')
     const ind = allIndustries.find((i) => i.slug === params.get('industry'))
-    return { ...blank, need: t === 'engineering' || t === 'staffing' || t === 'training' ? t : '', industry: ind?.name ?? '' }
+    return { ...blank, need: t === 'engineering' || t === 'staffing' ? t : '', industry: ind?.name ?? '' }
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -155,7 +152,7 @@ export function ProjectWizard() {
             {step === 1 && (
               <div className="mt-6 space-y-6">
                 <fieldset><legend className="sr-only">Need</legend>
-                  <div className="grid gap-2 sm:grid-cols-3">
+                  <div className="grid gap-2 sm:grid-cols-2">
                     {NEEDS.map((n) => (
                       <label key={n.v} className="relative"><input type="radio" name="need" value={n.v} checked={d.need === n.v} onChange={() => { set('need', n.v); set('serviceRequired', '') }} className="peer sr-only" />
                         <span className={`block ${pill(d.need === n.v)}`}>{n.label}<span className={`mt-1 block text-[14px] font-normal ${d.need === n.v ? 'text-white/75' : 'text-steel'}`}>{n.hint}</span></span></label>

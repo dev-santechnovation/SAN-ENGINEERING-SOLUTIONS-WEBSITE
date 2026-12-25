@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { engineering } from '../../content/engineering'
+import { CAD_CAPABILITIES } from '../../content/engineeringDetails'
 import { useGsap } from '../../motion/useGsap'
 import { useMotionProfile, scrollToTarget } from '../../motion/MotionProvider'
 import { ScrollTrigger } from '../../motion/gsap'
@@ -10,10 +10,9 @@ import { TechnicalGrid } from '../../motion/components/TechnicalGrid'
 const VISUALS = [
   { img: 'svc-design.webp', accent: '#168bff', tag: 'CAD · PACKAGING · DFM', alt: 'Machined flange parts on engineering drawings' },
   { img: 'svc-analysis.webp', accent: '#00d4ff', tag: 'FEA · CFD · MBD', alt: 'Suspension springs and linkages on a race car' },
-  { img: 'svc-embedded.webp', accent: '#7c8cff', tag: 'FIRMWARE · HARDWARE · IOT', alt: 'Chip and components on a circuit board' },
-  { img: 'svc-manufacturing.webp', accent: '#ff961b', tag: 'TOOLING · NC / CNC · SCM', alt: 'Orange robot arms building a car body' },
+  { img: 'svc-manufacturing.webp', accent: '#ff961b', tag: 'TOOLING · NC / CNC · CAM', alt: 'Orange robot arms building a car body' },
   { img: 'svc-installation.webp', accent: '#2fd0a0', tag: 'HARNESS · ROUTING · VALIDATION', alt: 'Automated production line with hoses and cabling' },
-  { img: 'svc-plm.webp', accent: '#ffc24a', tag: 'PLM · LEGACY CONVERSION', alt: 'Precision machined aluminium housing' },
+  { img: 'svc-plm.webp', accent: '#ffc24a', tag: 'CAD DATA · PLM', alt: 'Precision machined aluminium housing' },
 ] as const
 
 /** A distinct line-art glyph per service (drawn, not stock) so each panel has its own technical atmosphere. */
@@ -22,7 +21,6 @@ function Glyph({ i, color }: { i: number; color: string }) {
   const g = [
     <g key="0"><rect x="20" y="30" width="110" height="70" {...p} /><path d="M20 30l30-20h110l-30 20M160 10v70l-30 20" {...p} /><path d="M50 65h50M75 45v40" {...p} strokeDasharray="4 4" /></g>,
     <g key="1"><path d="M10 90C40 90 40 20 80 20s40 70 70 70" {...p} /><path d="M10 60h140M10 90h140" {...p} strokeDasharray="2 6" /><circle cx="80" cy="20" r="5" {...p} /></g>,
-    <g key="2"><path d="M10 20h40v30h30v30h40M10 50h20M80 20h60M110 50h40" {...p} /><circle cx="50" cy="50" r="4" {...p} /><circle cx="80" cy="80" r="4" {...p} /><rect x="120" y="14" width="30" height="20" {...p} /></g>,
     <g key="3"><path d="M10 90L60 40l30 30 60-50" {...p} /><circle cx="60" cy="40" r="5" {...p} /><circle cx="90" cy="70" r="5" {...p} /><path d="M10 100h140" {...p} strokeDasharray="6 4" /></g>,
     <g key="4"><path d="M10 30c40 0 40 40 80 40s40-30 60-30M10 60c40 0 40 40 80 40M90 20c30 0 30 20 60 20" {...p} /></g>,
     <g key="5"><path d="M20 90l60-30 60 30-60 30zM20 70l60-30 60 30M20 50l60-30 60 30" {...p} /></g>,
@@ -37,7 +35,7 @@ export function EngineeringStory() {
   const pinned = profile === 'full'
   const root = useRef<HTMLElement>(null)
   const [cur, setCur] = useState(0)
-  const services = engineering.services
+  const services = CAD_CAPABILITIES
   const n = services.length
 
   // ---- pinned desktop choreography (single source of truth: scroll position) ----
@@ -122,7 +120,7 @@ export function EngineeringStory() {
         <TechnicalGrid className="opacity-70" />
         <div className="wrap relative">
           <p className="mono-label text-cyan">Engineering capabilities</p>
-          <h2 className="display-md mt-4 max-w-[18ch] !text-white">{engineering.title}</h2>
+          <h2 className="display-md mt-4 max-w-[18ch] !text-white">CAD engineering, from concept to production</h2>
           <div className="mt-12 space-y-14">
             {services.map((s, i) => (
               <article key={s.title} id={`svc-${i}`} className="scroll-mt-24 border-t border-white/15 pt-8">

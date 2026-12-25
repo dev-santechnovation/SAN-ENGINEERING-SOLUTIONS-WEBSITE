@@ -4,8 +4,7 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { CTABand } from '../components/ui/CTABand'
 import { SoftwareStack } from '../components/ui/SoftwareStack'
-import { CHECKING_ITEMS, DESIGN_ITEMS, DISCIPLINES, PRODUCT } from '../content/engineeringDetails'
-import { DataConversionPanel } from '../components/v2/DataConversionPanel'
+import { CAD_SERVICES, CHECKING_ITEMS, DELIVERABLES, DESIGN_ITEMS, DISCIPLINES, PRODUCT } from '../content/engineeringDetails'
 import { engineering as e } from '../content/engineering'
 import { primaryCta } from '../content/site'
 import { odcCaseStudy, staffingModels } from '../content/sanData'
@@ -34,9 +33,9 @@ export default function Engineering() {
     <>
       <PageHero
         crumb="Engineering Services"
-        eyebrow="Engineering Services"
-        title="Engineering, from concept to production"
-        text={e.intro}
+        eyebrow="CAD Engineering Services"
+        title="CAD engineering, from concept to production"
+        text="3D modelling, 2D drafting, reverse engineering, CAE analysis and design checking for product and manufacturing teams."
         image="industry-automotive.webp"
         videoSrc="/videos/san-automotive-aero.mp4"
         aside={<AssemblyScene3D className="w-full !rounded-[6px]" />}
@@ -47,27 +46,15 @@ export default function Engineering() {
 
       <EngineeringStory />
 
-      {/* One simple view: the steps we handle in-house, then each service in a line or two */}
-      <section className="border-b border-rule bg-white py-12 lg:py-16">
+      {/* What we model, draw and check */}
+      <section id="cad-services" className="border-b border-rule bg-white py-12 lg:py-16">
         <div className="wrap">
-          <h2 className="text-center">In-house expertise</h2>
-          <ol className="mt-8 grid gap-2 sm:grid-cols-2 lg:flex lg:gap-1">
-            {e.process.steps.map((step, i) => (
-              <li
-                key={step}
-                className={`flex min-h-[76px] flex-1 items-center justify-center rounded-[10px] px-4 py-3 text-center text-[15px] font-bold leading-snug text-white lg:rounded-none lg:px-5 lg:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%,16px_50%)] ${i % 2 ? 'bg-navy' : 'bg-blue'}`}
-              >
-                {step}
-              </li>
-            ))}
-          </ol>
-
-          <h2 className="mt-14 text-center">Our services</h2>
+          <h2 className="text-center">CAD services</h2>
           <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {e.services.map((service) => (
+            {CAD_SERVICES.map((service) => (
               <div key={service.title} className="rounded-[10px] border border-rule bg-slate-bg p-5 text-center">
                 <dt className="font-bold text-blue">{service.title}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-ink">{service.summary}</dd>
+                <dd className="mt-2 text-[15px] leading-relaxed text-ink">{service.desc}</dd>
               </div>
             ))}
           </dl>
@@ -83,29 +70,54 @@ export default function Engineering() {
 
       <section id="design-support" className="border-b border-rule bg-white py-12 lg:py-16">
         <div className="wrap">
-          <SectionHeading title="Design &amp; Support" text="Design and checking support for automotive, aerospace, heavy machinery and industry." />
+          <SectionHeading title="Design &amp; Support" text="CAD design and checking support for automotive, aerospace, heavy machinery and industry." />
           <Cards items={DISCIPLINES} cols="lg:grid-cols-3" />
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {[['Design', DESIGN_ITEMS], ['Checking', CHECKING_ITEMS]].map(([name, items]) => (
-              <div key={name as string} className="rounded-[10px] border border-rule bg-slate-bg p-5 text-center">
-                <h3 className="!text-base font-bold text-blue">{name}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink">{(items as readonly string[]).join(' · ')}</p>
-              </div>
-            ))}
-          </div>
+          {/* full-width rows, so their edges line up with the cards above */}
+          {[['Design', DESIGN_ITEMS], ['Checking', CHECKING_ITEMS]].map(([name, items]) => (
+            <div key={name as string} className="mt-4 rounded-[10px] border border-rule bg-slate-bg p-5 text-center">
+              <h3 className="!text-base font-bold text-blue">{name}</h3>
+              <ul className="mt-4 flex flex-wrap justify-center gap-3">
+                {(items as readonly string[]).map((item) => (
+                  <li key={item} className="flex min-h-[52px] w-full items-center justify-center rounded-[8px] border border-rule bg-white px-3 py-2 text-[15px] leading-snug text-ink sm:w-[calc(50%-0.375rem)] lg:w-[calc(25%-0.5625rem)]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section id="data-conversion" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
+      {/* The order a job moves through */}
+      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
-          <SectionHeading title="CAD data conversion" />
-          <DataConversionPanel />
+          <h2 className="text-center">In-house expertise</h2>
+          <ol className="mt-8 grid gap-2 sm:grid-cols-2 lg:flex lg:gap-1">
+            {e.process.steps.map((step, i) => (
+              <li
+                key={step}
+                className={`flex min-h-[76px] flex-1 items-center justify-center rounded-[10px] px-4 py-3 text-center text-[15px] font-bold leading-snug text-white lg:rounded-none lg:px-5 lg:[clip-path:polygon(0_0,calc(100%-16px)_0,100%_50%,calc(100%-16px)_100%,0_100%,16px_50%)] ${i % 2 ? 'bg-navy' : 'bg-blue'}`}
+              >
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
+
+      <section id="deliverables" className="border-b border-rule bg-white py-12 lg:py-16">
+        <div className="wrap">
+          <SectionHeading title="What you get" text="Files and documents we hand over at the end of CAD work." />
+          <Cards items={DELIVERABLES} cols="lg:grid-cols-3" />
+        </div>
+      </section>
+
+      {/* Software & Technical Platform Matrix */}
+      <SoftwareStack bg="bg-slate-bg/72" />
 
       <section id="odc" className="border-b border-rule bg-white py-12 lg:py-16">
         <div className="wrap">
-          <SectionHeading title="Offshore Development Centre" text={odc.description} />
+          <SectionHeading title="Offshore Development Centre" text="Build your own offshore CAD team for mechanical design, wiring harness, hydraulics and technical manuals, matched to your project plan." />
           <p className="mt-4 text-center text-[17px] text-ink">
             <span className="font-bold text-blue">Best for: </span>{odc.bestFor}.
           </p>
@@ -131,9 +143,6 @@ export default function Engineering() {
           </dl>
         </div>
       </section>
-
-      {/* Software & Technical Platform Matrix */}
-      <SoftwareStack bg="bg-white/68" />
 
       <CTABand
         eyebrow="Engineering Enquiry"

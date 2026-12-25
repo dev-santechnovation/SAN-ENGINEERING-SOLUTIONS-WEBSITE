@@ -1,27 +1,22 @@
 export type PageKey =
   | 'home' | 'engineering'
-  | 'staffing' | 'training' | 'industries' | 'heavyMachinery' | 'about' | 'contact' | 'careers' | 'projects' | 'products' | 'blogs'
+  | 'staffing' | 'industries' | 'heavyMachinery' | 'about' | 'contact' | 'careers' | 'projects' | 'products' | 'blogs'
 
 export const seo: Record<PageKey, { title: string; description: string; path: string }> = {
   home: {
     path: '/',
-    title: 'SAN Engineering Solutions: engineering, staffing and training',
-    description: 'Product engineering, technical staffing and engineering training from Coimbatore and Erode, Tamil Nadu.',
+    title: 'SAN Engineering Solutions: engineering and staffing',
+    description: 'Product engineering, and technical staffing from Coimbatore and Erode, Tamil Nadu.',
   },
   engineering: {
     path: '/engineering-services',
-    title: 'Engineering services: CAD, CAE, embedded, PLM / SAN',
-    description: 'Product design, strength and flow analysis, embedded, manufacturing and PLM services from idea to production.',
+    title: 'CAD engineering services: 3D modelling, drafting, CAE / SAN',
+    description: '3D CAD modelling, 2D drafting, reverse engineering, CAE analysis, design checking and offshore CAD teams.',
   },
   staffing: {
     path: '/staffing-solutions',
     title: 'Engineering staffing: contract and permanent / SAN',
     description: 'Hire engineers on contract, permanent or contract-to-hire terms across automotive, aerospace, manufacturing and IT.',
-  },
-  training: {
-    path: '/training-services',
-    title: 'Engineering training: CAD, VLSI, embedded, IoT / SAN',
-    description: 'Training in mechanical design, VLSI, embedded systems, full stack development, programming and IoT.',
   },
   industries: {
     path: '/industries',
@@ -36,12 +31,12 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
   about: {
     path: '/about-us',
     title: 'About SAN Engineering Solutions',
-    description: 'An integrated engineering, technology, training and staffing company with offices in Coimbatore and Erode.',
+    description: 'An integrated engineering, technology and staffing company with offices in Coimbatore and Erode.',
   },
   contact: {
     path: '/contact-us',
     title: 'Contact SAN Engineering Solutions',
-    description: 'Discuss an engineering project, staffing need or training program with our Coimbatore and Erode offices.',
+    description: 'Discuss an engineering project, or staffing need with our Coimbatore and Erode offices.',
   },
   products: {
     path: '/products',
@@ -56,7 +51,7 @@ export const seo: Record<PageKey, { title: string; description: string; path: st
   blogs: {
     path: '/blogs',
     title: 'Blogs / SAN Engineering Solutions',
-    description: 'Engineering, hiring and training articles from SAN Engineering Solutions.',
+    description: 'Engineering and hiring articles from SAN Engineering Solutions.',
   },
   careers: {
     path: '/careers',

@@ -22,7 +22,7 @@ export default function Blogs() {
 
   return (
     <>
-      <PageHero crumb="Blogs" eyebrow="Insights" title="Blogs" text="Engineering, hiring and training notes from the SAN team." image="office-coimbatore-hall.webp" />
+      <PageHero crumb="Blogs" eyebrow="Insights" title="Blogs" text="Engineering and hiring notes from the SAN team." image="office-coimbatore-hall.webp" />
       <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
           {categories.length > 2 && (

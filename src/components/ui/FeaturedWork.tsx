@@ -7,7 +7,7 @@ export function FeaturedWork() {
   return (
     <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16" aria-label="Featured work">
       <div className="wrap">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">Our products</h2>
           <Link to="/products" className="font-bold text-blue hover:text-ink">View all →</Link>
         </div>

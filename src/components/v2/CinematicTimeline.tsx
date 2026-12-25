@@ -103,8 +103,8 @@ export function CinematicTimeline() {
       <section className="relative isolate overflow-hidden bg-slate-bg py-20 text-ink" aria-label="Company journey">
         <TechnicalGrid />
         <div className="wrap relative">
-          <p className="mono-label text-blue">Our journey</p>
-          <h2 className="display-md mt-4 max-w-[16ch] text-ink">Growing steadily since 2017.</h2>
+          <p className="mono-label text-center text-blue">Our journey</p>
+          <h2 className="display-md mx-auto mt-4 max-w-[16ch] text-center text-ink">Growing steadily since 2017.</h2>
           <ol className="relative mt-12 space-y-14 border-l border-blue/30 pl-6 sm:pl-10">
             {years.map((y) => (
               <li key={y.year} className="relative">

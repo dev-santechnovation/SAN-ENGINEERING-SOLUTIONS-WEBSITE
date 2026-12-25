@@ -9,7 +9,7 @@ import { SHOWREEL_TRACKS } from '../../content/showreelTracks'
 
 const TICKER = [
   'Product Development', 'CAD / CAM / CAE', 'Design & Checking', 'Data Conversion', 'Permanent & Contract Staffing',
-  'Offshore Delivery Centres', 'Heavy Machinery', 'Automotive & EV', 'Aerospace & Defence', 'Embedded & VLSI Training',
+  'Offshore Delivery Centres', 'Heavy Machinery', 'Automotive & EV', 'Aerospace & Defence',
 ]
 
 /**
@@ -114,7 +114,7 @@ export function CinematicHero() {
           </div>
           <div data-h="copyWrap" className="mt-6 max-w-[560px]">
             <p data-h="copy" className="text-[17px] leading-relaxed text-white/80 sm:text-lg">
-              CAD / CAM / CAE engineering, skilled technical people and certified industry training for major industries.
+              CAD / CAM / CAE engineering and skilled technical people for major industries.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <span data-h="cta"><MagneticCTA to="/contact-us?type=engineering">Request a Quote</MagneticCTA></span>

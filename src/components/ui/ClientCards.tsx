@@ -87,7 +87,7 @@ function Card({ name, record }: { name: string; record?: ClientDeployment }) {
 /** One card per client: logo at rest, company and deployment details on hover, keyboard focus or tap. */
 export function ClientCards() {
   return (
-    <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <ul className="mt-8 flex flex-wrap justify-center gap-4 [&>li]:w-full sm:[&>li]:w-[calc(50%-0.5rem)] lg:[&>li]:w-[calc(33.333%-0.67rem)] xl:[&>li]:w-[calc(25%-0.75rem)]">
       {clients.map((n) => (
         <Card key={n} name={n} record={deployments.get(keyOf(n))} />
       ))}

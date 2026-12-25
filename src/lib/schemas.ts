@@ -6,7 +6,7 @@ const email = text(200).regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Enter an email a
 const phone = text(30).regex(/^[0-9+()\-\s]{7,20}$/, 'Enter a phone number')
 
 export const contactSchema = z.object({
-  need: z.enum(['engineering', 'staffing', 'training'], { error: 'Choose what you need help with' }),
+  need: z.enum(['engineering', 'staffing'], { error: 'Choose what you need help with' }),
   name: required('your name'),
   company: text(200).optional(),
   email,
@@ -18,15 +18,6 @@ export const contactSchema = z.object({
   message: required('a message', 5000),
   source: text(40).optional(), // e.g. client-hiring
   website: z.string().optional(), // honeypot
-})
-
-export const trainingSchema = z.object({
-  name: required('your name'),
-  email,
-  phone,
-  program: required('a program'),
-  audience: text(50).optional(),
-  website: z.string().optional(),
 })
 
 export const resumeSchema = z.object({

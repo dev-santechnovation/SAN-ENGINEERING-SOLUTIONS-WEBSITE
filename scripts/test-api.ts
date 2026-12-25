@@ -42,8 +42,8 @@ try {
   jf.set('resume', new Blob(['cv']), 'meena.pdf')
   assert.equal((await fetch(`${base}/api/resume`, { method: 'POST', body: jf })).status, 200)
   const bot = new FormData()
-  for (const [k, v] of Object.entries({ name: 'Bot', email: 'b@example.com', phone: '9876543210', program: 'x', website: 'spam.com' })) bot.set(k, v)
-  assert.equal((await fetch(`${base}/api/training`, { method: 'POST', body: bot })).status, 200)
+  for (const [k, v] of Object.entries({ name: 'Bot', email: 'b@example.com', need: 'engineering', message: 'x', website: 'spam.com' })) bot.set(k, v)
+  assert.equal((await fetch(`${base}/api/contact`, { method: 'POST', body: bot })).status, 200)
 
   // admin auth
   assert.equal((await fetch(`${base}/api/admin/submissions`)).status, 401)

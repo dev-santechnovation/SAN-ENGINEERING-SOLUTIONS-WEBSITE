@@ -3,7 +3,7 @@ export const PRODUCT = [
   { title: 'Concept Development & Advanced Engineering', desc: 'Model theme development, criteria definition, feasibility studies, architecture layouts, and packaging design.' },
   { title: 'Re-engineering & Reverse Engineering', desc: 'Scanning, rebuilding old designs, comparing with others and redesigning parts to work better and last longer.' },
   { title: 'Detail Engineering', desc: 'Production-ready parametric 3D assemblies across plastics, sheet metal, castings, and machined components.' },
-  { title: 'CAD', desc: 'Multi-CAD modelling, surfacing, assembly management, and platform conversion across CATIA, NX, Creo, and SolidWorks.' },
+  { title: 'CAD', desc: 'Multi-CAD modelling, surfacing, assembly management across CATIA, NX, Creo, and SolidWorks.' },
   { title: 'CAE Analysis', desc: 'Linear and non-linear structural FEA, thermal coupled analysis, CFD, multi-body dynamics, and fatigue validation.' },
   { title: 'Value Engineering / Value Analysis', desc: 'Planned cost cutting, better material use, lighter parts and easier manufacturing (VAVE).' },
   { title: 'Drawing Creation', desc: 'Production drawings, BOMs, exploded views, engineering graphics, and part data management.' },
@@ -43,12 +43,33 @@ export const CHECKING_ITEMS = [
   'Product view validation',
 ] as const
 
-export const SOURCES = ['2D Paper / PDF / TIFF', 'AutoCAD DWG / DXF', 'Legacy IGES / STEP', 'CATIA V4', 'Older CAD Versions'] as const
-export const TARGETS = ['CATIA V5 / 3DEXPERIENCE', 'Siemens NX', 'PTC Creo', 'SolidWorks', 'Teamcenter PLM'] as const
 
-export const WORKFLOW = [
-  { label: 'Stage 01', title: 'Audit & Indexing', summary: 'List old drawings, part counts, CAD versions, size limits and target standards.' },
-  { label: 'Stage 02', title: 'Parametric Rebuild', summary: 'Rebuild clean, editable 3D models that keep the design logic.' },
-  { label: 'Stage 03', title: 'Validation & QA', summary: 'Compare, check weight and size, review GD&T and find parts that clash.' },
-  { label: 'Stage 04', title: 'Clean Delivery', summary: 'Give you checked CAD models, 2D drawings, STEP files and parts list data.' },
+// The Engineering page is about CAD work only. (The enquiry form keeps the full service list in engineering.ts.)
+export const CAD_CAPABILITIES = [
+  { title: 'CAD design and modelling', items: ['CAD modelling and detailing', 'Packaging in plastics and sheet metal', 'DFM, DFX and FMEA studies', 'Design automation'] },
+  { title: 'CAE analysis and validation', items: ['Linear and non-linear structural analysis', 'Thermal and electromechanical coupled analysis', 'CFD, multi-body dynamics and kinematics', 'Lightweighting and performance optimization'] },
+  { title: 'CAD / CAM for manufacturing', items: ['Tool and mold design', 'NC and CNC programming', 'Virtual manufacturing and facility layout', 'Prototyping and manufacturing support'] },
+  { title: 'Routing and system design', items: ['Harness layout design', 'Mechanical and electrical routing', 'Plumbing and tubing', 'System integration and validation'] },
+  { title: 'CAD data and PLM', items: ['PLM implementation, integration and operations', 'PLM enhancement and maintenance', 'CAD application development'] },
+] as const
+
+export const CAD_SERVICES = [
+  { title: '3D part modelling', desc: 'Parametric solid models that are clean and easy to edit.' },
+  { title: 'Surface modelling', desc: 'Smooth surfaces for trims, body panels and styled parts.' },
+  { title: '2D drafting and detailing', desc: 'Manufacturing drawings with views, sections, dimensions and notes.' },
+  { title: 'Assembly modelling', desc: 'Full product assemblies with joints, clearance and interference checks.' },
+  { title: 'Reverse engineering', desc: 'CAD models rebuilt from scan data, samples or old drawings.' },
+  { title: 'GD&T and MBD', desc: 'Tolerances and product information added to drawings and 3D models.' },
+  { title: 'Sheet metal and flat patterns', desc: 'Bends, reliefs and developed blanks ready for cutting.' },
+  { title: 'CAD checking', desc: 'Model, drawing and standards review before release.' },
+  { title: 'Design automation', desc: 'Templates and scripts that cut repeated CAD work.' },
+] as const
+
+export const DELIVERABLES = [
+  { title: '3D CAD models', desc: 'Native files for CATIA, NX, Creo or SolidWorks.' },
+  { title: 'Neutral files', desc: 'STEP and IGES files that open in other CAD systems.' },
+  { title: 'Production drawings', desc: '2D drawings with GD&T, ready for the shop floor.' },
+  { title: 'Parts lists', desc: 'Bill of Materials and part data for purchase and planning.' },
+  { title: 'Exploded views', desc: 'Assembly graphics for manuals and service.' },
+  { title: 'Technical manuals', desc: 'Part manuals and publications made from your CAD data.' },
 ] as const

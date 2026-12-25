@@ -41,7 +41,7 @@ Express 5 forwards errors from async handlers automatically, so controllers need
 | GET | /api/openings | jobs created in admin + live jobs from the career feeds |
 | GET | /api/content | site content edited in admin |
 | GET | /api/media/:id | an image uploaded from admin |
-| POST | /api/contact, /api/training, /api/resume | the website forms |
+| POST | /api/contact, /api/resume | the website forms |
 
 ## Admin API (`/api/admin`, needs `Authorization: Bearer <session JWT>`)
 

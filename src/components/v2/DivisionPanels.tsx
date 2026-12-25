@@ -4,9 +4,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { SplitReveal } from '../../motion/components/SplitReveal'
 
 const DIVISIONS = [
-  { n: '01', label: 'Engineering', title: 'Engineering Services', text: 'New product design, design support, reverse engineering, cost cutting, old CAD file conversion and PLM for vehicles, aircraft and heavy machines.', img: 'home-cad-workstation.webp', alt: 'Engineer working on CAD assemblies at a dual-monitor workstation', to: '/engineering-services' },
+  { n: '01', label: 'CAD Engineering', title: 'CAD Engineering', text: 'New product design, design support, reverse engineering, cost cutting, old CAD file conversion and PLM for vehicles, aircraft and heavy machines.', img: 'home-cad-workstation.webp', alt: 'Engineer working on CAD assemblies at a dual-monitor workstation', to: '/engineering-services' },
   { n: '02', label: 'Workforce', title: 'Workforce Solutions', text: 'Permanent, contract, contract-to-hire and RPO, backed by 50+ recruiters and 3.2 lakh+ candidate profiles across India.', img: 'workforce.webp', alt: 'Workforce graphic', to: '/staffing-solutions' },
-  { n: '03', label: 'Training', title: 'Training & Development', text: 'Certified industry courses for students from NAAC-accredited colleges, covering CAD, VLSI, embedded and full-stack software.', img: 'training-workstations.webp', alt: 'Engineering trainees at CAD workstations', to: '/training-services' },
 ]
 
 /** 03 — Three business divisions as an expanding image-first panel set (stacked on small screens). */
@@ -15,8 +14,8 @@ export function DivisionPanels() {
   return (
     <section id="services" className="relative scroll-mt-20 bg-white py-20 lg:py-28" aria-label="Core divisions">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <p className="mono-label flex items-center gap-3 text-blue">Core divisions</p>
-        <SplitReveal as="h2" className="display-lg mt-5 max-w-[16ch]">One partner for engineering, people and training.</SplitReveal>
+        <p className="mono-label flex items-center justify-center gap-3 text-blue">Core divisions</p>
+        <SplitReveal as="h2" className="display-lg mx-auto mt-5 max-w-[16ch] text-center">One partner for engineering and people.</SplitReveal>
         <div className="mt-12 flex flex-col gap-3 lg:h-[560px] lg:flex-row">
           {DIVISIONS.map((d, i) => {
             const active = on === i

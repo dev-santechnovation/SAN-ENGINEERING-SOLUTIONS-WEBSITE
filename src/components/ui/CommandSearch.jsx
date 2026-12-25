@@ -2,7 +2,7 @@ import { useSiteContent } from '../../lib/siteContent'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Search, X, ArrowRight, Compass, Briefcase, Factory, GraduationCap, FileText } from 'lucide-react'
+import { Search, X, ArrowRight, Compass, Briefcase, Factory, FileText } from 'lucide-react'
 import { allIndustries, staffingModels } from '../../content/sanData'
 
 const BASE_ITEMS = [
@@ -11,9 +11,7 @@ const BASE_ITEMS = [
   { group: 'Pages', label: 'Engineering Services', desc: 'CAD, CAM, CAE, embedded, manufacturing & PLM', to: '/engineering-services', icon: Compass },
   { group: 'Pages', label: 'Product Development', desc: 'Concept, CAD, CAE, VAVE, drawings & GD&T', to: '/engineering-services#product-development', icon: Compass },
   { group: 'Pages', label: 'Design & Support', desc: 'Castings, sheetmetal, harnesses, hydraulics & QA', to: '/engineering-services#design-support', icon: Compass },
-  { group: 'Pages', label: 'Data Conversion', desc: '2D-to-3D parametric rebuild & legacy CAD migration', to: '/engineering-services#data-conversion', icon: Compass },
   { group: 'Pages', label: 'Workforce Solutions', desc: 'Permanent, contract, C2H & RPO staffing', to: '/staffing-solutions', icon: Briefcase },
-  { group: 'Pages', label: 'Training & Development', desc: 'Industry-ready CAD, VLSI, embedded & IT tracks', to: '/training-services', icon: GraduationCap },
   { group: 'Pages', label: 'All Industries', desc: 'Interactive searchable industry explorer', to: '/industries', icon: Factory },
   { group: 'Pages', label: 'Offshore Development Centre (ODC)', desc: 'Dedicated offshore engineering teams', to: '/engineering-services#odc', icon: Briefcase },
   { group: 'Pages', label: 'Heavy Machinery Engineering', desc: 'Mining, construction, booms, hydraulics & 3D model', to: '/heavy-machinery', icon: Factory },
@@ -159,7 +157,7 @@ export function CommandSearch({ open, onClose }) {
             <div className="max-h-[55vh] overflow-y-auto p-2">
               {results.length === 0 ? (
                 <p className="px-4 py-10 text-center text-sm text-steel">
-                  No results found for “{query}”. Try searching for CAD, Automotive, Staffing, or Training.
+                  No results found for “{query}”. Try searching for CAD, Automotive, or Staffing.
                 </p>
               ) : (
                 <ul role="listbox">

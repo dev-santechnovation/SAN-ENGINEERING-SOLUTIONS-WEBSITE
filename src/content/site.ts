@@ -27,7 +27,6 @@ export const company = {
 export const nav = [
   { label: 'Engineering', to: '/engineering-services' },
   { label: 'Staffing', to: '/staffing-solutions' },
-  { label: 'Training', to: '/training-services' },
   { label: 'Industries', to: '/industries' },
   { label: 'About', to: '/about-us' },
   { label: 'Careers', to: '/careers' },

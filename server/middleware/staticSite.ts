@@ -20,6 +20,7 @@ export function serveWebsite(app: Express) {
   for (const old of ['product-development', 'design-support', 'data-conversion', 'odc']) {
     app.get(`/${old}`, (_req, res) => res.redirect(301, `/engineering-services#${old}`))
   }
+  app.get('/training-services', (_req, res) => res.redirect(301, '/'))
   app.use((_req, res) => {
     res.status(404)
     if (fs.existsSync(notFound)) res.sendFile(notFound)

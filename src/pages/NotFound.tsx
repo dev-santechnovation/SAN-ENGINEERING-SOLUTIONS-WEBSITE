@@ -7,7 +7,6 @@ import { MotionList, MotionItem } from '../components/ui/MotionList'
 const QUICK_LINKS = [
   { num: '01', title: 'Engineering Services', desc: 'CAD, CAE, product development & data conversion', to: '/engineering-services' },
   { num: '02', title: 'Workforce Solutions', desc: 'Permanent, contract, C2H & RPO hiring', to: '/staffing-solutions' },
-  { num: '03', title: 'Training & Development', desc: 'Industry-ready CAD, VLSI & embedded tracks', to: '/training-services' },
   { num: '04', title: 'All Industries', desc: 'Automotive, aerospace, heavy machinery & IT', to: '/industries' },
 ] as const
 

@@ -22,10 +22,10 @@ export function IntroStory() {
         <div className="col-span-12 text-center lg:col-span-10 lg:col-start-2">
           <p className="mono-label text-blue">Who we are</p>
           <SplitReveal as="h2" className="display-md mt-6 !text-[clamp(2rem,4.2vw,4.1rem)]">
-            We engineer the product, build the team behind it and train the engineers who come next.
+            We engineer the product and build the team behind it.
           </SplitReveal>
           <p data-fade className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-steel">
-            SAN Engineering Solutions offers CAD / CAM / CAE engineering, technical hiring and certified industry training in one place, from our Perundurai and Coimbatore offices, since 2017.
+            SAN Engineering Solutions offers CAD / CAM / CAE engineering, and technical hiring in one place, from our Perundurai and Coimbatore offices, since 2017.
           </p>
           <ul data-fade className="mt-10 grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-3">
             {sanGroupTimeline.map((g) => (

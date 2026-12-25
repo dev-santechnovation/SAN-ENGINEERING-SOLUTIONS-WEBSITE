@@ -7,6 +7,7 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
+import { ClientCards } from '../components/ui/ClientCards'
 import {
   technicalDomains,
   recruitmentInfrastructure,
@@ -41,7 +42,7 @@ export default function Staffing() {
         <div className="wrap">
           <SectionHeading
             eyebrow="Engagement Models"
-            title="Five structured engagement models"
+            title="Our engagement models"
             text="Flexible staffing for long-term hiring, busy engineering periods and large-volume hiring."
           />
           <div className="mt-10"><StaffingCompare /></div>
@@ -55,7 +56,7 @@ export default function Staffing() {
             title="Specialized hiring across five core domains"
           />
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
             {technicalDomains.map((d) => {
               const on = d.id === domainId
               return (
@@ -157,6 +158,13 @@ export default function Staffing() {
               <IndiaMap className="mt-4" />
             </div>
           </RevealBlock>
+        </div>
+      </section>
+
+      <section className="border-b border-rule bg-white py-12 lg:py-16">
+        <div className="wrap">
+          <SectionHeading eyebrow="Deployment Record" title="Clients &amp; candidate deployments" />
+          <ClientCards />
         </div>
       </section>
 

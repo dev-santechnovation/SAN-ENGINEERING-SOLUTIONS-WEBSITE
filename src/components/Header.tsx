@@ -10,10 +10,10 @@ import { useSiteContent } from '../lib/siteContent'
 import { getLenis } from '../motion/MotionProvider'
 
 const TOP_NAV = [
+  { label: 'Home', to: '/' },
   { label: 'About', to: '/about-us' },
-  { label: 'Engineering', to: '/engineering-services' },
+  { label: 'CAD Engineering', to: '/engineering-services' },
   { label: 'Workforce', to: '/staffing-solutions' },
-  { label: 'Training', to: '/training-services' },
   { label: 'Industries', to: '/industries' },
   { label: 'Our Work', to: '/products', kind: 'work' as const },
   { label: 'Careers', to: '/careers' },
@@ -77,7 +77,7 @@ export function Header() {
   const openMenu = (m: 'work') => { window.clearTimeout(closeTimer.current); setMenu(m) }
   const scheduleClose = () => { window.clearTimeout(closeTimer.current); closeTimer.current = window.setTimeout(() => setMenu(null), 140) }
 
-  const linkCls = 'relative inline-flex items-center gap-1 py-2 text-[15px] font-semibold tracking-[.005em] text-ink transition-colors duration-200 hover:text-blue'
+  const linkCls = 'relative inline-flex items-center gap-1 whitespace-nowrap py-2 text-[14px] min-[1340px]:text-[15px] font-semibold tracking-[.005em] text-ink transition-colors duration-200 hover:text-blue'
 
   const navLabel = (label: string) => ({ isActive }: { isActive: boolean }) => (
     <>
@@ -101,7 +101,7 @@ export function Header() {
             <span className="inline-flex items-center py-1"><img src="/san-logo-color.webp" alt="SAN Engineering Solutions" width={720} height={295} className={`w-auto transition-all duration-300 ${scrolled ? 'h-11 sm:h-[52px]' : 'h-12 sm:h-[60px]'}`} /></span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-center gap-5 nav:flex 2xl:gap-7">
+          <nav aria-label="Main" className="hidden items-center gap-3.5 nav:flex min-[1340px]:gap-5 2xl:gap-7">
             {nav.map((item) =>
               'kind' in item ? (
                 <button
@@ -117,14 +117,14 @@ export function Header() {
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${menu === item.kind ? 'rotate-180 text-amber' : 'text-steel'}`} />
                 </button>
               ) : (
-                <NavLink key={item.to} to={item.to} className={linkCls} onMouseEnter={() => setMenu(null)}>{navLabel(item.label)}</NavLink>
+                <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkCls} onMouseEnter={() => setMenu(null)}>{navLabel(item.label)}</NavLink>
               ),
             )}
             <button type="button" onClick={() => setSearchOpen(true)} aria-label="Search site (Ctrl+K)" title="Search (Ctrl+K)" className="flex h-10 items-center gap-2 border border-rule px-3 text-steel transition hover:border-blue hover:text-blue">
               <Search className="h-4 w-4" /><span className="mono-label hidden text-[12px] 2xl:inline">Ctrl K</span>
             </button>
             <MagneticButton strength={0.18}>
-              <Button to={primaryCta.to} variant="amber" className="!min-h-[44px] !px-5 !text-[15px]">Discuss Your Project</Button>
+              <Button to={primaryCta.to} variant="amber" className="!min-h-[44px] whitespace-nowrap !px-4 !text-[14px] min-[1340px]:!px-5 min-[1340px]:!text-[15px]">Discuss Your Project</Button>
             </MagneticButton>
           </nav>
 

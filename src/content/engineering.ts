@@ -66,7 +66,6 @@ export const engineering = {
       'Detailed design',
       'Design optimization',
       'Virtual prototyping',
-      'Data conversion',
       'Technical publication',
     ],
   },

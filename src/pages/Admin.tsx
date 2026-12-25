@@ -117,7 +117,6 @@ function Submissions({ token }: { token: string }) {
         <select className={`${input} !w-auto`} value={kind} onChange={(e) => { setKind(e.target.value); setPage(1) }}>
           <option value="">All types</option>
           <option value="contact">Contact</option>
-          <option value="training">Training</option>
           <option value="resume">Resume</option>
         </select>
         <select className={`${input} !w-auto`} value={status} onChange={(e) => { setStatus(e.target.value); setPage(1) }}>
@@ -313,7 +312,6 @@ function Overview({ token }: { token: string }) {
         {card('Live jobs from Career Connect AI', s.openings.feed)}
         {card('Contact enquiries', s.submissions.byKind.contact ?? 0)}
         {card('Resumes', s.submissions.byKind.resume ?? 0)}
-        {card('Training enquiries', s.submissions.byKind.training ?? 0)}
         {card('Hidden jobs', s.openings.hidden)}
       </div>
       <div className="border border-rule bg-white p-4">

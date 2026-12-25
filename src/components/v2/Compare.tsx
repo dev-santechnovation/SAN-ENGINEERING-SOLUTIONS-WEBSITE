@@ -14,7 +14,7 @@ export function StaffingCompare() {
   const chosen = MODELS.filter((m) => sel.includes(m.id))
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose up to three hiring models to compare">
+      <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Choose up to three hiring models to compare">
         {MODELS.map((m) => {
           const on = sel.includes(m.id)
           return (
@@ -24,7 +24,7 @@ export function StaffingCompare() {
           )
         })}
       </div>
-      <p className="mono-label mt-3 text-[12px] text-steel">Selected {chosen.length} of 3 · select another to swap</p>
+      <p className="mono-label mt-3 text-center text-[12px] text-steel">Selected {chosen.length} of 3 · select another to swap</p>
       <div className="mt-6 grid grid-cols-1 gap-px bg-rule md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))]" style={{ '--n': chosen.length } as React.CSSProperties}>
         <AnimatePresence mode="popLayout" initial={false}>
           {chosen.map((m) => (

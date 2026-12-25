@@ -9,7 +9,7 @@ import { useBlog } from '../lib/usePosts'
 type Stored = Omit<Work, 'id' | 'type'> & { _id: string }
 
 const PAGE = {
-  Product: { key: 'products', title: 'Products', text: 'Software built by the SAN group for HR, recruitment and training.', cta: 'Want to see a demo?' },
+  Product: { key: 'products', title: 'Products', text: 'Software built by the SAN group for HR, recruitment and learning.', cta: 'Want to see a demo?' },
   Project: { key: 'projects', title: 'Projects', text: 'Engineering work delivered for our clients.', cta: 'Have a similar project?' },
 } as const
 
@@ -37,8 +37,8 @@ export default function Projects({ type }: { type: Work['type'] }) {
             </div>
           )}
           {!loading && mine.length === 0 && <p className="py-6 text-center text-lg text-steel">Our projects will be listed here soon.</p>}
-          <div className="flex flex-wrap items-start justify-center gap-5">
-            {shown.map((w) => <div key={w.id} className="w-full sm:w-[360px]"><WorkCard work={w} /></div>)}
+          <div className="flex flex-wrap items-stretch justify-center gap-5">
+            {shown.map((w) => <div key={w.id} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.94rem)]"><WorkCard work={w} /></div>)}
           </div>
         </div>
       </section>

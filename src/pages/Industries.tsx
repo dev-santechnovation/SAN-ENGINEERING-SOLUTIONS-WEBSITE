@@ -86,7 +86,7 @@ export default function Industries() {
 
       <section id="directory" className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
         <div className="wrap">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="mb-10 flex justify-center">
             <div className="relative w-full max-w-md">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-steel" />
               <input
@@ -125,7 +125,7 @@ export default function Industries() {
               </button>
             </div>
           ) : (
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="flex flex-wrap justify-center gap-8 [&>*]:w-full md:[&>*]:w-[calc(50%-1rem)] lg:[&>*]:w-[calc(33.333%-1.34rem)]">
               {list.map((ind, idx) => (
                 <motion.article
                   key={ind.slug}

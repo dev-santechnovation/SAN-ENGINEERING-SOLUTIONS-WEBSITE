@@ -19,7 +19,7 @@ export const defaultLeadership: Leadership = {
   title: 'Founder and CEO of SAN Group of Companies',
   photo: '/images/founder-ceo.webp',
   bio: [
-    'Senthilkumar V S is the founder and CEO of SAN Engineering Solutions. He looks after business operations, technology and overall planning. SAN provides engineering, technology, training and staffing services.',
+    'Senthilkumar V S is the founder and CEO of SAN Engineering Solutions. He looks after business operations, technology and overall planning. SAN provides engineering, technology and staffing services.',
     'He holds a degree in mechanical engineering and has over 25 years of experience across engineering design and project management. He started at Bharat Electronics Limited as an Engineer Trainee and then Contract Engineer (2002 to 2005), was a Senior Engineer at Twin City Fan Companies (2005 to 2007), Lead Engineer at SIVA Wind Turbine India (2008 to 2010), Assistant Manager at Automotive Robotics India (2010 to 2015) and Project Manager for Strategic Accounts at Onward Technologies (2015 to 2017).',
     'He has led SAN Engineering Solutions since December 2017. He is also a Director of SAN Planners and Building Designs (since 2024) and SAN Technovation Pvt Ltd (since 2025). He speaks at college and business events and guides business people and students on their careers.',
   ].join('\n\n'),

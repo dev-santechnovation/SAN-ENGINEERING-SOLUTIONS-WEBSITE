@@ -17,7 +17,7 @@ export const sanGroupTimeline = [
     year: '2022',
     name: 'SAN Technovation Pvt Ltd',
     summary: 'Expanded into Embedded Systems, PCB Design, VLSI, Full Stack IT, and Data Science.',
-    detail: 'Running practical college courses and moving towards our own products.',
+    detail: 'Moving towards our own products.',
   },
   {
     year: '2024',
@@ -170,14 +170,6 @@ export const staffingModels = [
       'Our hiring experts find, screen, coordinate and onboard people based on your priorities.',
     bestFor: 'Regular hiring of many technical people in many areas',
   },
-  {
-    id: 'htd',
-    name: 'Hire – Train – Deploy',
-    subtitle: 'Job-ready people from our training programmes',
-    description:
-      'We hire, train and certify people on the exact tools your project needs, so they can work from day one.',
-    bestFor: 'Projects that need job-ready engineers on specific tools and skills',
-  },
 ] as const
 
 export const deliveryCapabilities = [
@@ -193,10 +185,6 @@ export const recruitmentInfrastructure = [
   {
     title: '50+ Recruiters PAN India',
     detail: 'Recruiters working from Perundurai and Coimbatore, including 15+ experts only for automotive, mechanical and oil and gas roles.',
-  },
-  {
-    title: 'In-House Training Division',
-    detail: 'We select graduates from NAAC-accredited colleges and train them on your CAD, CAE, embedded and software tools before they join.',
   },
   {
     title: 'Career Connect AI Database',
@@ -224,7 +212,7 @@ export const recruitmentPhases = [
     title: 'Candidate Sourcing',
     summary: 'We search our ready candidates, our own database and job websites.',
     items: [
-      'Check our ready candidates and give short tool training where needed',
+      'Check our ready candidates',
       'Targeted search across 3.2 lakh+ Career Connect AI candidate profiles',
       'Search at the same time on Naukri, LinkedIn, Indeed, Shine.com and referrals',
     ],
@@ -522,7 +510,7 @@ export const careerFaqs = [
   },
   {
     q: 'Can fresh graduates apply for opportunities?',
-    a: 'Yes, it depends on client needs and eligibility. Freshers can also learn CAD, VLSI, embedded and full-stack skills through our certified training.',
+    a: 'Yes, it depends on client needs and eligibility.',
   },
   {
     q: 'What information should I include in my resume?',

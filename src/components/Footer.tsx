@@ -6,13 +6,11 @@ import { facilityCities } from '../content/sanData'
 import { scrollToTarget } from '../motion/MotionProvider'
 
 const FOOTER_SERVICES = [
-  { label: 'Engineering Services', to: '/engineering-services' },
+  { label: 'CAD Engineering', to: '/engineering-services' },
   { label: 'Product Development', to: '/engineering-services#product-development' },
   { label: 'Design & Support', to: '/engineering-services#design-support' },
-  { label: 'Data Conversion', to: '/engineering-services#data-conversion' },
   { label: 'Offshore Development Centre', to: '/engineering-services#odc' },
   { label: 'Workforce Solutions', to: '/staffing-solutions' },
-  { label: 'Training & Development', to: '/training-services' },
 ]
 
 const FOOTER_COMPANY = [
@@ -41,9 +39,9 @@ export function Footer() {
       <div className="wrap relative py-12 lg:py-14">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <span className="inline-flex"><img src="/san-logo-color.webp" alt={company.name} width={720} height={295} className="h-11 w-auto" /></span>
+            <span className="inline-flex"><img src="/san-logo-color.webp" alt={company.name} width={720} height={295} className="h-20 w-auto" /></span>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-steel">
-              Engineering, hiring and training partner for manufacturers and technology companies across {facilityCities.join(', ')} and client locations across India.
+              Engineering and hiring partner for manufacturers and technology companies across {facilityCities.join(', ')} and client locations across India.
             </p>
             <p className="mt-5">
               <a

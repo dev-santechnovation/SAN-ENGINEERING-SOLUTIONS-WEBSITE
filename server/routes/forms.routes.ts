@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { contactSchema, trainingSchema, resumeSchema, fileRules } from '../../src/lib/schemas.ts'
+import { contactSchema, resumeSchema, fileRules } from '../../src/lib/schemas.ts'
 import { formUpload } from '../middleware/formUpload.ts'
 import { submitForm } from '../controllers/forms.controller.ts'
 
@@ -19,12 +19,6 @@ formsRouter.post(
     fileField: 'attachment',
     rule: fileRules.contact,
   }),
-)
-
-formsRouter.post(
-  '/training',
-  ...formUpload(),
-  submitForm({ kind: 'training', schema: trainingSchema, subject: (v) => `Training enquiry: ${v.program}` }),
 )
 
 formsRouter.post(

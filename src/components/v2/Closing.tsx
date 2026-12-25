@@ -17,8 +17,8 @@ export function LogoWall() {
   return (
     <section className="relative overflow-hidden bg-white py-16 lg:py-20" aria-label="Clients and partners">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-        <p className="mono-label flex items-center gap-3 text-blue">Clients &amp; partners</p>
-        <SplitReveal as="h2" className="display-lg mt-5 max-w-[18ch]">Organizations we have supported.</SplitReveal>
+        <p className="mono-label flex items-center justify-center gap-3 text-blue">Clients &amp; partners</p>
+        <SplitReveal as="h2" className="display-lg mx-auto mt-5 max-w-[18ch] text-center">Organizations we have supported.</SplitReveal>
       </div>
       <div className="logo-wall relative mt-12 space-y-4">
         {rows.map((r, ri) => (
@@ -46,8 +46,8 @@ export function TestimonialStage() {
   return (
     <section className="relative overflow-hidden bg-slate-bg py-20 lg:py-28" aria-label="Client feedback">
       <div aria-hidden="true" className="pointer-events-none absolute -left-4 top-0 font-display text-[22rem] font-extrabold leading-none text-blue/[.06]">“</div>
-      <div className="relative mx-auto max-w-[1100px] px-5 sm:px-8">
-        <p className="mono-label flex items-center gap-3 text-blue">Client feedback</p>
+      <div className="relative mx-auto max-w-[1100px] px-5 text-center sm:px-8">
+        <p className="mono-label flex items-center justify-center gap-3 text-blue">Client feedback</p>
         <div className="mt-8 min-h-[260px]" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.figure key={i} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.5 }}>
@@ -56,7 +56,7 @@ export function TestimonialStage() {
             </motion.figure>
           </AnimatePresence>
         </div>
-        <div className="mt-8 flex gap-2" role="tablist" aria-label="Choose a testimonial">
+        <div className="mt-8 flex justify-center gap-2" role="tablist" aria-label="Choose a testimonial">
           {testimonials.map((x, k) => (
             <button key={x.by + k} role="tab" aria-selected={k === i} aria-label={`Testimonial ${k + 1}`} onClick={() => setI(k)} className={`h-1.5 transition-all ${k === i ? 'w-14 bg-amber' : 'w-8 bg-ink/20 hover:bg-ink/40'}`} />
           ))}
@@ -67,7 +67,7 @@ export function TestimonialStage() {
 }
 
 /** 12 — Conversion band */
-export function ConversionBand({ title = 'Tell us what you are building.', text = 'Tell us your engineering, hiring or training need. Our team will reply.' }: { title?: string; text?: string }) {
+export function ConversionBand({ title = 'Tell us what you are building.', text = 'Tell us your engineering or hiring need. Our team will reply.' }: { title?: string; text?: string }) {
   const ref = useRef<HTMLElement>(null)
   return (
     <section ref={ref} className="on-navy noise relative isolate overflow-hidden bg-[linear-gradient(135deg,#071426,#0b2242_60%,#0057b8)] py-24 text-white lg:py-36" aria-label="Contact">

@@ -8,7 +8,6 @@ import { MotionProvider } from './motion/MotionProvider'
 import Home from './pages/Home'
 import Engineering from './pages/Engineering'
 import Staffing from './pages/Staffing'
-import Training from './pages/Training'
 import Industries from './pages/Industries'
 import HeavyMachinery from './pages/HeavyMachinery'
 import About from './pages/About'
@@ -35,7 +34,7 @@ export default function App() {
             <Route path="design-support" element={<Navigate to="/engineering-services#design-support" replace />} />
             <Route path="data-conversion" element={<Navigate to="/engineering-services#data-conversion" replace />} />
             <Route path="staffing-solutions" element={<Staffing />} />
-            <Route path="training-services" element={<Training />} />
+            <Route path="training-services" element={<Navigate to="/" replace />} />
             <Route path="industries" element={<Industries />} />
             <Route path="odc" element={<Navigate to="/engineering-services#odc" replace />} />
             <Route path="heavy-machinery" element={<HeavyMachinery />} />

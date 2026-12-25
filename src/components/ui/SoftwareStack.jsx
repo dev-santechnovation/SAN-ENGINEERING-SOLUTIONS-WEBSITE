@@ -8,7 +8,7 @@ const STACK_CATEGORIES = [
   {
     id: 'cad',
     label: 'CAD & Modelling',
-    heading: 'Multi-CAD design, routing & legacy conversion platforms',
+    heading: 'Multi-CAD design, routing & drafting platforms',
     summary:
       'We do design work and place engineers on the main mechanical and electrical CAD software used by car, aircraft and heavy machine makers.',
     tools: [
@@ -16,8 +16,11 @@ const STACK_CATEGORIES = [
       { name: 'CATIA V5 / 3DEXPERIENCE', scope: 'Interior/exterior trims, surfacing & harness' },
       { name: 'Siemens NX CAD', scope: 'Complex assemblies, BIW & detail engineering' },
       { name: 'SolidWorks', scope: '3D parametric modelling, tooling & production drawings' },
-      { name: 'AutoCAD (DWG / DXF)', scope: '2D legacy prints, drafting & conversion clean-up' },
+      { name: 'AutoCAD (DWG / DXF)', scope: '2D drafting & detail drawings' },
       { name: 'GD&T & MBD', scope: 'Model Based Definition, BOM & tolerance stack-up' },
+      { name: 'Teamcenter PLM', scope: 'CAD data management, migration & vault readiness' },
+      { name: 'Surface Modelling', scope: 'Trims, body panels & styled parts' },
+      { name: 'Design Automation', scope: 'Templates & scripts for repeated CAD work' },
     ],
     ctaLabel: 'Explore Product Development',
     ctaTo: '/engineering-services#product-development',
@@ -39,40 +42,6 @@ const STACK_CATEGORIES = [
     ctaLabel: 'Explore Engineering Services',
     ctaTo: '/engineering-services',
   },
-  {
-    id: 'embedded',
-    label: 'Embedded & Controls',
-    heading: 'Firmware, automotive software & hardware engineering',
-    summary:
-      'Engineering and hiring experts for embedded systems, vehicle electronics, PCB design and IoT data.',
-    tools: [
-      { name: 'Embedded C / C++', scope: 'Firmware & microcontroller software development' },
-      { name: 'AUTOSAR', scope: 'Automotive software architecture & integration' },
-      { name: 'MATLAB & Simulink', scope: 'Model-Based Development (MBD) & control logic' },
-      { name: 'PCB Hardware Design', scope: 'Circuit design, layout & prototyping support' },
-      { name: 'ADAS & HMI', scope: 'Automotive electronics, telematics & validation' },
-      { name: 'IoT & AI Analytics', scope: 'Connected systems & image annotation workflows' },
-    ],
-    ctaLabel: 'Explore Training Programs',
-    ctaTo: '/training-services',
-  },
-  {
-    id: 'plm-it',
-    label: 'PLM, SAP & IT',
-    heading: 'Enterprise engineering data, ERP & software stacks',
-    summary:
-      'Moving to new PLM systems, SAP experts and business software development for our clients.',
-    tools: [
-      { name: 'Teamcenter PLM', scope: 'Implementation, migration & vault readiness' },
-      { name: 'Legacy Data Migration', scope: '2D-to-3D rebuild, CATIA V4 & IGES/STEP' },
-      { name: 'SAP Modules', scope: 'FICO, ABAP, HANA, MM/SD, QM, TSM, Basis & HCM' },
-      { name: 'Java / Python / .NET', scope: 'Full-stack enterprise application development' },
-      { name: 'SQL & Data Factory', scope: 'Data engineering, pipelines & analytics' },
-      { name: 'Cloud, DevOps & Infra', scope: 'Networking, server, storage & cybersecurity' },
-    ],
-    ctaLabel: 'Explore Workforce Solutions',
-    ctaTo: '/staffing-solutions',
-  },
 ]
 
 /**
@@ -89,9 +58,9 @@ export function SoftwareStack({ bg = 'bg-white' }) {
       <div className="wrap">
         <div className="flex flex-col items-center gap-6">
           <SectionHeading
-            eyebrow="Software &amp; Platform Matrix"
-            title="Tools, simulation &amp; enterprise platforms we work on"
-            text="The CAD, CAE, embedded, PLM, SAP and IT tools our engineering and hiring teams know."
+            eyebrow="CAD Software"
+            title="CAD and CAE tools we work on"
+            text="The design, simulation and CAD data tools our engineering team knows."
           />
 
           <div className="inline-flex flex-wrap rounded-[5px] border border-rule bg-slate-bg p-1" role="tablist" aria-label="Technical platform categories">

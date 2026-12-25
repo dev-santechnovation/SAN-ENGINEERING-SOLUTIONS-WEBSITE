@@ -4,7 +4,6 @@ import { SectionHeading } from '../components/ui/SectionHeading'
 import { MotionList, MotionItem } from '../components/ui/MotionList'
 import { RevealBlock } from '../components/ui/RevealBlock'
 import { CTABand } from '../components/ui/CTABand'
-import { ClientCards } from '../components/ui/ClientCards'
 import { FounderStory } from '../components/ui/FounderStory'
 import { CinematicTimeline } from '../components/v2/CinematicTimeline'
 import { about as a } from '../content/about'
@@ -95,16 +94,6 @@ export default function About() {
               <LineChart data={growth} caption={a.growth.caption} />
             </div>
           </RevealBlock>
-        </div>
-      </section>
-
-      <section className="border-b border-rule bg-slate-bg/72 py-12 lg:py-16">
-        <div className="wrap">
-          <SectionHeading
-            eyebrow="Deployment Record"
-            title="Clients &amp; candidate deployments"
-          />
-          <ClientCards />
         </div>
       </section>
 

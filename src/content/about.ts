@@ -5,7 +5,7 @@ export const about = {
   who: {
     heading: 'Who we are',
     paragraphs: [
-      'SAN Engineering Solutions provides engineering, technology, training and staffing services. Our work is affordable, long-lasting and high in quality, and we care about cost and the environment.',
+      'SAN Engineering Solutions provides engineering, technology and staffing services. Our work is affordable, long-lasting and high in quality, and we care about cost and the environment.',
       'We offer new product design, product improvement, reverse engineering, cost cutting, old file conversion and engineering support using modern CAD / CAM / CAE tools. We have special experience in cars, commercial vehicles, farm equipment, aerospace, and construction and industrial equipment.',
       'Our company is run by skilled and experienced technical people with a long-term view. Our team brings wide technical knowledge and modern facilities to understand client needs in a fast-changing world.',
       'We support customers through the whole life of a product, working closely with them to give real business value by improving how work gets done.',
@@ -37,7 +37,7 @@ export const about = {
   visionMission: {
     vision: {
       title: 'Vision',
-      text: 'To be a well-managed company respected around the world, giving top-quality services in Engineering, Training, Staffing and Product Development, using the latest technology and always learning.',
+      text: 'To be a well-managed company respected around the world, giving top-quality services in Engineering, Staffing and Product Development, using the latest technology and always learning.',
     },
     mission: {
       title: 'Mission',
@@ -51,11 +51,11 @@ export const about = {
     },
     {
       title: 'Cross-Functional Teams',
-      text: 'Mechanical, embedded, analysis, manufacturing, staffing and training talent working under one roof.',
+      text: 'Mechanical, embedded, analysis, manufacturing and staffing talent working under one roof.',
     },
     {
       title: 'State-of-the-Art Infrastructure',
-      text: 'Modern CAD/CAM/CAE computers and training labs that meet global engineering standards.',
+      text: 'Modern CAD/CAM/CAE computers that meet global engineering standards.',
     },
     {
       title: 'Full Product Lifecycle',
@@ -83,7 +83,7 @@ export const about = {
     milestones: [
       { year: '2017', value: 18, note: 'Founding team focused on CAD/CAE design work.' },
       { year: '2018', value: 51, note: 'Fast growth into car and farm equipment projects.' },
-      { year: '2019', value: 75, note: 'Grew our staffing work and certified courses.' },
+      { year: '2019', value: 75, note: 'Grew our staffing work.' },
       { year: '2020', value: 123, note: 'Passed 100+ engineers supporting products from start to finish.' },
       { year: '2021', value: 172, note: 'Added aerospace, heavy engineering and embedded skills.' },
       { year: '2022', value: 215, note: 'Placed more engineers at major client sites across India.' },

@@ -11,7 +11,6 @@ import { SkillOrbit } from '../components/ui/SkillOrbit'
 import { careersPage as c, clientHiring } from '../content/forms'
 import { technicalDomains, careerFaqs } from '../content/sanData'
 import { ResumeForm, ClientHiringForm } from '../components/forms'
-import { TextLink } from '../components/Button'
 import { usePageMeta } from '../components/usePageMeta'
 import { useOpenings } from '../lib/useOpenings'
 import type { Opening } from '../lib/useOpenings'
@@ -191,12 +190,11 @@ export default function Careers() {
                 <div>
                   <div className="flex flex-col items-center gap-4">
                     <SectionHeading eyebrow="Open Roles" title={c.openingsHeading} />
-                    <TextLink to="/training-services">Freshers: explore training</TextLink>
                   </div>
 
                   {/* Job search & department filter */}
-                  <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <div className="relative flex-1 max-w-md">
+                  <div className="mt-8 flex flex-col items-center gap-4">
+                    <div className="relative w-full max-w-md">
                       <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-steel" />
                       <input
                         type="search"
@@ -218,7 +216,7 @@ export default function Careers() {
                       )}
                     </div>
                     {departments.length > 1 && (
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap justify-center gap-2">
                         {['', ...departments].map((dept) => (
                           <button
                             key={dept || 'all'}
@@ -243,18 +241,18 @@ export default function Careers() {
                     <>
                       {ownOpenings.length > 0 && (
                         <>
-                          <p className="eyebrow mt-8">SAN Engineering Solutions</p>
-                          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                          <p className="eyebrow mt-8 text-center">SAN Engineering Solutions</p>
+                          <div className="mt-4 flex flex-wrap justify-center gap-5 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.625rem)] lg:[&>*]:w-[calc(33.333%-0.84rem)]">
                             {ownOpenings.map(renderCard)}
                           </div>
                         </>
                       )}
                       {clientOpenings.length > 0 && (
                         <>
-                          <p className="eyebrow mt-10">Client openings</p>
-                          <p className="mt-2 text-sm text-steel">Roles SAN is hiring for on behalf of client companies. Click any card to view full details and apply.</p>
+                          <p className="eyebrow mt-10 text-center">Client openings</p>
+                          <p className="mt-2 text-center text-sm text-steel">Roles SAN is hiring for on behalf of client companies. Click any card to view full details and apply.</p>
                           {clients.length > 1 && (
-                            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by client">
+                            <div className="mt-4 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by client">
                               {['', ...clients].map((cl) => (
                                 <button
                                   key={cl || 'all'}
@@ -268,7 +266,7 @@ export default function Careers() {
                               ))}
                             </div>
                           )}
-                          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                          <div className="mt-5 flex flex-wrap justify-center gap-5 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.625rem)] lg:[&>*]:w-[calc(33.333%-0.84rem)]">
                             {shownClientOpenings.map(renderCard)}
                           </div>
                         </>
@@ -294,15 +292,12 @@ export default function Careers() {
                       <p className="mt-2 text-sm text-steel">{c.empty}</p>
                     )}
                   </div>
-                  <div className="mt-4 shrink-0 sm:mt-0">
-                    <TextLink to="/training-services">Freshers: explore training</TextLink>
-                  </div>
                 </div>
               )}
 
-              <p className="eyebrow mt-14">Departments &amp; Domains</p>
-              <h2 className="mt-2">Select a domain to pre-fill your application</h2>
-              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <p className="eyebrow mt-14 text-center">Departments &amp; Domains</p>
+              <h2 className="mt-2 text-center">Select a domain to pre-fill your application</h2>
+              <div className="mt-8 flex flex-wrap justify-center gap-5 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.625rem)] lg:[&>*]:w-[calc(33.333%-0.84rem)]">
                 {technicalDomains.map((d, i) => (
                   <button
                     key={d.id}

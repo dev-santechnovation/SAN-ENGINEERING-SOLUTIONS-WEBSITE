@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Briefcase, Rocket, Building2, UsersRound } from 'lucide-react'
+import { Briefcase, Rocket, Building2 } from 'lucide-react'
 import { AnimatedCounter } from './AnimatedCounter'
 import type { Leadership } from '../../lib/siteContent'
 
@@ -18,7 +18,6 @@ const CAREER: readonly { company: string; logo?: string; mark: string; place?: s
 const STATS = [
   { icon: Briefcase, value: 25, suffix: '+', label: 'Years of industry experience' },
   { icon: Building2, value: 5, suffix: '+', label: 'Major organizations' },
-  { icon: UsersRound, value: 1000, suffix: '+', label: 'Professionals trained & staffed' },
   { icon: Rocket, value: 2017, suffix: '', label: 'Founded SAN Engineering Solutions' },
 ]
 
@@ -44,7 +43,7 @@ export function FounderStory({ leader }: { leader: Leadership }) {
           <div className="lg:col-span-8">
             <motion.div {...fade}>
               <h2 className="font-display text-3xl font-extrabold text-ink sm:text-4xl">The Journey of {leader.name}</h2>
-              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-steel">From Mechanical Engineer to Business Leader, with 25+ years of experience in top global companies. SAN Engineering Solutions offers engineering, technology, training and staffing services that help industries build, run and grow well.</p>
+              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-steel">From Mechanical Engineer to Business Leader, with 25+ years of experience in top global companies. SAN Engineering Solutions offers engineering, technology and staffing services that help industries build, run and grow well.</p>
             </motion.div>
 
             <ol aria-label="Career journey" className="relative mt-8 space-y-4 before:absolute before:bottom-10 before:left-[43px] before:top-10 before:w-0.5 before:bg-gradient-to-b before:from-blue/15 before:to-blue sm:before:left-[59px]">
@@ -68,7 +67,7 @@ export function FounderStory({ leader }: { leader: Leadership }) {
               ))}
             </ol>
 
-            <motion.dl {...fade} className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <motion.dl {...fade} className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {STATS.map((s) => (
                 <div key={s.label} className="flex flex-col rounded-[14px] border border-rule bg-white px-3 py-4 text-center">
                   <dt className="order-2 mt-1 text-sm leading-snug text-steel">{s.label}</dt>

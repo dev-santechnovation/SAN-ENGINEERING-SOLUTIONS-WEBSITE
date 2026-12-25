@@ -7,10 +7,9 @@ import { Button } from '../Button'
 const slides = [
   { image: 'office-coimbatore-hall.webp', label: 'About SAN', title: 'Engineering & Technical Workforce Partner Since 2017', text: about.who.paragraphs[0], to: '', link: '' },
   { image: 'svc-design.webp', label: 'Our work', title: 'Design and product development', text: 'New product design, product improvement and reverse engineering with CAD / CAM / CAE tools.', to: '/engineering-services#product-development', link: 'Product development' },
-  { image: 'svc-manufacturing.webp', label: 'Our work', title: 'Manufacturing and data conversion', text: 'Tooling and CNC support, and old drawings turned into accurate 3D models.', to: '/engineering-services#data-conversion', link: 'Data conversion' },
+  { image: 'svc-manufacturing.webp', label: 'Our work', title: 'Manufacturing engineering', text: 'Tool design, CNC programming, prototyping and factory layout support.', to: '/engineering-services', link: 'Engineering services' },
   { image: 'svc-embedded.webp', label: 'Our work', title: 'Embedded systems', text: 'Firmware, hardware and IoT work for vehicles, machines and equipment.', to: '/engineering-services', link: 'Engineering services' },
   { image: 'workforce.webp', label: 'Our work', title: 'Technical workforce', text: 'Skilled engineers and technicians for your projects, on contract or permanent.', to: '/staffing-solutions', link: 'Workforce' },
-  { image: 'training-workstations.webp', label: 'Our work', title: 'Training', text: 'Job-ready courses in IT, embedded systems and mechanical design.', to: '/training-services', link: 'Courses' },
 ]
 
 const DELAY = 6000

@@ -4,7 +4,6 @@ export const failureText =
 export const needs = [
   { value: 'engineering', label: 'Engineering' },
   { value: 'staffing', label: 'Staffing' },
-  { value: 'training', label: 'Training' },
 ] as const
 
 export const careerFields = [
@@ -20,7 +19,7 @@ export const careerFields = [
 
 export const contactPage = {
   title: 'Talk to our team',
-  text: 'Engineering, staffing or training: tell us what you need.',
+  text: 'Engineering or staffing: tell us what you need.',
   success: 'Message sent. We will reply by email.',
   emailError: 'Enter an email address like name@company.com',
   directions: 'Get directions',
@@ -52,4 +51,3 @@ export const clientHiring = {
   success: 'Hiring request received. Our recruitment team will contact you shortly.',
 }
 
-export const trainingForm = { success: 'Enquiry sent. We will reply by email.' }

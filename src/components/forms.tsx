@@ -3,19 +3,16 @@ import { z } from 'zod'
 import { FormField, Honeypot, Req, RequiredNote } from './FormField'
 import { useEnquiryForm } from '../lib/useEnquiryForm'
 import type { Status } from '../lib/useEnquiryForm'
-import { contactSchema, trainingSchema, resumeSchema, fileRules } from '../lib/schemas'
-import { careerFields, contactPage, experienceTiers, failureText, needs, careersPage, trainingForm, clientHiring } from '../content/forms'
+import { contactSchema, resumeSchema, fileRules } from '../lib/schemas'
+import { careerFields, contactPage, experienceTiers, failureText, needs, careersPage, clientHiring } from '../content/forms'
 import { allIndustries, staffingModels } from '../content/sanData'
-import { training } from '../content/training'
 
-function SubmitButton({ status, children, onNavy }: { status: Status; children: string; onNavy?: boolean }) {
+function SubmitButton({ status, children }: { status: Status; children: string }) {
   return (
     <button
       type="submit"
       disabled={status === 'sending'}
-      className={`btn inline-flex min-h-[48px] items-center justify-center rounded-[4px] px-7 text-[15px] font-semibold transition-colors disabled:cursor-wait disabled:opacity-70 ${
-        onNavy ? 'bg-white text-navy hover:bg-pale' : 'bg-navy text-white hover:bg-blue'
-      }`}
+      className={`btn inline-flex min-h-[48px] items-center justify-center rounded-[4px] px-7 text-[15px] font-semibold transition-colors disabled:cursor-wait disabled:opacity-70 bg-navy text-white hover:bg-blue`}
     >
       {status === 'sending' ? 'Sending…' : children}
       <span aria-hidden="true" className="btn-arrow ml-3">
@@ -50,7 +47,7 @@ export function ContactForm() {
       <RequiredNote />
       <fieldset aria-describedby={f.errors.need ? 'need-err' : undefined}>
         <legend className="mb-2 font-semibold">I need help with<Req /></legend>
-        <div className="grid grid-cols-3 gap-0 border border-rule">
+        <div className="grid grid-cols-2 gap-0 border border-rule">
           {needs.map((n, i) => (
             <label key={n.value} className={`relative ${i ? 'border-l border-rule' : ''}`}>
               <input
@@ -102,7 +99,6 @@ export function ContactForm() {
           ))}
           <option value="Technical Recruitment">Technical Recruitment</option>
           <option value="Engineering Design Services">Engineering Design Services</option>
-          <option value="Training & Development">Training &amp; Development</option>
         </FormField>
         <FormField label="Number of positions (optional)" name="positions" inputMode="numeric" error={f.errors.positions} />
         <FormField label="Job / project location (optional)" name="jobLocation" error={f.errors.jobLocation} />
@@ -120,56 +116,6 @@ export function ContactForm() {
       <Result status={f.status} success={contactPage.success} />
       <div>
         <SubmitButton status={f.status}>Send message</SubmitButton>
-      </div>
-    </form>
-  )
-}
-
-export function TrainingForm({ program, onNavy }: { program?: string; onNavy?: boolean }) {
-  const f = useEnquiryForm({ endpoint: '/api/training', schema: trainingSchema })
-  const t = training
-  return (
-    <form
-      key={program}
-      ref={f.formRef}
-      onSubmit={f.onSubmit}
-      noValidate
-      className={`relative grid gap-6 ${onNavy ? 'on-navy [&_label]:text-white' : ''}`}
-    >
-      <RequiredNote />
-      <div className="grid gap-6 sm:grid-cols-2">
-        <FormField label="Name" name="name" required autoComplete="name" error={f.errors.name} />
-        <FormField label="Email" name="email" type="email" inputMode="email" required autoComplete="email" error={f.errors.email} />
-        <FormField label="Phone" name="phone" type="tel" inputMode="tel" required autoComplete="tel" error={f.errors.phone} />
-        <FormField label="Course" name="program" as="select" required defaultValue={program ?? ''} error={f.errors.program}>
-          <option value="" disabled>
-            Choose a course
-          </option>
-          {t.groups.map((g) => (
-            <optgroup key={g.name} label={g.name}>
-              {g.courses.map((c) => (
-                <option key={c.slug} value={c.name}>
-                  {c.name}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-          <option value={t.enquiry.customOption}>{t.enquiry.customOption}</option>
-        </FormField>
-        <div className="sm:col-span-2">
-          <FormField label="I am a" name="audience" as="select" defaultValue={t.enquiry.audiences[0]}>
-            {t.enquiry.audiences.map((a) => (
-              <option key={a} value={a}>
-                {a}
-              </option>
-            ))}
-          </FormField>
-        </div>
-      </div>
-      <Honeypot />
-      <Result status={f.status} success={trainingForm.success} />
-      <div>
-        <SubmitButton status={f.status}>Send enquiry</SubmitButton>
       </div>
     </form>
   )
