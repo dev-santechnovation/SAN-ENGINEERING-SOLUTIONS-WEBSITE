@@ -158,14 +158,14 @@ export function EngineeringStory() {
           </div>
           <div className="grid overflow-hidden">
             {services.map((_, i) => (
-              <div key={i} data-n className="[grid-area:1/1] font-display text-[clamp(3rem,12vh,8rem)] font-extrabold leading-[0.95] tracking-tighter" style={{ WebkitTextStroke: `1.5px ${VISUALS[i].accent}`, color: 'transparent' }} aria-hidden="true">
+              <div key={i} data-n className="[grid-area:1/1] font-display text-[clamp(3rem,12vh,8rem)] font-extrabold leading-[0.95]" style={{ WebkitTextStroke: `1.5px ${VISUALS[i].accent}`, color: 'transparent' }} aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </div>
             ))}
           </div>
           <div className="mt-3 grid overflow-hidden py-1">
             {services.map((s) => (
-              <h3 key={s.title} data-t className="[grid-area:1/1] font-display text-[clamp(1.6rem,5.2vh,2.6rem)] font-extrabold leading-[1.08] tracking-tight !text-white">{s.title}</h3>
+              <h3 key={s.title} data-t className="[grid-area:1/1] font-display text-[clamp(1.6rem,5.2vh,2.6rem)] font-extrabold leading-[1.08] !text-white">{s.title}</h3>
             ))}
           </div>
           <div className="mt-4 grid">

@@ -44,7 +44,7 @@ export function IntroStory() {
             { v: 3.2, suffix: 'L+', d: 1, label: 'Candidate profiles' },
           ].map((s) => (
             <div key={s.label} data-num>
-              <div className="font-display text-5xl font-extrabold tracking-tight text-navy sm:text-6xl lg:text-7xl">
+              <div className="font-display text-5xl font-extrabold text-navy sm:text-6xl lg:text-7xl">
                 <AnimatedCounter value={s.v} suffix={s.suffix} decimals={s.d} grouping={s.g !== false} />
               </div>
               <p className="mono-label mt-3 text-blue">{s.label}</p>

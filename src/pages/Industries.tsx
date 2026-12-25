@@ -61,7 +61,7 @@ export default function Industries() {
         text={<>Engineering design, technical staffing and hiring for major industrial and technology sectors.</>}
         slides={allIndustries.map((i) => ({ image: i.image, label: i.name }))}
       >
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter industries">
+        <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filter industries">
           {FILTERS.map((f) => {
             const on = group === f.id
             return (

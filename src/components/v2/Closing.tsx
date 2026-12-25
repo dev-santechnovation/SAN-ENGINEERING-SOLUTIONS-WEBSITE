@@ -51,7 +51,7 @@ export function TestimonialStage() {
         <div className="mt-8 min-h-[260px]" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.figure key={i} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.5 }}>
-              <blockquote className="font-display text-2xl font-bold leading-snug tracking-tight text-ink sm:text-4xl">“{t.quote}”</blockquote>
+              <blockquote className="font-display text-2xl font-bold leading-snug text-ink sm:text-4xl">“{t.quote}”</blockquote>
               <figcaption className="mono-label mt-6 text-blue">{t.by}</figcaption>
             </motion.figure>
           </AnimatePresence>

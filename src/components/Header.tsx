@@ -178,11 +178,11 @@ export function Header() {
               {nav.map((item, idx) => (
                 <motion.div key={item.to} initial={reduce ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + idx * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="border-b border-rule">
                   {'kind' in item ? (
-                    <p className="flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold tracking-tight text-ink">
+                    <p className="flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold text-ink">
                       <span className="mono-label text-[12px] text-blue">{String(idx + 1).padStart(2, '0')}</span>{item.label}
                     </p>
                   ) : (
-                  <NavLink to={item.to} className={({ isActive }) => `flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold tracking-tight ${isActive ? 'text-blue' : 'text-ink'}`}>
+                  <NavLink to={item.to} className={({ isActive }) => `flex min-h-[58px] items-center gap-4 font-display text-[1.9rem] font-extrabold ${isActive ? 'text-blue' : 'text-ink'}`}>
                     <span className="mono-label text-[12px] text-blue">{String(idx + 1).padStart(2, '0')}</span>{item.label}
                   </NavLink>
                   )}

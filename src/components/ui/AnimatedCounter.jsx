@@ -6,7 +6,7 @@ export function AnimatedCounter({ value, prefix = '', suffix = '', decimals = 0,
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px 0px 0px' })
   const reduce = useReducedMotion()
-  const [n, setN] = useState(reduce ? value : 0)
+  const [n, setN] = useState(0)
 
   useEffect(() => {
     if (!inView) return

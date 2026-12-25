@@ -30,7 +30,7 @@ function Stage({ y }: { y: (typeof years)[number] }) {
     <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
       <div className="lg:col-span-5">
         <div className="overflow-hidden">
-          <motion.p key={y.year} initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="font-display text-[22vw] font-extrabold leading-[0.9] tracking-tighter text-blue sm:text-[16vw] lg:text-[clamp(5rem,20vh,11rem)]">
+          <motion.p key={y.year} initial={reduce ? false : { y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="font-display text-[22vw] font-extrabold leading-[0.9] text-blue sm:text-[16vw] lg:text-[clamp(5rem,20vh,11rem)]">
             {y.year}
           </motion.p>
         </div>

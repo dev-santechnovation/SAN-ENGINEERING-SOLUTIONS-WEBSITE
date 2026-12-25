@@ -76,7 +76,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
             onError={() => setBroken(true)}
             className="h-9 w-9 shrink-0 object-contain"
           />
-          <span className="font-display text-[15px] font-extrabold tracking-tight text-navy">
+          <span className="font-display text-[15px] font-extrabold text-navy">
             {entry.label ?? name}
           </span>
         </div>
@@ -101,7 +101,7 @@ export function ClientLogo({ name, variant = 'card', showText = true, className 
 
   return (
     <div
-      className={`flex h-[76px] w-[192px] shrink-0 items-center justify-center rounded-[5px] border border-rule bg-white px-5 py-3 text-center font-display text-[15px] font-bold tracking-tight text-navy transition-colors hover:border-blue hover:text-blue ${className}`}
+      className={`flex h-[76px] w-[192px] shrink-0 items-center justify-center rounded-[5px] border border-rule bg-white px-5 py-3 text-center font-display text-[15px] font-bold text-navy transition-colors hover:border-blue hover:text-blue ${className}`}
     >
       {name}
     </div>
