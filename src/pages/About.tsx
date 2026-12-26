@@ -8,9 +8,6 @@ import { FounderStory } from '../components/ui/FounderStory'
 import { GroupCompanies } from '../components/ui/GroupCompanies'
 import { CinematicTimeline } from '../components/v2/CinematicTimeline'
 import { about as a } from '../content/about'
-import {
-  sanGroupTimeline,
-} from '../content/sanData'
 import { primaryCta } from '../content/site'
 import { growth } from '../content/growth'
 import { LineChart } from '../components/LineChart'
@@ -62,28 +59,6 @@ export default function About() {
       </section>
 
       <FounderStory leader={leader} />
-
-      <section id="group" className="scroll-mt-24 border-b border-rule bg-white/68 py-12 lg:py-16">
-        <div className="wrap">
-          <SectionHeading
-            eyebrow="SAN Group Journey"
-            title="Our group growth story"
-          />
-          <MotionList className="mt-10 grid gap-6 md:grid-cols-3">
-            {sanGroupTimeline.map((g) => (
-              <MotionItem
-                key={g.year}
-                className="rounded-[6px] border border-rule bg-slate-bg p-5 transition-all hover:bg-white"
-              >
-                <p className="num font-mono text-sm font-bold text-blue">{g.year}</p>
-                <h3 className="mt-2 text-lg font-bold text-ink">{g.name}</h3>
-                <p className="mt-2 text-sm font-medium text-ink">{g.summary}</p>
-                <p className="mt-2 text-xs leading-relaxed text-steel">{g.detail}</p>
-              </MotionItem>
-            ))}
-          </MotionList>
-        </div>
-      </section>
 
       <CinematicTimeline />
 

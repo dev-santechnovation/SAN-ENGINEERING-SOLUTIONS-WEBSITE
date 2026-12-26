@@ -7,7 +7,7 @@ import { MarqueeStrip } from '../ui/MarqueeStrip'
 import { LogoMotion } from './LogoMotion'
 
 const TICKER = [
-  'Product Development', 'CAD / CAM / CAE', 'Design & Checking', 'Data Conversion', 'Permanent & Contract Staffing',
+  'Product Development', 'CAD / CAM / CAE', 'Design & Checking', 'Permanent & Contract Staffing',
   'Offshore Delivery Centres', 'Heavy Machinery', 'Automotive & EV', 'Aerospace & Defence',
 ]
 

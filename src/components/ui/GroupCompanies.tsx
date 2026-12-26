@@ -23,7 +23,7 @@ const COMPANIES = [
 /** The three SAN group companies, each with its logo, what it does and a link to its own website. */
 export function GroupCompanies() {
   return (
-    <section aria-label="SAN group companies" className="border-b border-rule bg-white py-12 lg:py-16">
+    <section id="group" aria-label="SAN group companies" className="scroll-mt-24 border-b border-rule bg-white py-12 lg:py-16">
       <div className="wrap">
         <SectionHeading eyebrow="SAN Group" title="Our companies" />
         <ul className="mt-8 grid gap-5 md:grid-cols-3">
